@@ -34,7 +34,7 @@ The demo print is a **cable clip that hooks over a desk edge**. The same print i
 - Preview and Supports are polished. They carry the video.
 - Guidance is drawn on or next to the object, never in a detached panel.
 - Hands-busy moments (Supports) work by voice.
-- Fit-test results are saved and change the v2 twin (persisted data).
+- Fit-test results carry forward within one preview run (Stage 4 → *Make v2* → Stage 1) and change the v2 twin. Surviving a close-and-reopen is coded but cannot be shown in the preview, so it is a risk, not a done criterion.
 
 **Non-goals (this hackathon)**
 - Recognising a real print or bed from the camera. Defects, support positions and fragile regions are **authored data** for the demo print.
@@ -72,15 +72,21 @@ The demo print is a **cable clip that hooks over a desk edge**. The same print i
 ## 7. Builder's calls (made by Claude, open to correction)
 
 - **Name:** The Last Print (chosen by the user).
-- **Demo print:** a desk-edge cable clip. It is simple to model, its fit is easy to understand on camera, it has a fragile hook (for Supports), and it has a clear interface (for Fit test). v1 opening 18 mm, desk edge 20 mm. v2 opening 20.3 mm.
+- **Demo print:** a desk-edge cable clip, in three versions:
+  | Version | Hook opening | Where it appears |
+  |---|---|---|
+  | v0 | 18.0 mm | Preview: "2.0 mm too tight". The user taps *Adjust to fit*. |
+  | v1 | 20.0 mm | Preview: "Fits". Printed; goes through First layer and Supports. Fit test: the real print is too tight (FDM prints openings undersized). |
+  | v2 | 20.3 mm | The loop learns +0.3 mm for openings on this printer and applies it to every later preview. |
+  Pitch line: *the screen said it fit, the plastic disagreed, and now the twin knows your printer.* Desk edge 20 mm.
 - **Fit check means fit against a real gap**, measured by pinch-to-measure in the room. Fit against a mating part is out of scope.
-- **Twin data model:** a single authored data file per twin version: dimensions, first-layer outline and flagged region, support list (id, position, order, reason), fragile regions, functional interfaces, fit-test tags. Stages read and write this one object, and fit tags persist between sessions.
+- **Twin data model:** a single authored data file per twin version: dimensions, first-layer outline and flagged region, support list (id, position, order, reason), fragile regions, functional interfaces, fit-test tags. Stages read and write this one object; the learned offset carries forward within the preview run.
 - **Interaction:** Snap's hand interaction kit for pinch and grab; voice commands "next", "back", "too tight", "too loose", "misaligned"; pinch fallback for every voice command.
 - **Colour language:** orange = support, red = fragile or problem, green = fits or OK, white/translucent = twin.
 - **In the preview,** the "real print" and "build plate" are 3D proxies placed in the simulated room. If the preview room has no usable desk edge, add a desk proxy so pinch-to-measure has something to measure.
 - **v2 is authored, not computed:** the fit-test tag selects the prepared v2 twin and shows the adjustment that produced it.
 - **Voice may be unreliable in the preview,** so every voice command must also work by pinch, and the video can use pinch where needed.
-- **Testing:** LEAF tests for stage transitions, support step advance, and fit-tag persistence.
+- **Testing:** LEAF tests for stage transitions, support step advance, and the v2 handoff within one run.
 
 ## 8. Schedule
 
