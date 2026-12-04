@@ -1,19 +1,30 @@
-// DC1: pinching a shelf print brings it out at 100 % with W x H x D shown.
+// DC1: the print starts small at the side; pulling it to the centre grows it to true size.
 import { Scenario } from 'Leaf.lspkg/Scenarios/scenario/Scenario';
 import { expect } from 'Leaf.lspkg/Utils/common/Expect';
-import { LastPrintLeafSteps, textOf, activePrint, waitForLens } from './LastPrintLeafSteps';
+import { LastPrintLeafSteps, assistant, obj, printScale, textOf, waitForLens } from './LastPrintLeafSteps';
 
 @component
 export class LastPrintDC1Scenario extends Scenario {
   async run(): Promise<void> {
     await waitForLens();
+    const zone = obj('SnapZone').getTransform().getWorldPosition();
+    const start = obj('Print').getTransform().getWorldPosition();
+    // small, to the side, with the pull hint and no guide yet
+    expect(printScale()).toBeCloseTo(0.35, 2);
+    expect(start.x - zone.x).toBeGreaterThan(8);
+    expect(assistant()).toBe('Grab the print and pull it to the centre.');
+    expect(obj('Card').enabled).toBe(false);
+    expect(obj('LayerSwitch').enabled).toBe(false);
+
     const steps = new LastPrintLeafSteps();
-    expect(activePrint().enabled).toBe(false);
-    await steps.tap('ShelfItem_bracket');
-    expect(activePrint().enabled).toBe(true);
-    expect(textOf('ScaleText')).toBe('100%');
-    expect(textOf('SizeText')).toBe('60 × 72 × 28 mm');
-    const s = activePrint().getTransform().getWorldScale();
-    expect(s.x).toBeCloseTo(1, 3);
+    await steps.pullToCentre();
+
+    // snapped into the ring at true size; the layer switch and the card faded in
+    expect(obj('Print').getTransform().getWorldPosition().distance(zone)).toBeLessThan(0.1);
+    expect(printScale()).toBeCloseTo(1, 3);
+    expect(obj('Card').enabled).toBe(true);
+    expect(obj('LayerSwitch').enabled).toBe(true);
+    expect(textOf('StepTitle')).toBe('Before you start');
+    expect(assistant()).toBe('True size, supports and all. Read the card, then pinch Done.');
   }
 }

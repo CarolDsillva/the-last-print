@@ -1,31 +1,42 @@
-// DC5: the assistant line always shows the obvious next step.
+// DC5: move, rotate, zoom and the fit check work.
 import { Scenario } from 'Leaf.lspkg/Scenarios/scenario/Scenario';
 import { expect } from 'Leaf.lspkg/Utils/common/Expect';
-import { LastPrintLeafSteps, assistant, waitForLens } from './LastPrintLeafSteps';
+import { sleep } from 'Leaf.lspkg/Utils/common/Utils';
+import { LastPrintLeafSteps, obj, printScale, textOf, waitForLens } from './LastPrintLeafSteps';
 
 @component
 export class LastPrintDC5Scenario extends Scenario {
   async run(): Promise<void> {
     await waitForLens();
     const steps = new LastPrintLeafSteps();
-    expect(assistant()).toBe('Pinch a print from the shelf');
+    await steps.pullToCentre();
 
-    await steps.tap('ShelfItem_bracket');
-    expect(assistant()).toBe('Place the print, then pinch two points to check a spot');
+    // move: grab and drag
+    const before = obj('Print').getTransform().getWorldPosition();
+    await steps.dragBy('Print', new vec3(0.1, 0.05, 0), 400);
+    expect(obj('Print').getTransform().getWorldPosition().distance(before)).toBeGreaterThan(0.5);
 
+    // fit check on the 25 mm spot: the 29 mm side is too wide
     await steps.tap('SpotEdgeLeft');
-    expect(assistant()).toBe('Pinch the second point');
-
     await steps.tap('SpotEdgeRight');
-    expect(assistant()).toBe('Check another spot, or pinch Remove supports once it is printed');
+    expect(textOf('Length')).toBe('25.0 mm');
+    expect(textOf('Verdict').indexOf('too wide · turn it 90°') >= 0).toBe(true);
 
-    await steps.tap('RemoveSupportsButton');
-    expect(assistant()).toBe('Step 1 of 6: Snap off the left lip support with pliers, pulling down');
+    // rotate: Turn 90° (eased); the 20 mm side now faces the gap, so it fits
+    await steps.tap('TurnButton');
+    await sleep(300);
+    const q = obj('Print').getTransform().getWorldRotation();
+    expect(Math.abs(q.y)).toBeGreaterThan(0.6); // a quarter turn about up (the drag may add a slight tilt)
+    expect(textOf('Verdict').indexOf('fits') >= 0).toBe(true);
 
-    await steps.tap('DoneButton');
-    expect(assistant()).toBe('Check another spot, or pinch Remove supports once it is printed');
-
-    await steps.tap('ClearButton');
-    expect(assistant()).toBe('Place the print, then pinch two points to check a spot');
+    // zoom: 3x for a closer look, then eases back to true size
+    await steps.tap('ZoomButton');
+    await sleep(300);
+    expect(printScale()).toBeCloseTo(3, 2);
+    await steps.tap('ZoomButton');
+    await sleep(300);
+    expect(printScale()).toBeCloseTo(1, 2);
+    // zoom never changes the verdict (true size only)
+    expect(textOf('Verdict').indexOf('fits') >= 0).toBe(true);
   }
 }

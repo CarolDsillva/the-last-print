@@ -1,35 +1,60 @@
-// DC4: "Remove supports" walks every support in order, "Back" restores the last one, and it ends
-// with "All supports off · hook intact. Sand the marks at the base."
+// DC4: every removal step plays its animation; Done, Replay and Back work; the finish message shows.
 import { Scenario } from 'Leaf.lspkg/Scenarios/scenario/Scenario';
 import { expect } from 'Leaf.lspkg/Utils/common/Expect';
-import { findSceneObjectByName } from 'Leaf.lspkg/Utils/common/Utils';
-import { LastPrintLeafSteps, assistant, waitForLens } from './LastPrintLeafSteps';
+import { sleep } from 'Leaf.lspkg/Utils/common/Utils';
+import { LastPrintLeafSteps, obj, partShown, textOf, waitForLens } from './LastPrintLeafSteps';
+import { removalSteps, FINISH_TEXT, PRE_STEP_TEXT, HOW_TO_CAREFUL } from '../../Scripts/core/trees';
 
 @component
 export class LastPrintDC4Scenario extends Scenario {
+  /** The step lights up, then the pliers grip, twist and lift the tree away (~0.6 s + 1.5 s). */
+  private async watchAnimation(tree: string): Promise<void> {
+    await sleep(600);   // lead-in (0.6 s) minus the tap settle already waited
+    let lifted = 0;
+    for (let i = 0; i < 12; i++) {
+      lifted = Math.max(lifted, obj('Tree_' + tree).getTransform().getLocalPosition().y);
+      await sleep(120);
+    }
+    expect(lifted).toBeGreaterThan(0.3);
+    await sleep(500);
+    expect(partShown('Tree_' + tree, 'Trunk')).toBe(false);
+  }
+
   async run(): Promise<void> {
     await waitForLens();
     const steps = new LastPrintLeafSteps();
-    await steps.tap('ShelfItem_bracket');
-    await steps.tap('RemoveSupportsButton');
-    expect(assistant().indexOf('Step 1 of 6: ') === 0).toBe(true);
+    await steps.pullToCentre();
+    expect(textOf('StepTitle')).toBe('Before you start');
+    expect(textOf('StepText')).toBe(PRE_STEP_TEXT);
 
-    // out of order does nothing
-    await steps.tap('Marker_s3');
-    expect(assistant().indexOf('Step 1 of 6: ') === 0).toBe(true);
+    const plan = removalSteps();
+    expect(plan.length).toBe(5);
+
+    // step 1, then Back to the intro, then forward again
+    await steps.tap('DoneButton');
+    expect(textOf('StepTitle')).toBe('Step 1 of 5');
+    await this.watchAnimation(plan[0].trees[0]);
+    await steps.tap('BackButton');
+    expect(textOf('StepTitle')).toBe('Before you start');
+    expect(partShown('Tree_' + plan[0].trees[0], 'Trunk')).toBe(true);
+    await steps.tap('DoneButton');
 
     for (let n = 1; n <= 5; n++) {
-      await steps.tap('Marker_s' + n);
-      expect(findSceneObjectByName('Marker_s' + n)!.enabled).toBe(false);
-      expect(assistant().indexOf(`Step ${n + 1} of 6: `) === 0).toBe(true);
+      const s = plan[n - 1];
+      expect(textOf('StepTitle')).toBe(`Step ${n} of 5${s.careful ? ' · careful' : ''}`);
+      expect(textOf('StepText')).toBe(s.howTo);
+      await this.watchAnimation(s.trees[0]);
+      if (n === 2) {
+        // Replay shows it again without moving on
+        await steps.tap('ReplayButton');
+        expect(textOf('StepTitle')).toBe('Step 2 of 5');
+        await this.watchAnimation(s.trees[0]);
+      }
+      await steps.tap('DoneButton');
     }
-
-    await steps.tap('BackButton');
-    expect(assistant().indexOf('Step 5 of 6: ') === 0).toBe(true);
-    expect(findSceneObjectByName('Marker_s5')!.enabled).toBe(true);
-
-    await steps.tap('Marker_s5');
-    await steps.tap('Marker_s6');
-    expect(assistant()).toBe('All supports off · hook intact. Sand the marks at the base.');
+    expect(plan[4].howTo).toBe(HOW_TO_CAREFUL);
+    expect(textOf('StepTitle')).toBe('All supports off');
+    expect(textOf('StepText')).toBe(FINISH_TEXT);
+    for (const s of plan) for (const id of s.trees) expect(partShown('Tree_' + id, 'Trunk')).toBe(false);
   }
 }

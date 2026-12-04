@@ -1,9 +1,10 @@
-// LastPrintLeafSteps - shared LEAF steps for The Last Print scenarios (test-only code).
+// The Last Print - shared LEAF steps for the v3 scenarios (one print, pull to centre, removal guide).
 // Taps and drags go through LEAF's DefaultLeafInteractor; state is read from the rendered text
-// (AssistantText, SizeText, ScaleText, MeasureLabel1/Verdict) and the ActivePrint transform.
+// (AssistantText, StepTitle, StepText, Length/Verdict) and the Print / Scaler / Tree_* transforms.
 import { DefaultLeafInteractor } from 'Leaf.lspkg/Interactors/interactor/DefaultLeafInteractor';
 import { findInteractablesByName } from 'Leaf.lspkg/Interactors/InteractableUtils';
 import { findSceneObjectByName, sleep } from 'Leaf.lspkg/Utils/common/Utils';
+import { TargetingMode } from 'InteractionKit.lspkg/Core/Interactor/Interactor';
 
 /** Longer than LastPrintMain.pressSettleSecs (0.6 s), so each press counts. */
 export const SETTLE_MS = 800;
@@ -23,16 +24,35 @@ export class LastPrintLeafSteps extends DefaultLeafInteractor {
   async dragBy(name: string, perUpdate: vec3, durationMs: number): Promise<void> {
     const target = findInteractablesByName(name, undefined, true)[0];
     if (!target) throw new Error(`Interactable "${name}" not found or not enabled`);
-    await this.drag(target, perUpdate, durationMs);
+    // like a hand pinching the object itself (direct): it keeps its offset and moves by perUpdate a frame
+    const prev = this.targetingMode;
+    this.targetingMode = TargetingMode.Direct;
+    try {
+      await this.drag(target, perUpdate, durationMs);
+    } finally {
+      this.targetingMode = prev;
+    }
     await sleep(SETTLE_MS);
   }
 
-  /** Brings the demo bracket out and checks the two spot edges (62.0 mm gap). */
-  async bracketAndMeasure(): Promise<void> {
-    await this.tap('ShelfItem_bracket');
-    await this.tap('SpotEdgeLeft');
-    await this.tap('SpotEdgeRight');
+  /** Grabs the small print and pulls it toward the centre ring in short drags until it snaps. */
+  async pullToCentre(): Promise<void> {
+    const zone = obj('SnapZone').getTransform().getWorldPosition();
+    for (let i = 0; i < 10; i++) {
+      const p = obj('Print').getTransform().getWorldPosition();
+      const rest = zone.sub(p);
+      if (rest.length < 4) break;
+      await this.dragBy('Print', rest.uniformScale(1 / 25), 300);
+    }
+    // the last release inside the ring snaps it; the grow takes about 0.6 s
+    await sleep(1000);
   }
+}
+
+export function obj(name: string): SceneObject {
+  const so = findSceneObjectByName(name);
+  if (!so) throw new Error(`${name} not found`);
+  return so;
 }
 
 export function textOf(name: string): string {
@@ -46,13 +66,42 @@ export function assistant(): string {
   return textOf('AssistantText');
 }
 
-export function activePrint(): SceneObject {
-  const so = findSceneObjectByName('ActivePrint');
-  if (!so) throw new Error('ActivePrint not found');
-  return so;
+/** The print's shown scale (the Scaler child carries it; the grab root stays unit scale). */
+export function printScale(): number {
+  return obj('Scaler').getTransform().getLocalScale().x;
+}
+
+/** Is any RenderMeshVisual on `name` (or its first child) drawing? */
+export function visible(name: string): boolean {
+  const so = findSceneObjectByName(name);
+  if (!so || !so.isEnabledInHierarchy) return false;
+  const rmv = so.getComponent('Component.RenderMeshVisual') as RenderMeshVisual;
+  return !!rmv && rmv.enabled;
 }
 
 export async function waitForLens(): Promise<void> {
   // LastPrintMain wires everything in OnStart; give the lens and IK a moment
   await sleep(1500);
+}
+
+/** The RenderMeshVisual on the child `child` of `parent` (e.g. Tree_t1 / Trunk). */
+export function partVisual(parent: string, child: string): RenderMeshVisual | null {
+  const p = findSceneObjectByName(parent);
+  if (!p) return null;
+  for (let i = 0; i < p.getChildrenCount(); i++) {
+    const c = p.getChild(i);
+    if (c.name === child) return c.getComponent('Component.RenderMeshVisual') as RenderMeshVisual;
+  }
+  return null;
+}
+
+export function partShown(parent: string, child: string): boolean {
+  const v = partVisual(parent, child);
+  return !!v && v.enabled && v.getSceneObject().isEnabledInHierarchy;
+}
+
+export function colorOf(parent: string, child: string): vec4 {
+  const v = partVisual(parent, child);
+  if (!v) throw new Error(`${parent}/${child} has no visual`);
+  return v.mainMaterial.mainPass.baseColor as vec4;
 }

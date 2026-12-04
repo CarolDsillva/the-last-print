@@ -1,32 +1,40 @@
-// DC2: the print can be moved (grab), rotated (Turn 90°) and scaled (slider), with the percentage shown.
+// DC2: supports look like PLA tree supports: round footprints, grey trunks splitting into branches,
+// magenta tips under the overhang, and a denser group of short branches at the pillar junction.
 import { Scenario } from 'Leaf.lspkg/Scenarios/scenario/Scenario';
 import { expect } from 'Leaf.lspkg/Utils/common/Expect';
-import { LastPrintLeafSteps, textOf, activePrint, waitForLens } from './LastPrintLeafSteps';
+import { LastPrintLeafSteps, colorOf, obj, partShown, waitForLens } from './LastPrintLeafSteps';
+import { treeShapes } from '../../Scripts/core/trees';
 
 @component
 export class LastPrintDC2Scenario extends Scenario {
   async run(): Promise<void> {
     await waitForLens();
-    const steps = new LastPrintLeafSteps();
-    await steps.tap('ShelfItem_bracket');
+    await new LastPrintLeafSteps().pullToCentre();
 
-    // grab and move
-    const before = activePrint().getTransform().getWorldPosition();
-    await steps.dragBy('ActivePrint', new vec3(0.4, 0.2, 0), 600);
-    const after = activePrint().getTransform().getWorldPosition();
-    expect(after.distance(before)).toBeGreaterThan(1);
+    const shapes = treeShapes();
+    expect(shapes.length).toBe(11);
+    for (const s of shapes) {
+      // each tree is drawn: footprint + trunk + branches (Trunk mesh) and its tips
+      expect(partShown('Tree_' + s.id, 'Trunk')).toBe(true);
+      expect(partShown('Tree_' + s.id, 'Tips')).toBe(true);
+      // trunk splits below its tips, which sit under the part
+      expect(s.split.y).toBeLessThan(Math.min(...s.tips.map(p => p.y)));
+      const pos = obj('Tree_' + s.id).getTransform().getLocalPosition();
+      expect(pos.y).toBeCloseTo(0, 3);
+    }
+    // light-grey trunks, magenta tips
+    const trunk = colorOf('Tree_t1', 'Trunk');
+    expect(trunk.r).toBeGreaterThan(0.7);
+    expect(Math.abs(trunk.r - trunk.b)).toBeLessThan(0.1);
+    const tip = colorOf('Tree_t1', 'Tips');
+    expect(tip.r).toBeGreaterThan(0.9);
+    expect(tip.g).toBeLessThan(0.5);
+    expect(tip.b).toBeGreaterThan(0.7);
 
-    // Turn 90° about up
-    await steps.tap('TurnButton');
-    const q = activePrint().getTransform().getWorldRotation();
-    expect(Math.abs(q.y)).toBeCloseTo(0.7071, 2);
-    expect(Math.abs(q.w)).toBeCloseTo(0.7071, 2);
-
-    // scale with the slider: the percentage moves off 100 % and the size follows
-    await steps.dragBy('ScaleSlider', new vec3(0.3, 0, 0), 600);
-    const pct = textOf('ScaleText');
-    expect(pct.endsWith('%')).toBe(true);
-    expect(pct).not.toBe('100%');
-    expect(textOf('SizeText')).not.toBe('60 × 72 × 28 mm');
+    // the denser group at the pillar junction: 4 short-branched trees close together
+    const junction = shapes.filter(s => s.foot.x < 0);
+    expect(junction.length).toBe(4);
+    for (const s of junction) expect(Math.min(...s.tips.map(p => p.y)) - s.split.y).toBeLessThan(0.3);
+    expect(Math.abs(junction[1].foot.z - junction[0].foot.z)).toBeLessThan(0.6);
   }
 }
