@@ -19,6 +19,7 @@ The user has just printed a curved tube on their FDM printer in PLA, covered in 
 - Stand-in for the preview: the print is a 3D stand-in with procedurally built tree supports from a data list (first guess, later updated from the learner's slicer screenshot). The fit check measures a virtual wall spot stand-in. The Lens and the demo video say plainly that the real version would recognise the print with the camera.
 
 ## The print
+- **Update (learner, Dec 4 late): the print is the learner's own STL, `obj_1_Support Test.stl` (copied to `exports/support_test.stl`): an overhang test, 29 × 20 × 20 mm, a 9 mm pillar with a 20 mm arm cantilevered sideways whose 20 × 20 mm underside (14.9 mm above the plate) carries the tree supports. It replaces the curved tube below. The guide has 5 steps (default): outer free-edge trees first, then toward the pillar, then the middle of the underside, and last the dense, careful group at the pillar junction.**
 - One object only: a curved tube / arch. A thick tube that starts low on one side and curves up and over to the other end, about 9 cm long (default), tube diameter about 1.4 cm (default).
 - Printed on FDM in PLA with tree (organic) supports. STL exported to `exports/` for printing.
 
