@@ -6,6 +6,8 @@
 
 *Redesigned on Dec 4 2026. The first concept (one twin through four stages: Preview, First layer, Supports, Fit test, with a learned v2) was built and is kept at commit `a90cc1f` on branch `redesign/print-assistant`. The learner replaced it with this simpler two-job assistant. The build brief is `devpost/design-brief.md`.*
 
+> **v3 refocus (Dec 4 2026, late):** the learner narrowed the Lens to ONE print: a curved PLA tube printed on FDM with tree supports. The support-removal guide is the hero, run like a training scenario: pull the print to the centre, each step's trees glow, a pliers animation plays, a glass step card offers Done / Replay / Back, and a layer switch shows Print / Supports / Contact points, all in a holographic look. Move, rotate, zoom and the pinch-to-measure fit check stay as light basics. The shelf, vase, phone stand and wall bracket are dropped; that build is kept at commit `7374181`. The build spec is `devpost/design-brief.md`. The sections below describe the v2 shelf version and are kept for history.
+
 ## 1. Intent and why
 
 3D printing wastes time and plastic at two moments where your hands are busy and your eyes are on a physical thing:
