@@ -52,7 +52,7 @@ export class LastPrintSupportsController extends BaseScriptComponent {
   readonly onSequenceChanged: PublicApi<SupportSequenceChange> = this.onSequenceChangedEvent.publicApi();
 
   private supports: Support[] = [];
-  private seq: SupportSequence | null = null;
+  private seq: SupportSequence<Support> | null = null;
   private clipMesh: ClipMeshApi | null = null;
   private clipMeshResolved = false;
   private tintedSupports: { [name: string]: boolean } = {};
