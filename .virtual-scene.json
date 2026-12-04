@@ -1905,6 +1905,48 @@
           }
         }
       ]
+    },
+    {
+      "id": "e399ed97-33f5-4676-891b-119fe82a7b73",
+      "name": "LeafIndex",
+      "enabled": true,
+      "parentId": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "layers": 1,
+      "components": [
+        {
+          "id": "bdfd1b6b-6edc-4c2d-94fb-6be561955eca",
+          "type": "ScriptComponent",
+          "name": "LeafIndex",
+          "enabled": true,
+          "properties": {
+            "scriptAsset": "@asset:Tests/Leaf/LeafIndex.ts",
+            "name": "LeafIndex",
+            "enabled": true,
+            "sceneObject": "@sceneObject:LeafIndex",
+            "isPrefabInstanceRoot": false,
+            "hasPrefabChanges": false,
+            "id": "bdfd1b6b-6edc-4c2d-94fb-6be561955eca",
+            "type": "ScriptComponent"
+          }
+        }
+      ]
     }
   ],
   "assets": [
