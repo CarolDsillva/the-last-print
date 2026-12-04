@@ -1225,6 +1225,13 @@
           "name": "LastPrintMain",
           "enabled": true,
           "properties": {
+            "pressSettleSecs": {
+              "isScriptInput": true,
+              "value": 0.6000000238418579,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Ignore a second press this soon after the last one (s): a hand pulling back through a button that just appeared is not a press\", \"widget\":\"slider\", \"min\":0, \"max\":1.5, \"step\":0.05}",
+              "defaultValue": "0.6"
+            },
             "measureUI": {
               "isScriptInput": true,
               "value": {
@@ -1307,11 +1314,12 @@
             "inputNames.1": "markersUI",
             "inputNames.2": "measure",
             "inputNames.3": "measureUI",
-            "inputNames.4": "printCtl",
-            "inputNames.5": "printUI",
-            "inputNames.6": "sfxVolume",
-            "inputNames.7": "shelf",
-            "inputNames.8": "shelfUI",
+            "inputNames.4": "pressSettleSecs",
+            "inputNames.5": "printCtl",
+            "inputNames.6": "printUI",
+            "inputNames.7": "sfxVolume",
+            "inputNames.8": "shelf",
+            "inputNames.9": "shelfUI",
             "name": "LastPrintMain",
             "enabled": true,
             "sceneObject": "@sceneObject:LastPrint",

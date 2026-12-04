@@ -43,12 +43,18 @@ export class LastPrintMain extends BaseScriptComponent {
   @hint('Radius of the support-marker fan around the part (cm)')
   @widget(new SliderWidget(6, 14, 0.5))
   markerRadiusCm: number = 7.5;
+
+  @input
+  @hint("Ignore a second press this soon after the last one (s): a hand pulling back through a button that just appeared is not a press")
+  @widget(new SliderWidget(0, 1.5, 0.05))
+  pressSettleSecs: number = 0.6;
   @ui.group_end
 
   private session = new PrintSession();
   private audio: LastPrintAudio | null = null;
   private markerLocal: Record<string, vec3> = {};
   private ready = false;
+  private lastPressAt = -10;
 
   onAwake(): void {
     this.createEvent('OnStartEvent').bind(() => this.start());
@@ -74,23 +80,34 @@ export class LastPrintMain extends BaseScriptComponent {
     this.audio = new LastPrintAudio(this.getSceneObject(), this.sfxVolume);
 
     this.shelfUI.setItems(this.shelf.itemInfo(), 26);
-    this.shelf.onPick.add(id => this.pick(id));
-    this.printUI.onTurn.add(() => this.turn());
+    this.shelf.onPick.add(id => { if (this.press('pick ' + id)) this.pick(id); });
+    this.printUI.onTurn.add(() => { if (this.press('turn')) this.turn(); });
     this.printUI.onScale.add(v => this.scaleTo(v));
     this.printUI.onScaleReleased.add(() => {
       if (this.session.getScale() === 1) this.printUI.setSliderValue(0.5);
     });
-    this.printUI.onRemoveSupports.add(() => this.startSupports());
-    this.printUI.onBack.add(() => this.back());
-    this.printUI.onDone.add(() => this.endSupports());
-    this.printUI.onClear.add(() => { this.audio?.play('click'); this.measure.clear(); });
-    this.markersUI.onMarker.add(id => this.markerPinched(id));
+    this.printUI.onRemoveSupports.add(() => { if (this.press('remove supports')) this.startSupports(); });
+    this.printUI.onBack.add(() => { if (this.press('back')) this.back(); });
+    this.printUI.onDone.add(() => { if (this.press('done')) this.endSupports(); });
+    this.printUI.onClear.add(() => { if (this.press('clear')) { this.audio?.play('click'); this.measure.clear(); } });
+    this.markersUI.onMarker.add(id => { if (this.press('marker ' + id)) this.markerPinched(id); });
     this.measure.onPinsChanged.add(n => { this.session.setPins(n === 1 ? 1 : 0); if (n === 1) this.audio?.play('tick'); this.refresh(); });
     this.measure.onMeasured.add(m => this.measured(m));
     this.measure.onCleared.add(() => { this.session.clearMeasurements(); this.refresh(); });
     this.ready = true;
     this.refresh();
     print(`${LOG} main: ready`);
+  }
+
+  /** Debounce for discrete presses (see pressSettleSecs). */
+  private press(what: string): boolean {
+    const t = getTime();
+    if (t - this.lastPressAt < this.pressSettleSecs) {
+      print(`${LOG} main: ignored ${what} (${((t - this.lastPressAt) * 1000).toFixed(0)} ms after the last press)`);
+      return false;
+    }
+    this.lastPressAt = t;
+    return true;
   }
 
   private find(typeName: string): any {
@@ -127,6 +144,11 @@ export class LastPrintMain extends BaseScriptComponent {
 
   private scaleTo(v: number): void {
     if (!this.session.current() || this.session.isSupportsMode()) return;
+    // the slider reappears under the hand that just pressed Done / Remove: a sweep through it is not a drag
+    if (getTime() - this.lastPressAt < this.pressSettleSecs) {
+      this.printUI.setSliderValue(scaleToSlider(this.session.getScale()));
+      return;
+    }
     const s = sliderToScale(v);
     if (s === this.session.getScale()) return;
     this.session.setScale(s);
@@ -161,7 +183,7 @@ export class LastPrintMain extends BaseScriptComponent {
     const hookLocal = this.printCtl.rootLocal({ x: hook.x, y: hook.y, z: front });
     this.markersUI.show(true);
     this.markersUI.setMarkers(specs, p.fragile ? p.fragile.note : 'Careful',
-      new vec3(hookLocal.x, -p.sizeMm.h / 20 - 1.4, hookLocal.z), -this.markerRadiusCm - 3);
+      new vec3(hookLocal.x, -p.sizeMm.h / 20 - 1.4, hookLocal.z), this.markerRadiusCm + 5.4);
     this.refresh();
   }
 
@@ -216,7 +238,7 @@ export class LastPrintMain extends BaseScriptComponent {
     const halfH = this.printCtl.halfHeightCm();
     const halfW = this.printCtl.halfWidthCm();
     if (supports) {
-      this.printUI.setLayout(halfH, this.markerRadiusCm + 1.5, this.markerRadiusCm + 3.2, 1);
+      this.printUI.setLayout(halfH, this.markerRadiusCm - 2, this.markerRadiusCm + 3.2, -1);
       const cur = this.session.currentSupport();
       const removed = this.session.removedSupports();
       this.printCtl.setSupportState(cur ? cur.id : null, removed, this.markerLocal);

@@ -76,6 +76,7 @@ export class PrintSession {
   startSupports(): PrintSupport | null {
     if (!this.print || !this.print.isDemo) return null;
     this.scale = 1;
+    this.rot = IDENTITY; // the printed-part stand-in is shown upright
     this.seq = new SupportSequence(this.print.supports, this.print.fragile ? this.print.fragile.label : 'part');
     return this.seq.current();
   }

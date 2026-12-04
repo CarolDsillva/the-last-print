@@ -33,6 +33,7 @@
     markersUI: false
     measure: false
     measureUI: false
+    pressSettleSecs: false
     printCtl: false
     printUI: false
     sfxVolume: false
@@ -56,6 +57,7 @@
       markersUI: !<MappingBased.AssignableType_7> 00000000-0000-0000-0000-000000000000
       sfxVolume: 0.700000
       markerRadiusCm: !<float> 9.000000
+      pressSettleSecs: 0.400000
   ScriptTypes:
     -
       {}
@@ -75,4 +77,5 @@
     - '// @ui {"widget":"group_start", "label":"Settings"}'
     - '// @input float sfxVolume = 0.7 {"hint":"Sound cue volume (0 = silent)", "widget":"slider", "min":0, "max":1, "step":0.05}'
     - '// @input float markerRadiusCm = 7.5 {"hint":"Radius of the support-marker fan around the part (cm)", "widget":"slider", "min":6, "max":14, "step":0.5}'
+    - '// @input float pressSettleSecs = 0.6 {"hint":"Ignore a second press this soon after the last one (s): a hand pulling back through a button that just appeared is not a press", "widget":"slider", "min":0, "max":1.5, "step":0.05}'
     - '// @ui {"widget":"group_end"}'

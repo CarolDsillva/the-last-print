@@ -911,6 +911,7 @@
       markersUI: !<MappingBased.AssignableType_7> fec66c08-165a-4fcd-a0e8-948481d16d62
       sfxVolume: 0.700000
       markerRadiusCm: 7.500000
+      pressSettleSecs: 0.600000
   ScriptTypes:
     "":
       {}

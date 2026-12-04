@@ -87,3 +87,14 @@ test('only the demo print has Remove supports', () => {
   assert.equal(s.canRemoveSupports(), false);
   assert.equal(s.startSupports(), null);
 });
+
+test('support mode puts the print upright, so pinned verdicts read the upright width', () => {
+  const s = new PrintSession();
+  s.pick('bracket');
+  s.addMeasurement(A, B, 6);
+  s.turn90();
+  assert.match(s.label(s.measurements()[0]).verdictText, /^Print is 28\.0 mm here/);
+  s.startSupports();
+  assert.deepEqual(s.getRotation(), { x: 0, y: 0, z: 0, w: 1 });
+  assert.equal(s.label(s.measurements()[0]).verdictText, 'Print is 60.0 mm here · fits, 2.0 mm spare');
+});
