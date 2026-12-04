@@ -1,0 +1,74 @@
+- !<AssetImportMetadata/366a158f-8310-4c05-a692-e719d8b2b17b>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> a57daa69-93fe-40b1-81ca-dc42b1a741ad
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> a57daa69-93fe-40b1-81ca-dc42b1a741ad
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> b80976de-7a25-49dc-9fa2-0b149cc536ce
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/b80976de-7a25-49dc-9fa2-0b149cc536ce>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: ce7e85d7-495b-43df-9c6b-7e7dd082a254
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    allowGrabOutsidePreview: false
+    clipV0: false
+    clipV1: false
+    clipV2: false
+    hookFitsColor: false
+    hookLooseColor: false
+    hookNeutralColor: false
+    hookTightColor: false
+    manipulation: false
+    twinOpacity: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - clipV0: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      clipV1: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      clipV2: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      manipulation: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      twinOpacity: 0.350000
+      hookTightColor: !<Vec4> {x: 1.000000, y: 0.270000, z: 0.250000, w: 1.000000}
+      hookFitsColor: !<Vec4> {x: 0.450000, y: 1.000000, z: 0.700000, w: 1.000000}
+      hookLooseColor: !<Vec4> {x: 1.000000, y: 0.750000, z: 0.250000, w: 1.000000}
+      hookNeutralColor: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+      allowGrabOutsidePreview: false
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject clipV0 {"hint":"Clip_v0 twin instance"}'
+    - '// @input SceneObject clipV1 {"hint":"Clip_v1 twin instance"}'
+    - '// @input SceneObject clipV2 {"hint":"Clip_v2 twin instance"}'
+    - '// @input AssignableType_1 manipulation {"hint":"Translate-only manipulation on TwinRoot"}'
+    - '// @input float twinOpacity = 0.5 {"widget":"slider", "min":0, "max":1, "step":0.01}'
+    - '// @input vec4 hookTightColor = {1,0.27,0.25,1} {"widget":"color"}'
+    - '// @input vec4 hookFitsColor = {0.45,1,0.7,1} {"widget":"color"}'
+    - '// @input vec4 hookLooseColor = {1,0.75,0.25,1} {"widget":"color"}'
+    - '// @input vec4 hookNeutralColor = {1,1,1,1} {"widget":"color"}'
+    - // @input bool allowGrabOutsidePreview

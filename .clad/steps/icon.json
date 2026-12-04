@@ -1,0 +1,27 @@
+{
+  "step": "icon",
+  "status": "success",
+  "errors": [],
+  "deviations": [
+    "auto_fix_high not in IconSelector database (auto_awesome also absent); substituted 'upgrade' for Make v2 -> requireAsset('../Icons/upgrade.png')",
+    "stop: IconSelector reported success twice (assetId ab8e64e1-...) but no Assets/Icons/stop.png written; substituted 'stop_circle' for Stop print -> requireAsset('../Icons/stop_circle.png')"
+  ],
+  "retries": 2,
+  "imported": [
+    {"name": "straighten", "path": "Assets/Icons/straighten.png", "bytes": 10667},
+    {"name": "print", "path": "Assets/Icons/print.png", "bytes": 12097},
+    {"name": "play_arrow", "path": "Assets/Icons/play_arrow.png", "bytes": 10289},
+    {"name": "stop_circle", "path": "Assets/Icons/stop_circle.png", "bytes": 16082},
+    {"name": "check_circle", "path": "Assets/Icons/check_circle.png", "bytes": 16548},
+    {"name": "content_cut", "path": "Assets/Icons/content_cut.png", "bytes": 19819},
+    {"name": "arrow_back", "path": "Assets/Icons/arrow_back.png", "bytes": 9929},
+    {"name": "upgrade", "path": "Assets/Icons/upgrade.png", "bytes": 11307},
+    {"name": "restart_alt", "path": "Assets/Icons/restart_alt.png", "bytes": 18518},
+    {"name": "compress", "path": "Assets/Icons/compress.png", "bytes": 13530},
+    {"name": "expand", "path": "Assets/Icons/expand.png", "bytes": 13703},
+    {"name": "swap_horiz", "path": "Assets/Icons/swap_horiz.png", "bytes": 12696},
+    {"name": "warning", "path": "Assets/Icons/warning.png", "bytes": 15195},
+    {"name": "info", "path": "Assets/Icons/info.png", "bytes": 16012}
+  ],
+  "failed_icons": ["auto_fix_high", "stop"]
+}

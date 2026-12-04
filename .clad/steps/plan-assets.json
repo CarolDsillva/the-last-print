@@ -1,0 +1,316 @@
+{
+  "step": "plan-assets",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "All 3D stand-ins (DeskProxy, BuildPlateProxy, ClipTwin, PrintedClipProxy, MeasurePoint) are planned as code-authored MeshBuilder / composed-primitive geometry (backend_hint: meshbuilder), not AI-generated GLBs: the brief requires obvious proxies built exactly to stated dimensions, separately colorable hook faces (red/green/white), six individually fade-able support pieces, and three parametric versions (hook opening 18.0 / 20.0 / 20.3 mm) that a single static GLB cannot provide.",
+    "No background music: this is a hands-busy utility/overlay tool, not a game or ambient experience. Say 'add music' to include a bed.",
+    "Per orchestrator correction: game/data logic reuses existing unit-tested Assets/Scripts/core/ (clipData.ts, twin.ts, fit.ts, supports.ts, loop.ts); this manifest covers only visual/scene assets. Clip twin/print geometry and support pieces are keyed to clipData.ts coordinates and meshName Clip_<v>; clip depth set to 2.5 cm so authored support/first-layer points (z -0.4..1.0) sit inside the envelope."
+  ],
+  "retries": 0,
+  "tier": "interactive",
+  "theme": {
+    "style": "realistic, clean, technical overlay, matte PBR, simple readable shapes",
+    "palette": "light and bright for an additive display: translucent white, warm light-grey, signal orange (supports), signal red (fragile hook / too tight / defect), mint green (fits), soft cyan accents; text white or near-white; nothing black or dark",
+    "mood": "calm, precise, instructional"
+  },
+  "assets": [
+    {
+      "type": "mesh",
+      "name": "DeskProxy",
+      "backend_hint": "meshbuilder",
+      "description": "Obvious proxy desk: plain rectangular light-grey tabletop slab 120 wide x 60 deep with a clearly visible 2.0 cm thick front edge, standing on four slim square legs; flat, unadorned, matte",
+      "animate": "no",
+      "rest": "upright",
+      "target_size_cm": {
+        "x": 120,
+        "y": 75,
+        "z": 60
+      }
+    },
+    {
+      "type": "mesh",
+      "name": "BuildPlateProxy",
+      "backend_hint": "meshbuilder",
+      "description": "Flat square 3D-printer build plate tile lying face-up, light warm-grey textured surface with a thin lighter border; a thin cyan first-layer outline of a C-shaped cable clip drawn on it; one outline corner a separately colorable red segment",
+      "animate": "no",
+      "rest": "flat_on_surface",
+      "target_size_cm": {
+        "x": 22,
+        "y": 0.6,
+        "z": 22
+      }
+    },
+    {
+      "type": "mesh",
+      "name": "ClipTwin",
+      "backend_hint": "meshbuilder",
+      "description": "Desk-edge cable clip, C-shaped hook that slips over a desk edge with a round cable loop on its front; translucent white; hook inner faces are a separate submesh/material slot (recolorable red/green/white); parametric hook opening 18.0 / 20.0 / 20.3 mm for v0/v1/v2; geometry in twin-local cm matching Assets/Scripts/core/clipData.ts (origin at clip base center, hook region near y 2.6, z -0.4); one instance per version named Clip_v0 / Clip_v1 / Clip_v2",
+      "animate": "no",
+      "rest": "upright",
+      "target_size_cm": {
+        "x": 5,
+        "y": 3,
+        "z": 2.5
+      }
+    },
+    {
+      "type": "mesh",
+      "name": "PrintedClipProxy",
+      "backend_hint": "meshbuilder",
+      "description": "Obvious proxy of the freshly printed cable clip: solid light-grey C-shaped hook clip matching ClipTwin geometry (v0), with six separate thin orange support columns under its overhangs, each a distinct child object (Support1..Support6) that can fade out individually; hook region separately colorable red; Support1..Support6 placed at clipData.ts SUPPORTS positions s1..s6 (twin-local cm)",
+      "animate": "no",
+      "rest": "upright",
+      "target_size_cm": {
+        "x": 5,
+        "y": 3,
+        "z": 2.5
+      }
+    },
+    {
+      "type": "mesh",
+      "name": "MeasurePoint",
+      "backend_hint": "meshbuilder",
+      "description": "Small bright cyan sphere marking a pinched point on the desk edge; paired instances joined at runtime by a thin cyan line",
+      "animate": "no",
+      "rest": "upright",
+      "target_size_cm": {
+        "x": 1.5,
+        "y": 1.5,
+        "z": 1.5
+      }
+    },
+    {
+      "type": "sfx",
+      "name": "ButtonClick",
+      "description": "short soft crisp UI click for stage-strip, fix-card and tag buttons"
+    },
+    {
+      "type": "sfx",
+      "name": "MeasureTick",
+      "description": "tiny bright tick when a measure point drops on the desk edge"
+    },
+    {
+      "type": "sfx",
+      "name": "SupportSnip",
+      "description": "short clean flush-cutter snip, small plastic clip, under 200 ms"
+    },
+    {
+      "type": "sfx",
+      "name": "FitOk",
+      "description": "gentle two-note rising confirmation chime for a green fits verdict"
+    },
+    {
+      "type": "sfx",
+      "name": "FitWarn",
+      "description": "soft low two-note falling alert for too tight / defect, not harsh"
+    },
+    {
+      "type": "icon",
+      "name": "straighten",
+      "description": "Adjust to fit / measure gap action"
+    },
+    {
+      "type": "icon",
+      "name": "print",
+      "description": "Print it action"
+    },
+    {
+      "type": "icon",
+      "name": "play_arrow",
+      "description": "Continue print (fix card / strip)"
+    },
+    {
+      "type": "icon",
+      "name": "stop",
+      "description": "Stop print (fix card)"
+    },
+    {
+      "type": "icon",
+      "name": "check_circle",
+      "description": "Done (supports finished) and fits verdict"
+    },
+    {
+      "type": "icon",
+      "name": "content_cut",
+      "description": "support marker / supports stage"
+    },
+    {
+      "type": "icon",
+      "name": "arrow_back",
+      "description": "Back button (restore last support)"
+    },
+    {
+      "type": "icon",
+      "name": "auto_fix_high",
+      "description": "Make v2 action"
+    },
+    {
+      "type": "icon",
+      "name": "restart_alt",
+      "description": "Reset loop action"
+    },
+    {
+      "type": "icon",
+      "name": "compress",
+      "description": "too tight tag"
+    },
+    {
+      "type": "icon",
+      "name": "expand",
+      "description": "too loose tag"
+    },
+    {
+      "type": "icon",
+      "name": "swap_horiz",
+      "description": "misaligned tag"
+    },
+    {
+      "type": "icon",
+      "name": "warning",
+      "description": "first-layer corner lifting fix card"
+    },
+    {
+      "type": "icon",
+      "name": "info",
+      "description": "Simulated detection note"
+    },
+    {
+      "type": "ui",
+      "name": "LastPrintUI",
+      "description": "World-space Specs UI anchored to the twin on the desk (small, light, legible from ~60 cm): stage strip with action/back buttons, fit verdict label, gap readout, first-layer fix card, numbered support markers with reason, removal summary, fit-test tags, pinned tag + suggestion",
+      "elements": [
+        {
+          "element": "hud-panel",
+          "name": "stageStrip",
+          "description": "Small strip 8 cm below the twin; four stage chips with current one lit; 'Simulated detection' note; hosts main action button and Back button; follows the twin",
+          "labels": [
+            "Preview",
+            "First layer",
+            "Supports",
+            "Fit",
+            "Simulated detection"
+          ],
+          "container": "frame"
+        },
+        {
+          "element": "button",
+          "name": "stageActionButton",
+          "description": "Primary action on the strip; label/icon change per stage",
+          "labels": [
+            "Adjust to fit",
+            "Print it",
+            "Continue",
+            "Done",
+            "Make v2",
+            "Reset loop"
+          ],
+          "container": "none"
+        },
+        {
+          "element": "button",
+          "name": "backButton",
+          "description": "Back on the strip; restores last removed support",
+          "labels": [
+            "Back"
+          ],
+          "container": "none"
+        },
+        {
+          "element": "hud-panel",
+          "name": "fitVerdictLabel",
+          "description": "3 cm above the twin, faces user, ~1.2 cm text; red when too tight, green when fits; hidden until second measure point",
+          "labels": [
+            "Opening 20.3 mm · edge 20.0 mm · 0.3 mm too loose",
+            "Opening 20.0 mm · edge 20.0 mm · fits",
+            "Measure again"
+          ],
+          "container": "none"
+        },
+        {
+          "element": "hud-panel",
+          "name": "gapReadout",
+          "description": "Small label at the midpoint of the measure line showing the gap",
+          "labels": [
+            "200.0 mm"
+          ],
+          "container": "none"
+        },
+        {
+          "element": "dialog",
+          "name": "fixCard",
+          "description": "~10 x 5 cm card anchored at the red build-plate corner, only in First layer, with two buttons",
+          "labels": [
+            "Corner lifting",
+            "Raise bed temp +5 °C, then continue",
+            "Continue",
+            "Stop print"
+          ],
+          "container": "frame"
+        },
+        {
+          "element": "button",
+          "name": "supportMarker",
+          "description": "Six numbered 3 cm discs fanned 5-6 cm from their supports on thin leader lines; current one pulses, others small and dim; pinch = next",
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "container": "none"
+        },
+        {
+          "element": "hud-panel",
+          "name": "markerReason",
+          "description": "Reason text under the current pulsing marker",
+          "labels": [
+            "under the hook: cut last, fragile"
+          ],
+          "container": "none"
+        },
+        {
+          "element": "hud-panel",
+          "name": "supportsSummary",
+          "description": "Shown on the twin after the sixth support is removed",
+          "labels": [
+            "6 supports removed · hook untouched"
+          ],
+          "container": "none"
+        },
+        {
+          "element": "button",
+          "name": "hookOpeningTarget",
+          "description": "Pinchable highlight over the hook opening in Fit test that reveals the tags",
+          "labels": [
+            "Pinch hook opening"
+          ],
+          "container": "none"
+        },
+        {
+          "element": "button",
+          "name": "fitTagButtons",
+          "description": "Three 4 cm buttons in a small arc beside the hook opening; hide once one is chosen",
+          "labels": [
+            "too tight",
+            "too loose",
+            "misaligned"
+          ],
+          "container": "none"
+        },
+        {
+          "element": "hud-panel",
+          "name": "pinnedTag",
+          "description": "Chosen tag pinned to the hook with the learned suggestion; stays until Make v2",
+          "labels": [
+            "too tight",
+            "Hook opening +0.3 mm (learned for this printer)"
+          ],
+          "container": "frame"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/2e3ba379-623a-48c5-a4c2-71f5bf823ab5>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> ef426ece-8110-4c2a-8678-202d9533341d
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> ef426ece-8110-4c2a-8678-202d9533341d
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> b2a170d4-df00-4152-877e-59e235720057
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/b2a170d4-df00-4152-877e-59e235720057>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: f286df91-0a05-4863-a498-9af4d09bd956
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    fitVerdictLabel: false
+    gapReadout: false
+    showBacking: false
+    textHeightCm: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - fitVerdictLabel: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      gapReadout: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      textHeightCm: 1.200000
+      showBacking: true
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject fitVerdictLabel {"hint":"Scene-authored FitVerdictLabel (child of TwinRoot). Falls back to a name search."}'
+    - '// @input SceneObject gapReadout {"hint":"Scene-authored GapReadout (under MeasureRoot). Falls back to a name search."}'
+    - '// @input float textHeightCm = 1.2 {"hint":"Verdict text line height in cm"}'
+    - '// @input bool showBacking = true {"hint":"Show a faint translucent backing plate behind each label"}'

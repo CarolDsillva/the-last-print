@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/5f1a54ea-2437-4c59-b3ad-7f79e2b616d5>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 94929c25-168c-4614-823e-6d25ce0d9d40
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 94929c25-168c-4614-823e-6d25ce0d9d40
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 543aede5-8def-460d-a3a2-952736c091e8
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/543aede5-8def-460d-a3a2-952736c091e8>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 1e963bf0-a293-4c92-907b-2611e95b8b3b
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    fadeMs: false
+    hookColor: false
+    markersUI: false
+    supportColor: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - markersUI: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      fadeMs: !<float> 250.000000
+      supportColor: !<Vec4> {x: 1.000000, y: 0.550000, z: 0.150000, w: 1.000000}
+      hookColor: !<Vec4> {x: 1.000000, y: 0.270000, z: 0.250000, w: 1.000000}
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input AssignableType_1 markersUI {"hint":"Support marker UI (numbered pins + summary) driven by this controller"}'
+    - '// @input float fadeMs = 250 {"hint":"Support fade-out duration in milliseconds", "widget":"slider", "min":50, "max":300, "step":10}'
+    - '// @input vec4 supportColor = {1,0.55,0.15,1} {"hint":"Tint for support parts (GLB fallback only)", "widget":"color"}'
+    - '// @input vec4 hookColor = {1,0.27,0.25,1} {"hint":"Fragile hook highlight colour", "widget":"color"}'

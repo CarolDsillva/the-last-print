@@ -1,0 +1,26 @@
+{
+  "step": "skeleton",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Apply 1 created all 10 wrappers/roots but its 6 '_prefab: @asset:GeneratedMeshes/<X>.glb' refs were rejected ('Prefab not found'); apply 2 instantiated the same GLBs by ObjectPrefab asset UUID (@id:...). Downstream re-binds should reference GLB prefabs by @id, not @asset path.",
+    "Structure: each placed mesh is plain wrapper <Name> + child <Name>Mesh prefab root (sole x100 import scale). Exception: Clip_v0 wrapper carries scale 1.02 per plan (twin overlay over PrintedClipProxy).",
+    "Only Clip_v0 (ClipTwin.glb) created under TwinRoot; Clip_v1/Clip_v2 left to the mesh/bootstrap steps (parametric hook variants).",
+    "MeasurePointA/B placed as visible placeholders at world (-10,-16,-44.6)/(-10,-18,-44.6) (MeasureRoot local (-10,+1,0)/(-10,-1,0)); runtime controller repositions them. DeskEdgeMeasureTarget not created (collider/Interactable target, bootstrap owns).",
+    "Proxy meshes render magenta (missing/pink material) in the runtime capture - proxy GLBs carry no usable material; real meshes/materials replace them.",
+    "MeasurePoint runtime bounds report a phantom 20 cm cube; capture shows ~1.5 cm spheres. Other bounds exact: Desk x+-60 y-91..-16 z-105..-45; PrintedClipProxy y-16..-13 z-61.25..-58.75; ClipTwin 1.02x overlay; BuildPlate x-36..-14 y-16..-15.4.",
+    "Project saved via model.project.save()."
+  ],
+  "retries": 1,
+  "applies_used": 2,
+  "apply_errors": ["apply1: Prefab not found for 6 @asset:GeneratedMeshes/*.glb refs (fixed in apply2 via @id)"],
+  "created_roots": ["DeskRoot", "TwinRoot", "BuildPlateRoot", "MeasureRoot"],
+  "instantiated": [
+    {"mesh": "Assets/GeneratedMeshes/DeskProxy.glb", "object_name": "DeskRoot/DeskProxy/DeskProxyMesh", "parent": "DeskProxy (wrapper under DeskRoot @ world 0,-91,-75)", "local_position_cm": [0,0,0], "position_cm": [0,-91,-75], "count": 1},
+    {"mesh": "Assets/GeneratedMeshes/PrintedClipProxy.glb", "object_name": "TwinRoot/PrintedClipProxy/PrintedClipProxyMesh", "parent": "PrintedClipProxy (wrapper under TwinRoot @ world 0,-16,-60)", "local_position_cm": [0,0,0], "position_cm": [0,-16,-60], "count": 1},
+    {"mesh": "Assets/GeneratedMeshes/ClipTwin.glb", "object_name": "TwinRoot/Clip_v0/ClipTwinMesh", "parent": "Clip_v0 (wrapper under TwinRoot, local 0,0,0, scale 1.02)", "local_position_cm": [0,0,0], "position_cm": [0,-16,-60], "count": 1},
+    {"mesh": "Assets/GeneratedMeshes/BuildPlateProxy.glb", "object_name": "BuildPlateRoot/BuildPlateProxy/BuildPlateProxyMesh", "parent": "BuildPlateProxy (wrapper under BuildPlateRoot @ world -25,-16,-60)", "local_position_cm": [0,0,0], "position_cm": [-25,-16,-60], "count": 1},
+    {"mesh": "Assets/GeneratedMeshes/MeasurePoint.glb", "object_name": "MeasureRoot/MeasurePointA/MeasurePointAMesh, MeasureRoot/MeasurePointB/MeasurePointBMesh", "parent": "MeasurePointA/B (wrappers under MeasureRoot @ world 0,-17,-44.6; local -10,+1,0 / -10,-1,0)", "local_position_cm": [[-10,1,0],[-10,-1,0]], "position_cm": [[-10,-16,-44.6],[-10,-18,-44.6]], "count": 2}
+  ],
+  "visible_confirmed": true
+}

@@ -1,0 +1,86 @@
+- !<AssetImportMetadata/25d75074-0f14-408b-b69f-2144aa8b6c3c>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> d8a477fa-0941-4cdf-8877-5721a31ef5ff
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> d8a477fa-0941-4cdf-8877-5721a31ef5ff
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> e151fe76-12b0-4e00-8e4a-c4d1d1a86267
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/e151fe76-12b0-4e00-8e4a-c4d1d1a86267>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 56c3b6b1-3fd3-4119-8536-249d530b137a
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    audio: false
+    debugColliders: false
+    enableVoice: false
+    firstLayer: false
+    fitTestUI: false
+    fixCardUI: false
+    markersUI: false
+    measure: false
+    resetOnLaunch: false
+    stageStrip: false
+    supports: false
+    twin: false
+    verdictUI: false
+    voice: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - resetOnLaunch: true
+      enableVoice: true
+      debugColliders: false
+      stageStrip: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      verdictUI: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      fixCardUI: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      markersUI: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      fitTestUI: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      twin: !<MappingBased.AssignableType_6> 00000000-0000-0000-0000-000000000000
+      measure: !<MappingBased.AssignableType_7> 00000000-0000-0000-0000-000000000000
+      firstLayer: !<MappingBased.AssignableType_8> 00000000-0000-0000-0000-000000000000
+      supports: !<MappingBased.AssignableType_9> 00000000-0000-0000-0000-000000000000
+      audio: !<MappingBased.AssignableType_10> 00000000-0000-0000-0000-000000000000
+      voice: !<MappingBased.AssignableType_11> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input bool resetOnLaunch = true {"hint":"Start every launch at v0 / Preview (deterministic preview + LEAF). Off = restore saved loop."}'
+    - '// @input bool enableVoice = true {"hint":"Listen for next / back / too tight / too loose / misaligned (fails soft without ASR)"}'
+    - '// @input bool debugColliders {"hint":"Wireframe every collider in the scene (diagnosis only)"}'
+    - // @input AssignableType_1 stageStrip
+    - // @input AssignableType_2 verdictUI
+    - // @input AssignableType_3 fixCardUI
+    - // @input AssignableType_4 markersUI
+    - // @input AssignableType_5 fitTestUI
+    - // @input AssignableType_6 twin
+    - // @input AssignableType_7 measure
+    - // @input AssignableType_8 firstLayer
+    - // @input AssignableType_9 supports
+    - // @input AssignableType_10 audio
+    - // @input AssignableType_11 voice

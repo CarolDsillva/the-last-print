@@ -1,0 +1,28 @@
+{
+  "step": "audit-static",
+  "status": "partial",
+  "errors": [],
+  "deviations": [
+    "requireAsset lint: 5 static literal paths, all resolve (compress, expand, swap_horiz in LastPrintFitTestUI.ts; play_arrow, stop_circle in LastPrintFixCardUI.ts). The one non-literal call (LastPrintStageStripUI.ts:164) is reported as an issue.",
+    "Hard Rule 3: no Component.Text, Text createComponent, or UIKit import in non-UI scripts. The *UI.ts modules build panels from UIKit Button, RoundedRectangle and FlexLayout. No hand-rolled BackPlate, RenderMeshVisual panel, or collider-plus-Text button. The remaining setLocalPosition calls are single labels or z-layer offsets, not label stacks. No carve-out annotations; 0 violations.",
+    "2b theme-private writes: 0 hits. 2c BackPlate: 0 hits. 2d dismiss affordance: 0 hits, and no module creates a Frame (ui.json says RoundedRectangle backings were used on purpose because of legacy-line Frame behavior).",
+    "Music: none planned, so the check was skipped.",
+    "core/*.ts: git shows only .meta changes, so the .ts sources are unmodified. Adapters import Loop, getTwin, fitVerdict, measureGapMm, SupportSequence, CLIP_VERSIONS and the types. No forked core logic found. The stage guards in LastPrintMain.handleAction gate routing only. The pre-sort of supports by order in LastPrintSupportsController.begin feeds marker display; sequencing state is SupportSequence. Neither counts as duplication.",
+    "Exposure: no @input is dead (every declared field is referenced at least once beyond its declaration), and no comment claims an exposure that is not wired. No buried balance table (interactive tier).",
+    "SFX: all 5 WAVs are on disk. LastPrintAudioController takes them as @input AudioTrackAsset (hinted paths match LastPrintSceneContracts). Whether the inputs are wired in the scene is for audit-runtime/bootstrap-scripts to verify.",
+    "Meshes: all 6 MeshBuilder components plus meshKit/clipGeometry are present. Proxy GLBs in Assets/GeneratedMeshes are intentional placeholders, per the input payload."
+  ],
+  "retries": 0,
+  "issues": [
+    {"category": "manifest-wiring/requireAsset-dynamic", "severity": "hard", "file": "Assets/Scripts/LastPrintStageStripUI.ts", "detail": "Line 164: loadIcons uses a non-literal path, requireAsset(\"../Icons/\" + name + \".png\"). Lens Studio resolves requireAsset only from static string literals, so the call throws or returns null, and the try/catch silently falls back to text-only buttons. As a result, 7 manifest icons are never wired: arrow_back, straighten, print, play_arrow (strip copy), check_circle, upgrade, restart_alt. ui.json icons_used claims all of these, but only the FitTest/FixCard literals actually load. This is the root of the scripts step's orphan-icon report. Fix: give each ACTION_ICON_NAMES entry a literal requireAsset in a switch, as LastPrintFixCardUI.loadIcon does.", "responsible_step": "ui"},
+    {"category": "manifest-wiring/orphan-icon", "severity": "soft", "file": "Assets/Icons/content_cut.png", "detail": "The plan promises content_cut for the support marker / supports stage, but no script references it. LastPrintSupportMarkersUI.ts loads no icons.", "responsible_step": "ui"},
+    {"category": "manifest-wiring/orphan-icon", "severity": "soft", "file": "Assets/Icons/warning.png", "detail": "The plan promises warning for the first-layer corner-lifting fix card, but no script references it. LastPrintFixCardUI.loadIcon only handles play_arrow and stop_circle.", "responsible_step": "ui"},
+    {"category": "manifest-wiring/orphan-icon", "severity": "soft", "file": "Assets/Icons/info.png", "detail": "The plan promises info for the Simulated detection note, but no script references it. The note in LastPrintStageStripUI.ts (~line 295) is plain Text.", "responsible_step": "ui"},
+    {"category": "module-shape/file-size", "severity": "soft", "file": "Assets/Scripts/LastPrintFitTestUI.ts", "detail": "418 lines (over 400) with no size reason in the header. It could split into a hook-target/tags view and a pinned-tag card view.", "responsible_step": "ui"},
+    {"category": "module-shape/file-size", "severity": "soft", "file": "Assets/Scripts/LastPrintStageStripUI.ts", "detail": "407 lines (over 400) with no size reason in the header. It could split into chip row, action buttons, and note/icon loading.", "responsible_step": "ui"},
+    {"category": "exposure/knob-cap", "severity": "soft", "file": "Assets/Scripts/LastPrintFixCardUI.ts", "detail": "11 tunable @inputs on an interactive-tier build (cap is about 6): card/leader sizes, 5 colors, 3 font sizes. Keep the highest-value knobs and demote the rest to in-code defaults.", "responsible_step": "ui"},
+    {"category": "exposure/knob-cap", "severity": "soft", "file": "Assets/Scripts/LastPrintFitTestUI.ts", "detail": "10 tunable @inputs (cap is about 6): 6 sizes, 3 colors, leaderTargetTwinLocal. Trim to the highest-value knobs.", "responsible_step": "ui"},
+    {"category": "exposure/knob-cap", "severity": "soft", "file": "Assets/Scripts/LastPrintVerdictUI.ts", "detail": "7 tunable @inputs (cap is about 6): 5 colors, textHeightCm, showBacking. This is a marginal overflow.", "responsible_step": "ui"},
+    {"category": "hygiene/leftover-generator", "severity": "soft", "file": "tempAssetGen/gen_sfx_all.cjs", "detail": "A leftover SFX generator directory sits at the project root. It is untracked and not ignored, so it will show up in commits. It is outside Assets/, so the Lens is unaffected. Delete it or add it to .gitignore.", "responsible_step": "sfx"}
+  ]
+}

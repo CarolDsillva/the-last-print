@@ -1,0 +1,24 @@
+{
+  "step": "audit-runtime",
+  "status": "partial",
+  "errors": [],
+  "deviations": [
+    "Read-only. Used the hidden 'Headless Preview' for queries and captures. Did not refresh or recompile anything, did not touch Preview 1 or Headless Preview 2, and read logs in tail mode only.",
+    "Scene saved: Assets/Scene.scene (mtime 2026-12-03 23:56:29) contains all 9 authored roots. The edit scene and disk agree: 172 SceneObjects in each, and the StageStrip local transform (0,0.5,9 / rot -50,0,0) is the same in both. bootstrap-refit made no writes after the save, so no work exists only in the live session.",
+    "Runtime root order: ThemeManager(0), Camera Object, Lighting, SpectaclesInteractionKit, LastPrintRoot, DeskRoot, TwinRoot, BuildPlateRoot, MeasureRoot. Exactly one ThemeManager, first in order, with _theme=SnapOS3 on disk, which is correct for legacy SpectaclesUIKit. The other two runtime roots (LensConfig-/animate-EventDispatcher) are engine-injected. 'AiPreviewAgent Handler' is the MCP preview helper (saved in Scene.scene at line 1922). It is tooling, not build debris, so it is not counted as an issue.",
+    "Debris: 0 ZZProbe_* objects and 0 '*Probe*' objects among 334 runtime objects.",
+    "Mesh sizes, each read as one snapshot with the ancestor localScale chain: DeskTop is 120x75x60 cm against aabb 120x75x60, chain DeskRoot 1 / DeskProxy 1 / self 1. ClipBody is 5.1x2.856x2.55 against aabb 5x3x2.5, chain TwinRoot 1 / Clip_v0 1.02 (intentional overlay). Both are correct. MeasureBall A/B bounds read as 20 cm cubes, but every node in their chain is 1 and the aabb is 1.5. That is a fallback-cube misread, so the size is unverifiable rather than wrong, which matches bootstrap-refit.",
+    "Not measured at rest: PlateBody/BuildPlateProxy, PrintedClipProxy, Clip_v1/v2, FirstLayerRedCorner, MeasureLine and the FitTags/FixCard UI are all disabled at stage=preview. Support markers spawned on interaction do not exist yet. These are unverified gaps that the orchestrator's play-through owns, not defects.",
+    "runtime_log_status=clean (log tail, no refresh): no lens exceptions or render failures. The lens-side E line 'Failed to resolve dependency ../Icons/\" + name + \".png' is audit-static's hard issue and is not re-reported. 'voice unavailable: ASR error code 1' is a preview/auth limitation and not a defect. Lens Studio account-auth E lines are editor noise.",
+    "Interaction probing was not performed (scope). No conclusions are drawn about tap or Poke behavior.",
+    "Observation, not filed: in the isometric capture the v0 twin renders as a faint, near-transparent grey ghost against the grey desk proxy. Low visibility on an additive display may compound orchestrator issue (2). Worth checking during the play-through."
+  ],
+  "retries": 0,
+  "issues": [
+    {"category": "placement/occlusion", "severity": "hard", "file": "Assets/Scene.scene (TwinRoot/StageStrip)", "detail": "Orchestrator issue (1), corroborated with no contradiction. Runtime StageStripBacking bounds are x -11..11, y -17.75..-13.25, z -53.68..-48.32. Clip_v0 bounds are x +-2.55, y -16..-12.94, z -61.28..-58.72, so the strip sits 5-7 cm in front of the twin along the view axis and spans the twin's whole height band below y -13.25. A front orthographic capture at center (0,-16,-55) shows only the strip: the clip is entirely hidden behind it. The strip's min y of -17.75 is below the desk top at -16 (DeskTop bounds max y -16), so it intersects the desk. The authored local transform is (0,0.5,9) with rot x -50 under TwinRoot.", "responsible_step": "bootstrap-ui"},
+    {"category": "ui/contrast", "severity": "soft", "file": "Assets/Scripts/LastPrintStageStripUI.ts", "detail": "Orchestrator issue (2), corroborated. The isometric capture of StageStrip shows a white backing with a dark-grey primary 'Print it' button and faint text. On an additive display, dark grey renders nearly transparent. No additional numbers beyond the orchestrator's.", "responsible_step": "ui"}
+  ],
+  "scene_saved": true,
+  "debris_found": [],
+  "runtime_log_status": "clean"
+}
