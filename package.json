@@ -3,7 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --import ./tests/resolve-ts.mjs --test \"tests/core/*.test.ts\"",
-    "stl": "node --import ./tests/resolve-ts.mjs tools/genTubeStl.mjs"
+    "test": "node --import ./tests/resolve-ts.mjs --test \"tests/core/*.test.ts\""
   }
 }

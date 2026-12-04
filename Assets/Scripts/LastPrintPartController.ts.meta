@@ -1,0 +1,93 @@
+- !<AssetImportMetadata/51bb24e1-cfd0-4885-a44c-7624670d8859>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> b96805b4-5904-46d5-ae59-1c8eb210c7dd
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> b96805b4-5904-46d5-ae59-1c8eb210c7dd
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 212c8d58-4c65-4d05-8a07-755a5c81ec6a
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/212c8d58-4c65-4d05-8a07-755a5c81ec6a>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 9f4b808c-4b3b-4edb-95f5-4214f2657334
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    debugCollider: false
+    dimOpacity: false
+    glowColor: false
+    growMs: false
+    outlineColor: false
+    printColor: false
+    ringRadiusCm: false
+    snapRadiusCm: false
+    snapZone: false
+    startOffsetCm: false
+    tipColor: false
+    trunkColor: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - snapZone: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      startOffsetCm: !<Vec3> {x: 16.000000, y: -1.000000, z: 4.000000}
+      snapRadiusCm: !<float> 10.000000
+      ringRadiusCm: 6.500000
+      growMs: !<float> 600.000000
+      printColor: !<Vec4> {x: 0.700000, y: 0.930000, z: 1.000000, w: 0.550000}
+      outlineColor: !<Vec4> {x: 0.920000, y: 1.000000, z: 1.000000, w: 0.220000}
+      trunkColor: !<Vec4> {x: 0.820000, y: 0.850000, z: 0.880000, w: 1.000000}
+      tipColor: !<Vec4> {x: 1.000000, y: 0.300000, z: 0.850000, w: 1.000000}
+      glowColor: !<Vec4> {x: 0.550000, y: 0.950000, z: 1.000000, w: 1.000000}
+      dimOpacity: 0.300000
+      debugCollider: false
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">Print – the Support Test part, its supports, grab / snap / zoom</span>"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"References"}'
+    - '// @input SceneObject snapZone {"hint":"Centre snap zone (the soft ring). The print snaps here and grows to true size."}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Placement"}'
+    - '// @input vec3 startOffsetCm = {12,-1,4} {"hint":"Where the small print starts, relative to the snap zone (cm): to the side, a little closer"}'
+    - '// @input float snapRadiusCm = 10 {"hint":"Releasing the print within this distance of the zone snaps it there (cm)", "widget":"slider", "min":3, "max":20, "step":0.5}'
+    - '// @input float ringRadiusCm = 6.5 {"hint":"Snap ring radius (cm)", "widget":"slider", "min":3, "max":12, "step":0.5}'
+    - '// @input float growMs = 600 {"hint":"Snap-and-grow duration (ms)", "widget":"slider", "min":200, "max":1500, "step":50}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Look"}'
+    - '// @input vec4 printColor = "{0.7, 0.93, 1, 0.55}" {"hint":"Print glow colour (slightly translucent)", "widget":"color"}'
+    - '// @input vec4 outlineColor = "{0.92, 1, 1, 0.22}" {"hint":"Thin light outline around the print", "widget":"color"}'
+    - '// @input vec4 trunkColor = "{0.82, 0.85, 0.88, 1}" {"hint":"Tree trunks and branches (light grey)", "widget":"color"}'
+    - '// @input vec4 tipColor = "{1, 0.3, 0.85, 1}" {"hint":"Contact tips (magenta)", "widget":"color"}'
+    - '// @input vec4 glowColor = "{0.55, 0.95, 1, 1}" {"hint":"Glow of the trees in the current step, and the pliers", "widget":"color"}'
+    - '// @input float dimOpacity = 0.3 {"hint":"Opacity of trees that are not in the current step", "widget":"slider", "min":0.05, "max":1, "step":0.05}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Debug"}'
+    - '// @input bool debugCollider {"hint":"Draw the grab collider"}'
+    - '// @ui {"widget":"group_end"}'

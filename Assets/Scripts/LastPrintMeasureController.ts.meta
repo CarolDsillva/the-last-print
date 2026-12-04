@@ -65,7 +65,7 @@
     - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">Wall panel – stand-in for the real spot</span>"}'
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"Spot"}'
-    - '// @input float gapMm = 62 {"hint":"Width of the shelf gap between the two uprights, in mm (the spot being checked)", "widget":"slider", "min":20, "max":150, "step":0.5}'
+    - '// @input float gapMm = 25 {"hint":"Width of the shelf gap between the two uprights, in mm (the spot being checked)", "widget":"slider", "min":20, "max":150, "step":0.5}'
     - '// @input float panelWidthCm = 50 {"hint":"Panel width (cm)", "widget":"slider", "min":20, "max":80, "step":1}'
     - '// @input float panelHeightCm = 40 {"hint":"Panel height (cm)", "widget":"slider", "min":20, "max":60, "step":1}'
     - '// @input float snapRadiusCm = 1.5 {"hint":"Snap a pinch onto a spot edge when it lands within this distance (cm). 0 = off", "widget":"slider", "min":0, "max":4, "step":0.1}'

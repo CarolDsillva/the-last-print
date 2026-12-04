@@ -10,7 +10,7 @@ import { InteractorEvent } from 'InteractionKit.lspkg/Core/Interactor/Interactor
 import { MeshPart, RGBA } from './meshes/meshKit';
 import {
   PanelLayout, drawPanelBoard, drawPanelShelf, drawPanelEdgeMarks, drawDot, drawUnitLine,
-} from './meshes/printMeshes';
+} from './meshes/panelMeshes';
 import { snapToEdge, levelWith, EdgeLine } from './core/measure';
 import { measureGapMm } from './core/fit';
 import type { Vec3 } from './core/vec';
@@ -31,7 +31,7 @@ export class LastPrintMeasureController extends BaseScriptComponent {
   @input
   @hint('Width of the shelf gap between the two uprights, in mm (the spot being checked)')
   @widget(new SliderWidget(20, 150, 0.5))
-  gapMm: number = 62.0;
+  gapMm: number = 25.0;
 
   @input
   @hint('Panel width (cm)')

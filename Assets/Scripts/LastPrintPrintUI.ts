@@ -1,32 +1,40 @@
-// LastPrintPrintUI - passive view that travels with the active print (on the authored PrintUI object).
-// Shows: the assistant line just above the print (always), the size label just under it, and a
-//   controls column beside it (Turn 90°, scale slider + %, Remove supports; Back / Done in support
-//   mode) plus Clear next to the assistant line. Built from UIKit Button / Slider / FlexLayout.
-// Emits: onTurn, onScale(sliderValue 0..1), onScaleReleased, onRemoveSupports, onBack, onDone, onClear.
+// LastPrintPrintUI - passive view that travels with the print (on the authored PrintUI object).
+// Shows: the assistant line just above the print (always); once the print is placed, the layer
+//   switch (Print · Supports · Contact points) in a column on the left and the one-hand fallbacks
+//   (Turn 90°, Zoom 3x, Clear for the fit check) in a row under it. Groups fade in, never pop.
+//   Built from UIKit Button / FlexLayout.
+// Emits: onLayer(layer), onTurn, onZoom, onClear.
 // Must not: hold domain state or decide anything; LastPrintMain pushes everything it shows.
 import Event, { PublicApi } from 'InteractionKit.lspkg/Utils/Event';
 import { Button } from 'UIKit.lspkg/Scripts/Components/Button/Button';
-import { Slider } from 'UIKit.lspkg/Scripts/Components/Slider/Slider';
 import { addContentToElement } from 'UIKit.lspkg/Scripts/Components/Content/ElementContentFactory';
 import { FlexLayout } from 'UIKit.lspkg/Scripts/Components/Layout2D/Flex/FlexLayout';
 import { FlexItem } from 'UIKit.lspkg/Scripts/Components/Layout2D/Flex/FlexItem';
 import { FlexDirection, FlexJustify, FlexAlign } from 'UIKit.lspkg/Scripts/Components/Layout2D/Flex/FlexTypes';
 import { createChildSceneObjectWithParentLayer } from 'UIKit.lspkg/Scripts/Utility/SceneUtilities';
-import { lightContent, tintButton, TINT_PRIMARY, TINT_SECONDARY, TINT_CHIP_LIT } from './LastPrintUIStyle';
+import { lightContent, tintButton, ButtonTint, TINT_PRIMARY, TINT_SECONDARY, TINT_CHIP_IDLE, TINT_CHIP_LIT } from './LastPrintUIStyle';
 import { makeLabel, LIGHT_TEXT } from './LastPrintTextUI';
+import { Tweener, EASE_MS, lerp } from './LastPrintTween';
+import type { Layer } from './core/session';
 
 const LOG = '[LastPrint] printUI:';
 
-export type PrintUIMode = { printOut: boolean; isDemo: boolean; supportsMode: boolean; measurements: number };
+export type PrintUIMode = { placed: boolean; zoomed: boolean; layer: Layer; measurements: number };
+
+const LAYERS: { key: Layer; label: string; name: string }[] = [
+  { key: 'print', label: 'Print', name: 'LayerPrintButton' },
+  { key: 'supports', label: 'Supports', name: 'LayerSupportsButton' },
+  { key: 'contacts', label: 'Contact points', name: 'LayerContactsButton' },
+];
 
 @component
 export class LastPrintPrintUI extends BaseScriptComponent {
-  @ui.label('<span style="color: #60A5FA;">Print UI – assistant line, size, controls</span>')
+  @ui.label('<span style="color: #60A5FA;">Print UI – assistant line, layer switch, Turn / Zoom</span>')
   @ui.separator
   @ui.group_start('References')
   @input
   @allowUndefined
-  @hint('The ActivePrint object this UI follows (position only, stays facing the user)')
+  @hint('The Print object this UI follows (position only, stays facing the user)')
   follow: SceneObject;
   @ui.group_end
 
@@ -35,62 +43,51 @@ export class LastPrintPrintUI extends BaseScriptComponent {
   @input
   @hint('Assistant line width (cm)')
   @widget(new SliderWidget(16, 50, 1))
-  assistantWidthCm: number = 26;
+  assistantWidthCm: number = 24;
 
   @input
-  @hint('Gap between the print and the controls column (cm)')
-  @widget(new SliderWidget(1, 10, 0.5))
-  columnGapCm: number = 3;
+  @hint('Gap between the print and the controls (cm)')
+  @widget(new SliderWidget(0.5, 8, 0.5))
+  gapCm: number = 1.5;
 
   @input
-  @hint('Button width x height (cm)')
-  buttonSizeCm: vec2 = new vec2(9, 2.6);
+  @hint('Layer button width x height (cm)')
+  layerButtonCm: vec2 = new vec2(8, 2.4);
 
   @input('vec4', '{1, 1, 1, 1}')
   @hint('Assistant line colour')
   @widget(new ColorWidget())
   assistantColor: vec4 = new vec4(1, 1, 1, 1);
-
-  @input('vec4', '{0.88, 0.92, 0.97, 1}')
-  @hint('Size and scale label colour')
-  @widget(new ColorWidget())
-  labelColor: vec4 = new vec4(0.88, 0.92, 0.97, 1);
   @ui.group_end
 
+  private readonly layerEvent = new Event<Layer>();
+  readonly onLayer: PublicApi<Layer> = this.layerEvent.publicApi();
   private readonly turnEvent = new Event<void>();
   readonly onTurn: PublicApi<void> = this.turnEvent.publicApi();
-  private readonly scaleEvent = new Event<number>();
-  readonly onScale: PublicApi<number> = this.scaleEvent.publicApi();
-  private readonly scaleReleasedEvent = new Event<void>();
-  readonly onScaleReleased: PublicApi<void> = this.scaleReleasedEvent.publicApi();
-  private readonly removeSupportsEvent = new Event<void>();
-  readonly onRemoveSupports: PublicApi<void> = this.removeSupportsEvent.publicApi();
-  private readonly backEvent = new Event<void>();
-  readonly onBack: PublicApi<void> = this.backEvent.publicApi();
-  private readonly doneEvent = new Event<void>();
-  readonly onDone: PublicApi<void> = this.doneEvent.publicApi();
+  private readonly zoomEvent = new Event<void>();
+  readonly onZoom: PublicApi<void> = this.zoomEvent.publicApi();
   private readonly clearEvent = new Event<void>();
   readonly onClear: PublicApi<void> = this.clearEvent.publicApi();
 
+  private tween = new Tweener();
   private assistantText!: Text;
-  private sizeText!: Text;
-  private scaleText!: Text;
   private assistantRoot!: SceneObject;
-  private sizeRoot!: SceneObject;
-  private column!: SceneObject;
-  private columnLayout!: FlexLayout;
+  private layerColumn!: SceneObject;
+  private toolRow!: SceneObject;
   private clearRoot!: SceneObject;
-  private slider!: Slider;
-  private rows: Record<string, SceneObject> = {};
-  private suppressSlider = false;
-  private halfH = 4;
-  private columnX = -8;
-  private assistantY = 6.5;
+  private zoomButton!: Button;
+  private zoomLabel: any = null;
+  private layerButtons: Record<string, Button> = {};
+  private shown: Record<string, number> = { layers: 0, tools: 0 };
+  private half = new vec3(4.3, 2.8, 2);
   private lastText = '';
+  private lastLayer: Layer | null = null;
+  private lastZoomed = false;
+  private following = false;
 
   onAwake(): void {
     this.build();
-    this.createEvent('LateUpdateEvent').bind(() => this.track());
+    this.createEvent('LateUpdateEvent').bind(() => { this.tween.update(); this.track(); });
   }
 
   // ---------- public API (pushed by LastPrintMain) ----------
@@ -101,35 +98,28 @@ export class LastPrintPrintUI extends BaseScriptComponent {
     this.lastText = text;
   }
 
-  setSizeText(text: string): void { this.sizeText.text = text; }
-  setScaleText(text: string): void { this.scaleText.text = text; }
-
-  /** Moves the slider knob without echoing onScale. */
-  setSliderValue(v: number): void {
-    this.suppressSlider = true;
-    this.slider.updateCurrentValue(v, false);
-    this.suppressSlider = false;
-  }
-
-  /** Where things sit around the print (root-local cm): label below, line above, column beside. */
-  setLayout(halfHeightCm: number, halfWidthCm: number, assistantY: number, side: number = -1): void {
-    this.halfH = halfHeightCm;
-    this.assistantY = assistantY;
-    this.columnX = (side < 0 ? -1 : 1) * (halfWidthCm + this.columnGapCm + this.buttonSizeCm.x / 2);
+  /** Half size of the print as shown (cm): the UI sits just outside it. */
+  setLayout(half: vec3): void {
+    this.half = half;
     this.place();
   }
 
   setMode(m: PrintUIMode): void {
-    const show = (key: string, on: boolean) => { if (this.rows[key]) this.rows[key].enabled = on; };
-    this.sizeRoot.enabled = m.printOut && !m.supportsMode;
-    this.column.enabled = m.printOut;
-    show('turn', m.printOut && !m.supportsMode);
-    show('scale', m.printOut && !m.supportsMode);
-    show('remove', m.printOut && m.isDemo && !m.supportsMode);
-    show('back', m.supportsMode);
-    show('done', m.supportsMode);
-    this.clearRoot.enabled = m.measurements > 0 && !m.supportsMode;
-    this.columnLayout.refreshChildren();
+    // before the pull the hint stays over the centre ring (where the print should go); after, it rides with the print
+    if (this.following !== m.placed) { this.following = m.placed; this.place(); }
+    // the side controls only exist once the print is at the centre; while zoomed they make room
+    this.fade('layers', m.placed && !m.zoomed, this.layerColumn);
+    this.fade('tools', m.placed, this.toolRow);
+    this.clearRoot.enabled = m.placed && m.measurements > 0;
+    if (m.layer !== this.lastLayer) {
+      for (const l of LAYERS) tintButton(this.layerButtons[l.key], l.key === m.layer ? TINT_CHIP_LIT : TINT_CHIP_IDLE);
+      this.lastLayer = m.layer;
+    }
+    if (!this.zoomLabel) this.zoomLabel = this.findText(this.zoomButton.getSceneObject());
+    if (m.zoomed !== this.lastZoomed && this.zoomLabel) {
+      this.zoomLabel.text = m.zoomed ? 'True size' : 'Zoom 3×';
+      this.lastZoomed = m.zoomed;
+    }
   }
 
   // ---------- build ----------
@@ -138,84 +128,72 @@ export class LastPrintPrintUI extends BaseScriptComponent {
     const root = this.getSceneObject();
     this.assistantRoot = createChildSceneObjectWithParentLayer('AssistantLine', root);
     this.assistantText = makeLabel(this.assistantRoot, 'AssistantText', this.assistantWidthCm, 2.2, this.assistantColor);
-    this.sizeRoot = createChildSceneObjectWithParentLayer('SizeLabel', root);
-    this.sizeText = makeLabel(this.sizeRoot, 'SizeText', 16, 1.4, this.labelColor);
 
-    this.clearRoot = createChildSceneObjectWithParentLayer('ClearButton', root);
-    this.makeButton(this.clearRoot, 'Clear', TINT_SECONDARY, new vec2(6, 2.2), () => this.clearEvent.invoke());
+    this.layerColumn = createChildSceneObjectWithParentLayer('LayerSwitch', root);
+    const col = this.layerColumn.createComponent(FlexLayout.getTypeName()) as FlexLayout;
+    col.direction = FlexDirection.Column;
+    col.width = this.layerButtonCm.x;
+    col.height = 3 * this.layerButtonCm.y + 2 * 0.7;
+    col.justifyContent = FlexJustify.Center;
+    col.alignItems = FlexAlign.Center;
+    col.rowGap = 0.7;
+    for (const l of LAYERS) {
+      const row = this.item(this.layerColumn, l.name.replace('Button', 'Row'), this.layerButtonCm);
+      this.layerButtons[l.key] = this.makeButton(createChildSceneObjectWithParentLayer(l.name, row), l.label,
+        TINT_CHIP_IDLE, this.layerButtonCm, () => this.layerEvent.invoke(l.key));
+    }
+    col.refreshChildren();
 
-    this.column = createChildSceneObjectWithParentLayer('Controls', root);
-    const w = this.buttonSizeCm.x;
-    this.columnLayout = this.column.createComponent(FlexLayout.getTypeName()) as FlexLayout;
-    this.columnLayout.direction = FlexDirection.Column;
-    this.columnLayout.width = w;
-    this.columnLayout.height = 16;
-    this.columnLayout.justifyContent = FlexJustify.Center;
-    this.columnLayout.alignItems = FlexAlign.Center;
-    this.columnLayout.rowGap = 0.8;
+    this.toolRow = createChildSceneObjectWithParentLayer('ToolRow', root);
+    const row = this.toolRow.createComponent(FlexLayout.getTypeName()) as FlexLayout;
+    row.direction = FlexDirection.Row;
+    const tool = new vec2(6.4, 2.4);
+    row.width = 3 * tool.x + 2 * 0.7;
+    row.height = tool.y;
+    row.justifyContent = FlexJustify.Center;
+    row.alignItems = FlexAlign.Center;
+    row.columnGap = 0.7;
+    this.makeButton(createChildSceneObjectWithParentLayer('TurnButton', this.item(this.toolRow, 'TurnRow', tool)), 'Turn 90°',
+      TINT_PRIMARY, tool, () => this.turnEvent.invoke());
+    const zoomObj = createChildSceneObjectWithParentLayer('ZoomButton', this.item(this.toolRow, 'ZoomRow', tool));
+    this.zoomButton = this.makeButton(zoomObj, 'Zoom 3×', TINT_PRIMARY, tool, () => this.zoomEvent.invoke());
+    const clearRow = this.item(this.toolRow, 'ClearRow', tool);
+    this.clearRoot = createChildSceneObjectWithParentLayer('ClearButton', clearRow);
+    this.makeButton(this.clearRoot, 'Clear', TINT_SECONDARY, tool, () => this.clearEvent.invoke());
+    row.refreshChildren();
 
-    this.rows.turn = this.row('TurnRow', this.buttonSizeCm.y);
-    this.makeButton(this.child(this.rows.turn, 'TurnButton'), 'Turn 90°', TINT_PRIMARY, this.buttonSizeCm,
-      () => this.turnEvent.invoke());
-
-    this.rows.scale = this.row('ScaleRow', 4.2);
-    const scaleCol = this.rows.scale.createComponent(FlexLayout.getTypeName()) as FlexLayout;
-    scaleCol.direction = FlexDirection.Column;
-    scaleCol.alignItems = FlexAlign.Center;
-    scaleCol.justifyContent = FlexJustify.Center;
-    scaleCol.rowGap = 0.3;
-    const pctObj = this.child(this.rows.scale, 'ScaleLabel');
-    const pctItem = pctObj.createComponent(FlexItem.getTypeName()) as FlexItem;
-    pctItem.overrideWidth = w;
-    pctItem.overrideHeight = 1.4;
-    this.scaleText = makeLabel(pctObj, 'ScaleText', w, 1.4, this.labelColor);
-    const sliderObj = this.child(this.rows.scale, 'ScaleSlider');
-    const sItem = sliderObj.createComponent(FlexItem.getTypeName()) as FlexItem;
-    sItem.overrideWidth = w;
-    sItem.overrideHeight = 2.2;
-    this.slider = sliderObj.createComponent(Slider.getTypeName()) as Slider;
-    this.slider.size = new vec3(w, 2.2, 1);
-    this.slider.initialize();
-    this.slider.currentValue = 0.5;
-    this.slider.onValueChange.add((v: number) => { if (!this.suppressSlider) this.scaleEvent.invoke(v); });
-    this.slider.onTriggerUp.add(() => this.scaleReleasedEvent.invoke());
-    scaleCol.refreshChildren();
-
-    this.rows.remove = this.row('RemoveRow', this.buttonSizeCm.y);
-    this.makeButton(this.child(this.rows.remove, 'RemoveSupportsButton'), 'Remove supports', TINT_CHIP_LIT,
-      this.buttonSizeCm, () => this.removeSupportsEvent.invoke());
-    this.rows.back = this.row('BackRow', this.buttonSizeCm.y);
-    this.makeButton(this.child(this.rows.back, 'BackButton'), 'Back', TINT_SECONDARY, this.buttonSizeCm,
-      () => this.backEvent.invoke());
-    this.rows.done = this.row('DoneRow', this.buttonSizeCm.y);
-    this.makeButton(this.child(this.rows.done, 'DoneButton'), 'Done', TINT_PRIMARY, this.buttonSizeCm,
-      () => this.doneEvent.invoke());
-    this.columnLayout.refreshChildren();
-
-    this.setMode({ printOut: false, isDemo: false, supportsMode: false, measurements: 0 });
+    this.zoomLabel = this.findText(zoomObj);
+    this.layerColumn.enabled = false;
+    this.toolRow.enabled = false;
     this.place();
   }
 
-  private row(name: string, h: number): SceneObject {
-    const r = createChildSceneObjectWithParentLayer(name, this.column);
-    const item = r.createComponent(FlexItem.getTypeName()) as FlexItem;
-    item.overrideWidth = this.buttonSizeCm.x;
-    item.overrideHeight = h;
-    item.flexShrink = 0;
+  private findText(so: SceneObject): any {
+    const t = so.getComponent('Component.Text');
+    if (t) return t;
+    for (let i = 0; i < so.getChildrenCount(); i++) {
+      const r = this.findText(so.getChild(i));
+      if (r) return r;
+    }
+    return null;
+  }
+
+  private item(parent: SceneObject, name: string, size: vec2): SceneObject {
+    const r = createChildSceneObjectWithParentLayer(name, parent);
+    const it = r.createComponent(FlexItem.getTypeName()) as FlexItem;
+    it.overrideWidth = size.x;
+    it.overrideHeight = size.y;
+    it.flexShrink = 0;
     return r;
   }
 
-  private child(parent: SceneObject, name: string): SceneObject {
-    return createChildSceneObjectWithParentLayer(name, parent);
-  }
-
-  private makeButton(obj: SceneObject, label: string, tint: typeof TINT_PRIMARY, size: vec2, onTap: () => void): Button {
+  private makeButton(obj: SceneObject, label: string, tint: ButtonTint, size: vec2, onTap: () => void): Button {
     const b = obj.createComponent(Button.getTypeName()) as Button;
     b.setVariant({ theme: 'System3', shape: 'Capsule', style: 'Primary' });
     b.size = new vec3(size.x, size.y, 1);
     b.initialize();
     tintButton(b, tint);
-    lightContent(addContentToElement(obj, { text: label, textSize: 40 }), LIGHT_TEXT);
+    lightContent(addContentToElement(obj, { text: label, textSize: 36 }), LIGHT_TEXT);
     b.onTriggerUp.add(() => {
       print(`${LOG} tap ${obj.name}`);
       onTap();
@@ -223,15 +201,31 @@ export class LastPrintPrintUI extends BaseScriptComponent {
     return b;
   }
 
+  /** Fade a group in or out (eased scale + enable), so nothing pops. */
+  private fade(key: string, on: boolean, so: SceneObject): void {
+    const target = on ? 1 : 0;
+    if (this.shown[key] === target && !this.tween.isRunning(key)) return;
+    const from = this.shown[key];
+    if (from === target) return;
+    this.shown[key] = target;
+    so.enabled = true;
+    const t = so.getTransform();
+    this.tween.run(key, EASE_MS, k => {
+      const s = lerp(on ? 0.6 : 1, on ? 1 : 0.6, k);
+      t.setLocalScale(new vec3(s, s, s));
+    }, () => { so.enabled = on; });
+  }
+
   private place(): void {
-    this.assistantRoot.getTransform().setLocalPosition(new vec3(0, this.assistantY, 0.5));
-    this.sizeRoot.getTransform().setLocalPosition(new vec3(0, -this.halfH - 1.6, 0.5));
-    this.column.getTransform().setLocalPosition(new vec3(this.columnX, 0, 0.5));
-    this.clearRoot.getTransform().setLocalPosition(new vec3(this.assistantWidthCm / 2 + 3.5, this.assistantY, 0.5));
+    const h = this.half;
+    // before the pull it sits above the centre ring (radius about 6.5 cm)
+    this.assistantRoot.getTransform().setLocalPosition(new vec3(0, this.following ? h.y + 2.4 : 8, 0.5));
+    this.layerColumn.getTransform().setLocalPosition(new vec3(-(h.x + this.gapCm + this.layerButtonCm.x / 2), 0, 0.5));
+    this.toolRow.getTransform().setLocalPosition(new vec3(0, -(h.y + this.gapCm + 1.2), 0.5));
   }
 
   private track(): void {
-    if (!this.follow || !this.follow.enabled) return;
+    if (!this.following || !this.follow || !this.follow.enabled) return;
     this.getTransform().setWorldPosition(this.follow.getTransform().getWorldPosition());
   }
 }

@@ -1,35 +1,32 @@
 // LastPrintMain - on the authored LastPrint root. Thin orchestrator over core/session.ts.
-// Owns: wiring between the shelf, the active print, the wall-panel measure, and the three UI views;
-//   pushes the assistant line, size/scale text, verdict labels and support steps; plays cues.
-// @inputs: typed refs to the controllers and UI modules (optional; discovered under this root when
-//   not wired), sfx volume, marker fan radius.
+// Owns: wiring between the print (LastPrintPartController), the wall-panel fit check, the print UI
+//   (assistant line, layer switch, Turn / Zoom) and the step card; pushes the assistant line, the
+//   guide card, layer and step state and verdict labels; plays the sound cues.
+// Flow: small print at the side -> pulled into the centre zone -> snaps and grows to true size ->
+//   the layer switch and the card fade in -> 5 removal steps (each glows, then the pliers show how)
+//   -> finish text.
+// @inputs: typed refs (optional; discovered under this root when not wired), sfx volume, debounce.
 // Must not: build geometry or UI itself, or keep state outside PrintSession.
-import { LastPrintShelfController } from './LastPrintShelfController';
-import { LastPrintPrintController } from './LastPrintPrintController';
+import { LastPrintPartController } from './LastPrintPartController';
 import { LastPrintMeasureController, Measurement } from './LastPrintMeasureController';
 import { LastPrintPrintUI } from './LastPrintPrintUI';
-import { LastPrintShelfUI } from './LastPrintShelfUI';
+import { LastPrintStepCardUI } from './LastPrintStepCardUI';
 import { LastPrintMeasureUI } from './LastPrintMeasureUI';
-import { LastPrintSupportMarkersUI, MarkerSpec } from './LastPrintSupportMarkersUI';
 import { LastPrintAudio } from './LastPrintAudio';
-import { PrintSession } from './core/session';
-import { sliderToScale, scaleToSlider } from './core/handling';
-import { fanMarkers } from './core/markers';
+import { PrintSession, Layer } from './core/session';
 
 const LOG = '[LastPrint]';
 
 @component
 export class LastPrintMain extends BaseScriptComponent {
-  @ui.label('<span style="color: #60A5FA;">The Last Print – print assistant</span>')
+  @ui.label('<span style="color: #60A5FA;">The Last Print – support-removal assistant</span>')
   @ui.separator
   @ui.group_start('References')
-  @input @allowUndefined @hint('Shelf of prints') shelf: LastPrintShelfController;
-  @input @allowUndefined @hint('The print brought out at 1:1') printCtl: LastPrintPrintController;
+  @input @allowUndefined @hint('The print: the Support Test part with its tree supports') printCtl: LastPrintPartController;
   @input @allowUndefined @hint('Wall-panel spot stand-in and measuring') measure: LastPrintMeasureController;
-  @input @allowUndefined @hint('Assistant line, size and controls by the print') printUI: LastPrintPrintUI;
-  @input @allowUndefined @hint('Names under the shelf prints') shelfUI: LastPrintShelfUI;
+  @input @allowUndefined @hint('Assistant line, layer switch, Turn / Zoom') printUI: LastPrintPrintUI;
+  @input @allowUndefined @hint('Removal guide card') stepCard: LastPrintStepCardUI;
   @input @allowUndefined @hint('Verdict labels by the measure lines') measureUI: LastPrintMeasureUI;
-  @input @allowUndefined @hint('Numbered support markers') markersUI: LastPrintSupportMarkersUI;
   @ui.group_end
 
   @ui.separator
@@ -40,61 +37,60 @@ export class LastPrintMain extends BaseScriptComponent {
   sfxVolume: number = 0.7;
 
   @input
-  @hint('Radius of the support-marker fan around the part (cm)')
-  @widget(new SliderWidget(6, 14, 0.5))
-  markerRadiusCm: number = 7.5;
+  @hint('Pause after a step lights up before the pliers show how (s)')
+  @widget(new SliderWidget(0, 2, 0.05))
+  stepLeadInSecs: number = 0.6;
 
   @input
   @hint("Ignore a second press this soon after the last one (s): a hand pulling back through a button that just appeared is not a press")
   @widget(new SliderWidget(0, 1.5, 0.05))
   pressSettleSecs: number = 0.6;
+
+  @input
+  @hint('Half size of the space kept clear around the print for the side UI (cm)')
+  stageHalfCm: vec2 = new vec2(4.5, 4.5);
   @ui.group_end
 
   private session = new PrintSession();
   private audio: LastPrintAudio | null = null;
-  private markerLocal: Record<string, vec3> = {};
   private ready = false;
   private lastPressAt = -10;
+  private playAt = -1;
+  private lastRot = { x: 0, y: 0, z: 0, w: 1 };
 
   onAwake(): void {
     this.createEvent('OnStartEvent').bind(() => this.start());
-    this.createEvent('UpdateEvent').bind(() => this.watchRotation());
+    this.createEvent('UpdateEvent').bind(() => this.update());
   }
 
   // ---------- startup ----------
 
   private start(): void {
-    this.shelf = this.shelf || this.find(LastPrintShelfController.getTypeName());
-    this.printCtl = this.printCtl || this.find(LastPrintPrintController.getTypeName());
+    this.printCtl = this.printCtl || this.find(LastPrintPartController.getTypeName());
     this.measure = this.measure || this.find(LastPrintMeasureController.getTypeName());
     this.printUI = this.printUI || this.find(LastPrintPrintUI.getTypeName());
-    this.shelfUI = this.shelfUI || this.find(LastPrintShelfUI.getTypeName());
+    this.stepCard = this.stepCard || this.find(LastPrintStepCardUI.getTypeName());
     this.measureUI = this.measureUI || this.find(LastPrintMeasureUI.getTypeName());
-    this.markersUI = this.markersUI || this.find(LastPrintSupportMarkersUI.getTypeName());
-    const missing = ['shelf', 'printCtl', 'measure', 'printUI', 'shelfUI', 'measureUI', 'markersUI']
-      .filter(k => !(this as any)[k]);
+    const missing = ['printCtl', 'measure', 'printUI', 'stepCard', 'measureUI'].filter(k => !(this as any)[k]);
     if (missing.length) {
       print(`${LOG} main: missing ${missing.join(', ')} — check the scene under LastPrint`);
       return;
     }
     this.audio = new LastPrintAudio(this.getSceneObject(), this.sfxVolume);
 
-    this.shelfUI.setItems(this.shelf.itemInfo(), 26);
-    this.shelf.onPick.add(id => { if (this.press('pick ' + id)) this.pick(id); });
+    this.printCtl.onReleased.add(p => this.released(p));
+    this.printUI.onLayer.add(l => { if (this.press('layer ' + l)) this.setLayer(l); });
     this.printUI.onTurn.add(() => { if (this.press('turn')) this.turn(); });
-    this.printUI.onScale.add(v => this.scaleTo(v));
-    this.printUI.onScaleReleased.add(() => {
-      if (this.session.getScale() === 1) this.printUI.setSliderValue(0.5);
-    });
-    this.printUI.onRemoveSupports.add(() => { if (this.press('remove supports')) this.startSupports(); });
-    this.printUI.onBack.add(() => { if (this.press('back')) this.back(); });
-    this.printUI.onDone.add(() => { if (this.press('done')) this.endSupports(); });
+    this.printUI.onZoom.add(() => { if (this.press('zoom')) this.zoom(); });
     this.printUI.onClear.add(() => { if (this.press('clear')) { this.audio?.play('click'); this.measure.clear(); } });
-    this.markersUI.onMarker.add(id => { if (this.press('marker ' + id)) this.markerPinched(id); });
+    this.stepCard.onDone.add(() => { if (this.press('done')) this.done(); });
+    this.stepCard.onReplay.add(() => { if (this.press('replay')) this.replay(); });
+    this.stepCard.onBack.add(() => { if (this.press('back')) this.back(); });
     this.measure.onPinsChanged.add(n => { this.session.setPins(n === 1 ? 1 : 0); if (n === 1) this.audio?.play('tick'); this.refresh(); });
     this.measure.onMeasured.add(m => this.measured(m));
     this.measure.onCleared.add(() => { this.session.clearMeasurements(); this.refresh(); });
     this.ready = true;
+    this.printCtl.setLayer(this.session.getLayer());
     this.refresh();
     print(`${LOG} main: ready`);
   }
@@ -125,34 +121,75 @@ export class LastPrintMain extends BaseScriptComponent {
 
   // ---------- actions ----------
 
-  private pick(id: string): void {
-    if (!this.session.pick(id)) return;
+  private released(p: vec3): void {
+    if (this.session.isPlaced() || !this.printCtl.withinSnap(p)) return;
+    this.session.snap();
+    this.audio?.play('ok');
+    this.printCtl.snapToCentre(() => this.refresh());
+    this.refresh();
+  }
+
+  private setLayer(l: Layer): void {
+    if (!this.session.isPlaced()) return;
     this.audio?.play('click');
-    this.markersUI.show(false);
-    this.printCtl.show(id);
-    this.shelf.setOut(id);
-    this.printUI.setSliderValue(0.5);
+    this.session.setLayer(l);
+    this.printCtl.setLayer(l);
     this.refresh();
   }
 
   private turn(): void {
-    if (!this.session.current() || this.session.isSupportsMode()) return;
+    if (!this.session.isPlaced()) return;
     this.audio?.play('click');
-    this.printCtl.setRotation(this.session.turn90());
+    this.session.setRotation(this.printCtl.getRotation());
+    const q = this.session.turn90();
+    this.lastRot = q;
+    this.printCtl.rotateTo(q);
     this.refresh();
   }
 
-  private scaleTo(v: number): void {
-    if (!this.session.current() || this.session.isSupportsMode()) return;
-    // the slider reappears under the hand that just pressed Done / Remove: a sweep through it is not a drag
-    if (getTime() - this.lastPressAt < this.pressSettleSecs) {
-      this.printUI.setSliderValue(scaleToSlider(this.session.getScale()));
-      return;
+  private zoom(): void {
+    if (!this.session.isPlaced()) return;
+    this.audio?.play('click');
+    this.session.toggleZoom();
+    this.printCtl.setDisplayScale(this.session.displayScale());
+    this.refresh();
+  }
+
+  private done(): void {
+    const g = this.session.guide;
+    if (!this.session.isPlaced() || !g.card().canDone) return;
+    g.done();
+    this.audio?.play(g.isDone() ? 'ok' : 'snip');
+    this.enterStep();
+  }
+
+  private replay(): void {
+    const g = this.session.guide;
+    if (!g.card().canReplay) return;
+    g.replay();
+    this.audio?.play('click');
+    this.printCtl.playRemoval(g.currentTrees());
+    this.playAt = -1;
+    this.refresh();
+  }
+
+  private back(): void {
+    const g = this.session.guide;
+    if (!g.card().canBack) return;
+    g.back();
+    this.audio?.play('click');
+    this.enterStep();
+  }
+
+  /** A step lights up first; the pliers show how a moment later. */
+  private enterStep(): void {
+    const g = this.session.guide;
+    this.playAt = g.phase() === 'step' ? getTime() + this.stepLeadInSecs : -1;
+    // the trees only show on the Supports layer: bring it back for the guide
+    if (g.phase() === 'step' && this.session.getLayer() !== 'supports') {
+      this.session.setLayer('supports');
+      this.printCtl.setLayer('supports');
     }
-    const s = sliderToScale(v);
-    if (s === this.session.getScale()) return;
-    this.session.setScale(s);
-    this.printCtl.setScale(s);
     this.refresh();
   }
 
@@ -164,98 +201,43 @@ export class LastPrintMain extends BaseScriptComponent {
     this.refresh();
   }
 
-  private startSupports(): void {
-    if (!this.session.canRemoveSupports()) return;
-    this.audio?.play('click');
-    this.session.startSupports();
-    this.printCtl.setSupportMode(true);
-    this.shelf.setVisible(false); // nothing to pick mid-way, and it sat under the bottom markers
-    this.printUI.setSliderValue(scaleToSlider(1));
-    const p = this.session.current()!;
-    const centre = { x: 0, y: p.sizeMm.h / 20 };
-    const fan = fanMarkers(p.supports.map(s => ({ x: s.pos.x, y: s.pos.y })), centre, this.markerRadiusCm, 4);
-    const front = p.sizeMm.d / 10 + 1;
-    const specs: MarkerSpec[] = p.supports.map((s, i) => {
-      const local = this.printCtl.rootLocal({ x: fan[i].x, y: fan[i].y, z: front });
-      this.markerLocal[s.id] = local;
-      return { id: s.id, number: s.order, localPos: local };
-    });
-    this.markersUI.show(true);
-    this.markersUI.setMarkers(specs, p.fragile ? p.fragile.note : 'Careful',
-      // the careful note sits above the part's left edge: leaders fan out below, the verdict sits to the right
-      this.printCtl.rootLocal({ x: -3.5, y: p.sizeMm.h / 10 + 0.9, z: front }), this.markerRadiusCm + 5.4,
-      this.printCtl.rootLocal({ x: centre.x, y: centre.y, z: front }));
-    this.refresh();
-  }
-
-  private markerPinched(id: string): void {
-    const cur = this.session.currentSupport();
-    if (!cur || cur.id !== id) {
-      print(`${LOG} main: marker ${id} is not the current step (${cur ? cur.id : 'done'})`);
-      return;
+  private update(): void {
+    if (!this.ready) return;
+    if (this.playAt >= 0 && getTime() >= this.playAt) {
+      this.playAt = -1;
+      this.printCtl.playRemoval(this.session.guide.currentTrees());
     }
-    this.session.removeCurrent();
-    this.audio?.play(this.session.supportsDone() ? 'ok' : 'snip');
-    this.refresh();
-  }
-
-  private back(): void {
-    if (!this.session.isSupportsMode()) return;
-    this.audio?.play('click');
-    this.session.back();
-    this.refresh();
-  }
-
-  private endSupports(): void {
-    this.audio?.play('click');
-    this.session.endSupports();
-    this.printCtl.setSupportMode(false);
-    this.shelf.setVisible(true);
-    this.markersUI.show(false);
-    this.refresh();
-  }
-
-  /** Two-hand rotate (or grab) can turn the print: keep the verdicts honest. */
-  private watchRotation(): void {
-    if (!this.ready || !this.session.current() || this.session.isSupportsMode()) return;
+    // two-hand rotate changes the print's turn: the verdicts follow it
     const q = this.printCtl.getRotation();
-    const s = this.session.getRotation();
-    const dot = Math.abs(q.x * s.x + q.y * s.y + q.z * s.z + q.w * s.w);
-    if (dot < 0.99999) {
+    const d = Math.abs(q.x * this.lastRot.x + q.y * this.lastRot.y + q.z * this.lastRot.z + q.w * this.lastRot.w);
+    if (d < 0.9995) {
+      this.lastRot = q;
       this.session.setRotation(q);
-      this.refreshLabels();
+      if (this.session.measurements().length) this.refreshLabels();
     }
+    // the side UI sits around a stage at least stageHalfCm big: the part itself is only about 3 cm,
+    // so hugging it would pile the buttons, card and assistant line on top of each other
+    const half = this.printCtl.halfExtentsCm();
+    const lay = new vec3(Math.max(half.x, this.stageHalfCm.x), Math.max(half.y, this.stageHalfCm.y), half.z);
+    this.printUI.setLayout(lay);
+    this.stepCard.setLayout(lay.x);
   }
 
   // ---------- views ----------
 
   private refresh(): void {
     if (!this.ready) return;
-    const st = this.session.assistantState();
-    const supports = this.session.isSupportsMode();
-    this.printUI.setMode({ printOut: st.printOut, isDemo: st.isDemo, supportsMode: supports, measurements: st.measurements });
+    const g = this.session.guide;
+    const placed = this.session.isPlaced();
+    this.printUI.setMode({ placed, zoomed: this.session.isZoomed(), layer: this.session.getLayer(), measurements: this.session.measurements().length });
     this.printUI.setAssistant(this.session.assistant());
-    this.printUI.setSizeText(this.session.sizeText());
-    this.printUI.setScaleText(this.session.scaleText());
-    // lay the UI out around at least the print's 100 % upright size, so scaling down or turning
-    // it never pulls the controls in over the size label or the assistant line
-    const cur0 = this.session.current();
-    const halfH = Math.max(this.printCtl.halfHeightCm(), cur0 ? cur0.sizeMm.h / 20 : 0);
-    const halfW = Math.max(this.printCtl.halfWidthCm(), cur0 ? cur0.sizeMm.w / 20 : 0);
-    if (supports) {
-      this.printUI.setLayout(halfH, this.markerRadiusCm - 2, this.markerRadiusCm + 3.2, -1);
-      const cur = this.session.currentSupport();
-      const removed = this.session.removedSupports();
-      this.printCtl.setSupportState(cur ? cur.id : null, removed, this.markerLocal);
-      this.markersUI.setState(cur ? cur.id : null, removed, cur ? cur.howTo : '');
-    } else {
-      this.printUI.setLayout(halfH, halfW, halfH + 2.6);
-    }
+    this.stepCard.show(placed);
+    this.stepCard.setCard(g.card());
+    this.printCtl.setSupportsState(g.phase() === 'step' ? g.currentTrees() : [], g.removedTrees());
     this.refreshLabels();
-    print(`${LOG} state print=${this.session.current() ? this.session.current()!.id : 'none'} ` +
-      `scale=${this.session.scaleText()} size="${this.session.sizeText()}" supports=${supports} ` +
-      `step=${this.session.step()} removed=[${this.session.removedSupports().join(',')}] ` +
-      `assistant="${this.session.assistant()}"`);
+    const c = g.card();
+    print(`${LOG} state placed=${placed} scale=${this.session.displayScale()} layer=${this.session.getLayer()} ` +
+      `guide=${g.phase()} card="${c.title}" removed=[${g.removedTrees().join(',')}] assistant="${this.session.assistant()}"`);
   }
 
   private refreshLabels(): void {

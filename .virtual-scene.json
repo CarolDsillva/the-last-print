@@ -1225,6 +1225,15 @@
           "name": "LastPrintMain",
           "enabled": true,
           "properties": {
+            "measure": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "4b45b775-19f1-4324-90bb-95d2a986c41a",
+                "name": "LastPrintMeasureController"
+              },
+              "type": "AssignableType_2",
+              "uiInfo": "{\"hint\":\"Wall-panel spot stand-in and measuring\"}"
+            },
             "pressSettleSecs": {
               "isScriptInput": true,
               "value": 0.6000000238418579,
@@ -1238,15 +1247,35 @@
                 "UUID": "6fc1749a-20e9-4ea0-9da9-2865bda19f0a",
                 "name": "LastPrintMeasureUI"
               },
-              "type": "AssignableType_6",
+              "type": "AssignableType_5",
               "uiInfo": "{\"hint\":\"Verdict labels by the measure lines\"}"
             },
-            "markerRadiusCm": {
+            "stepCard": {
               "isScriptInput": true,
-              "value": 7.5,
-              "type": "float",
-              "uiInfo": "{\"hint\":\"Radius of the support-marker fan around the part (cm)\", \"widget\":\"slider\", \"min\":6, \"max\":14, \"step\":0.5}",
-              "defaultValue": "7.5"
+              "value": {
+                "UUID": "9f4e30ef-0a51-4284-9603-fe65dfcf940e",
+                "name": "LastPrintStepCardUI"
+              },
+              "type": "AssignableType_4",
+              "uiInfo": "{\"hint\":\"Removal guide card\"}"
+            },
+            "printCtl": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "4d71d021-5046-4f08-9b71-bb07cafdee59",
+                "name": "LastPrintPartController"
+              },
+              "type": "AssignableType_1",
+              "uiInfo": "{\"hint\":\"The print: the Support Test part with its tree supports\"}"
+            },
+            "printUI": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "d1d507dd-2ee2-4208-8017-c375bbe14a43",
+                "name": "LastPrintPrintUI"
+              },
+              "type": "AssignableType_3",
+              "uiInfo": "{\"hint\":\"Assistant line, layer switch, Turn / Zoom\"}"
             },
             "sfxVolume": {
               "isScriptInput": true,
@@ -1255,71 +1284,30 @@
               "uiInfo": "{\"hint\":\"Sound cue volume (0 = silent)\", \"widget\":\"slider\", \"min\":0, \"max\":1, \"step\":0.05}",
               "defaultValue": "0.7"
             },
-            "markersUI": {
+            "stageHalfCm": {
               "isScriptInput": true,
-              "value": {
-                "UUID": "fec66c08-165a-4fcd-a0e8-948481d16d62",
-                "name": "LastPrintSupportMarkersUI"
-              },
-              "type": "AssignableType_7",
-              "uiInfo": "{\"hint\":\"Numbered support markers\"}"
+              "value": "{x: 4.5, y: 4.5}",
+              "type": "vec2",
+              "uiInfo": "{\"hint\":\"Half size of the space kept clear around the print for the side UI (cm)\"}",
+              "defaultValue": "{4.5,4.5}"
             },
-            "measure": {
+            "stepLeadInSecs": {
               "isScriptInput": true,
-              "value": {
-                "UUID": "4b45b775-19f1-4324-90bb-95d2a986c41a",
-                "name": "LastPrintMeasureController"
-              },
-              "type": "AssignableType_3",
-              "uiInfo": "{\"hint\":\"Wall-panel spot stand-in and measuring\"}"
-            },
-            "printCtl": {
-              "isScriptInput": true,
-              "value": {
-                "UUID": "f9e26660-247a-4b96-96c0-350a3bcbafc6",
-                "name": "LastPrintPrintController"
-              },
-              "type": "AssignableType_2",
-              "uiInfo": "{\"hint\":\"The print brought out at 1:1\"}"
-            },
-            "printUI": {
-              "isScriptInput": true,
-              "value": {
-                "UUID": "d1d507dd-2ee2-4208-8017-c375bbe14a43",
-                "name": "LastPrintPrintUI"
-              },
-              "type": "AssignableType_4",
-              "uiInfo": "{\"hint\":\"Assistant line, size and controls by the print\"}"
-            },
-            "shelf": {
-              "isScriptInput": true,
-              "value": {
-                "UUID": "31afe722-81f9-4afb-879d-0e2156031b0a",
-                "name": "LastPrintShelfController"
-              },
-              "type": "AssignableType_1",
-              "uiInfo": "{\"hint\":\"Shelf of prints\"}"
-            },
-            "shelfUI": {
-              "isScriptInput": true,
-              "value": {
-                "UUID": "ae787d7f-5cc1-4d25-af55-51d694502aa2",
-                "name": "LastPrintShelfUI"
-              },
-              "type": "AssignableType_5",
-              "uiInfo": "{\"hint\":\"Names under the shelf prints\"}"
+              "value": 0.6000000238418579,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Pause after a step lights up before the pliers show how (s)\", \"widget\":\"slider\", \"min\":0, \"max\":2, \"step\":0.05}",
+              "defaultValue": "0.6"
             },
             "scriptAsset": "@asset:Scripts/LastPrintMain.ts",
-            "inputNames.0": "markerRadiusCm",
-            "inputNames.1": "markersUI",
-            "inputNames.2": "measure",
-            "inputNames.3": "measureUI",
-            "inputNames.4": "pressSettleSecs",
-            "inputNames.5": "printCtl",
-            "inputNames.6": "printUI",
-            "inputNames.7": "sfxVolume",
-            "inputNames.8": "shelf",
-            "inputNames.9": "shelfUI",
+            "inputNames.0": "measure",
+            "inputNames.1": "measureUI",
+            "inputNames.2": "pressSettleSecs",
+            "inputNames.3": "printCtl",
+            "inputNames.4": "printUI",
+            "inputNames.5": "sfxVolume",
+            "inputNames.6": "stageHalfCm",
+            "inputNames.7": "stepCard",
+            "inputNames.8": "stepLeadInSecs",
             "name": "LastPrintMain",
             "enabled": true,
             "sceneObject": "@sceneObject:LastPrint",
@@ -1339,7 +1327,7 @@
       "transform": {
         "position": [
           10,
-          -6,
+          4,
           -80
         ],
         "rotation": [
@@ -1383,14 +1371,14 @@
             },
             "gapMm": {
               "isScriptInput": true,
-              "value": 62,
+              "value": 25,
               "type": "float",
               "uiInfo": "{\"hint\":\"Width of the shelf gap between the two uprights, in mm (the spot being checked)\", \"widget\":\"slider\", \"min\":20, \"max\":150, \"step\":0.5}",
-              "defaultValue": "62"
+              "defaultValue": "25"
             },
             "panelWidthCm": {
               "isScriptInput": true,
-              "value": 50,
+              "value": 24,
               "type": "float",
               "uiInfo": "{\"hint\":\"Panel width (cm)\", \"widget\":\"slider\", \"min\":20, \"max\":80, \"step\":1}",
               "defaultValue": "50"
@@ -1418,7 +1406,7 @@
             },
             "panelHeightCm": {
               "isScriptInput": true,
-              "value": 40,
+              "value": 20,
               "type": "float",
               "uiInfo": "{\"hint\":\"Panel height (cm)\", \"widget\":\"slider\", \"min\":20, \"max\":60, \"step\":1}",
               "defaultValue": "40"
@@ -1484,10 +1472,10 @@
           "properties": {
             "caption": {
               "isScriptInput": true,
-              "value": "Stand-in for your wall spot · shelf gap 62.0 mm",
+              "value": "Stand-in for your wall spot · gap 25.0 mm",
               "type": "string",
               "uiInfo": "{\"hint\":\"Caption under the wall panel\"}",
-              "defaultValue": "Stand-in for your wall spot · shelf gap 62.0 mm"
+              "defaultValue": "Stand-in for your wall spot · gap 25.0 mm"
             },
             "labelOffsetCm": {
               "isScriptInput": true,
@@ -1519,251 +1507,15 @@
       ]
     },
     {
-      "id": "b96bab15-4ab3-43be-b6c9-82445224b821",
-      "name": "Shelf",
-      "enabled": true,
-      "parentId": "77f010ec-3fdf-40c5-847a-0ecccc893840",
-      "transform": {
-        "position": [
-          -8,
-          -18,
-          -68
-        ],
-        "rotation": [
-          0,
-          0,
-          0
-        ],
-        "scale": [
-          1,
-          1,
-          1
-        ]
-      },
-      "layers": 1,
-      "components": [
-        {
-          "id": "31afe722-81f9-4afb-879d-0e2156031b0a",
-          "type": "ScriptComponent",
-          "name": "LastPrintShelfController",
-          "enabled": true,
-          "properties": {
-            "boardColor": {
-              "isScriptInput": true,
-              "value": "{x: 0.9, y: 0.9, z: 0.92, w: 0.35}",
-              "type": "vec4",
-              "uiInfo": "{\"hint\":\"Shelf board colour\", \"widget\":\"color\"}",
-              "defaultValue": "{0.9, 0.9, 0.92, 0.35}"
-            },
-            "hoverColor": {
-              "isScriptInput": true,
-              "value": "{x: 1, y: 1, z: 1, w: 0.95}",
-              "type": "vec4",
-              "uiInfo": "{\"hint\":\"Print colour while aimed at\", \"widget\":\"color\"}",
-              "defaultValue": "{1, 1, 1, 0.95}"
-            },
-            "itemScale": {
-              "isScriptInput": true,
-              "value": 0.4000000059604645,
-              "type": "float",
-              "uiInfo": "{\"hint\":\"Size of the prints on the shelf (1 = true size)\", \"widget\":\"slider\", \"min\":0.2, \"max\":1, \"step\":0.05}",
-              "defaultValue": "0.4"
-            },
-            "printColor": {
-              "isScriptInput": true,
-              "value": "{x: 0.92, y: 0.96, z: 1, w: 0.6}",
-              "type": "vec4",
-              "uiInfo": "{\"hint\":\"Print colour on the shelf\", \"widget\":\"color\"}",
-              "defaultValue": "{0.92, 0.96, 1, 0.6}"
-            },
-            "spacingCm": {
-              "isScriptInput": true,
-              "value": 8,
-              "type": "float",
-              "uiInfo": "{\"hint\":\"Distance between prints on the shelf (cm)\", \"widget\":\"slider\", \"min\":4, \"max\":16, \"step\":0.5}",
-              "defaultValue": "8"
-            },
-            "scriptAsset": "@asset:Scripts/LastPrintShelfController.ts",
-            "inputNames.0": "boardColor",
-            "inputNames.1": "hoverColor",
-            "inputNames.2": "itemScale",
-            "inputNames.3": "printColor",
-            "inputNames.4": "spacingCm",
-            "name": "LastPrintShelfController",
-            "enabled": true,
-            "sceneObject": "@sceneObject:Shelf",
-            "isPrefabInstanceRoot": false,
-            "hasPrefabChanges": false,
-            "id": "31afe722-81f9-4afb-879d-0e2156031b0a",
-            "type": "ScriptComponent"
-          }
-        }
-      ]
-    },
-    {
-      "id": "4cb6e0e5-2456-49d3-b836-76f14431b0b4",
-      "name": "ShelfLabels",
-      "enabled": true,
-      "parentId": "b96bab15-4ab3-43be-b6c9-82445224b821",
-      "transform": {
-        "position": [
-          0,
-          0,
-          0
-        ],
-        "rotation": [
-          0,
-          0,
-          0
-        ],
-        "scale": [
-          1,
-          1,
-          1
-        ]
-      },
-      "layers": 1,
-      "components": [
-        {
-          "id": "ae787d7f-5cc1-4d25-af55-51d694502aa2",
-          "type": "ScriptComponent",
-          "name": "LastPrintShelfUI",
-          "enabled": true,
-          "properties": {
-            "labelColor": {
-              "isScriptInput": true,
-              "value": "{x: 0.9, y: 0.94, z: 1, w: 1}",
-              "type": "vec4",
-              "uiInfo": "{\"hint\":\"Label colour\", \"widget\":\"color\"}",
-              "defaultValue": "{0.9, 0.94, 1, 1}"
-            },
-            "title": {
-              "isScriptInput": true,
-              "value": "",
-              "type": "string",
-              "uiInfo": "{\"hint\":\"Optional shelf title (empty = none)\"}"
-            },
-            "scriptAsset": "@asset:Scripts/LastPrintShelfUI.ts",
-            "inputNames.0": "labelColor",
-            "inputNames.1": "title",
-            "name": "LastPrintShelfUI",
-            "enabled": true,
-            "sceneObject": "@sceneObject:ShelfLabels",
-            "isPrefabInstanceRoot": false,
-            "hasPrefabChanges": false,
-            "id": "ae787d7f-5cc1-4d25-af55-51d694502aa2",
-            "type": "ScriptComponent"
-          }
-        }
-      ]
-    },
-    {
-      "id": "984249cd-562e-4568-92d6-1981bc5d5eba",
-      "name": "ActivePrint",
-      "enabled": true,
-      "parentId": "77f010ec-3fdf-40c5-847a-0ecccc893840",
-      "transform": {
-        "position": [
-          -1,
-          -8,
-          -65
-        ],
-        "rotation": [
-          0,
-          0,
-          0
-        ],
-        "scale": [
-          1,
-          1,
-          1
-        ]
-      },
-      "layers": 1,
-      "components": [
-        {
-          "id": "f9e26660-247a-4b96-96c0-350a3bcbafc6",
-          "type": "ScriptComponent",
-          "name": "LastPrintPrintController",
-          "enabled": true,
-          "properties": {
-            "debugCollider": {
-              "isScriptInput": true,
-              "value": false,
-              "type": "bool",
-              "uiInfo": "{\"hint\":\"Draw the grab collider\"}"
-            },
-            "hookColor": {
-              "isScriptInput": true,
-              "value": "{x: 1, y: 0.32, z: 0.26, w: 1}",
-              "type": "vec4",
-              "uiInfo": "{\"hint\":\"Fragile hook colour (support mode)\", \"widget\":\"color\"}",
-              "defaultValue": "{1, 0.32, 0.26, 1}"
-            },
-            "supportColor": {
-              "isScriptInput": true,
-              "value": "{x: 1, y: 0.6, z: 0.15, w: 1}",
-              "type": "vec4",
-              "uiInfo": "{\"hint\":\"Support colour (support mode)\", \"widget\":\"color\"}",
-              "defaultValue": "{1, 0.6, 0.15, 1}"
-            },
-            "printColor": {
-              "isScriptInput": true,
-              "value": "{x: 0.92, y: 0.97, z: 1, w: 0.72}",
-              "type": "vec4",
-              "uiInfo": "{\"hint\":\"Print colour (translucent white)\", \"widget\":\"color\"}",
-              "defaultValue": "{0.92, 0.97, 1, 0.72}"
-            },
-            "removedSupportAlpha": {
-              "isScriptInput": true,
-              "value": 0.07999999821186066,
-              "type": "float",
-              "uiInfo": "{\"hint\":\"Opacity of a support once it is off\", \"widget\":\"slider\", \"min\":0, \"max\":0.5, \"step\":0.01}",
-              "defaultValue": "0.08"
-            },
-            "supportWidthCm": {
-              "isScriptInput": true,
-              "value": 0.5,
-              "type": "float",
-              "uiInfo": "{\"hint\":\"Support column width (cm)\", \"widget\":\"slider\", \"min\":0.2, \"max\":1, \"step\":0.05}",
-              "defaultValue": "0.5"
-            },
-            "supportBodyAlpha": {
-              "isScriptInput": true,
-              "value": 0.9200000166893005,
-              "type": "float",
-              "uiInfo": "{\"hint\":\"Opacity of the part body in support mode (reads better behind the markers)\", \"widget\":\"slider\", \"min\":0.3, \"max\":1, \"step\":0.01}",
-              "defaultValue": "0.92"
-            },
-            "scriptAsset": "@asset:Scripts/LastPrintPrintController.ts",
-            "inputNames.0": "debugCollider",
-            "inputNames.1": "hookColor",
-            "inputNames.2": "printColor",
-            "inputNames.3": "removedSupportAlpha",
-            "inputNames.4": "supportBodyAlpha",
-            "inputNames.5": "supportColor",
-            "inputNames.6": "supportWidthCm",
-            "name": "LastPrintPrintController",
-            "enabled": true,
-            "sceneObject": "@sceneObject:ActivePrint",
-            "isPrefabInstanceRoot": false,
-            "hasPrefabChanges": false,
-            "id": "f9e26660-247a-4b96-96c0-350a3bcbafc6",
-            "type": "ScriptComponent"
-          }
-        }
-      ]
-    },
-    {
       "id": "17e187ed-0332-4b79-833e-e43eb40f5522",
       "name": "PrintUI",
       "enabled": true,
       "parentId": "77f010ec-3fdf-40c5-847a-0ecccc893840",
       "transform": {
         "position": [
-          -1,
-          -8,
-          -65
+          -2.5,
+          -9,
+          -60
         ],
         "rotation": [
           0,
@@ -1784,6 +1536,13 @@
           "name": "LastPrintPrintUI",
           "enabled": true,
           "properties": {
+            "layerButtonCm": {
+              "isScriptInput": true,
+              "value": "{x: 8, y: 2.4}",
+              "type": "vec2",
+              "uiInfo": "{\"hint\":\"Layer button width x height (cm)\"}",
+              "defaultValue": "{8,2.4}"
+            },
             "assistantColor": {
               "isScriptInput": true,
               "value": "{x: 1, y: 1, z: 1, w: 1}",
@@ -1791,50 +1550,35 @@
               "uiInfo": "{\"hint\":\"Assistant line colour\", \"widget\":\"color\"}",
               "defaultValue": "{1, 1, 1, 1}"
             },
-            "columnGapCm": {
-              "isScriptInput": true,
-              "value": 3,
-              "type": "float",
-              "uiInfo": "{\"hint\":\"Gap between the print and the controls column (cm)\", \"widget\":\"slider\", \"min\":1, \"max\":10, \"step\":0.5}",
-              "defaultValue": "3"
-            },
             "assistantWidthCm": {
               "isScriptInput": true,
-              "value": 26,
+              "value": 24,
               "type": "float",
               "uiInfo": "{\"hint\":\"Assistant line width (cm)\", \"widget\":\"slider\", \"min\":16, \"max\":50, \"step\":1}",
-              "defaultValue": "26"
-            },
-            "buttonSizeCm": {
-              "isScriptInput": true,
-              "value": "{x: 9, y: 2.6}",
-              "type": "vec2",
-              "uiInfo": "{\"hint\":\"Button width x height (cm)\"}",
-              "defaultValue": "{9,2.6}"
-            },
-            "labelColor": {
-              "isScriptInput": true,
-              "value": "{x: 0.88, y: 0.92, z: 0.97, w: 1}",
-              "type": "vec4",
-              "uiInfo": "{\"hint\":\"Size and scale label colour\", \"widget\":\"color\"}",
-              "defaultValue": "{0.88, 0.92, 0.97, 1}"
+              "defaultValue": "24"
             },
             "follow": {
               "isScriptInput": true,
               "value": {
-                "UUID": "984249cd-562e-4568-92d6-1981bc5d5eba",
-                "name": "ActivePrint"
+                "UUID": "64ce9fe2-e965-4027-a19e-1e0a5ae1f13b",
+                "name": "Print"
               },
               "type": "SceneObject",
-              "uiInfo": "{\"hint\":\"The ActivePrint object this UI follows (position only, stays facing the user)\"}"
+              "uiInfo": "{\"hint\":\"The Print object this UI follows (position only, stays facing the user)\"}"
+            },
+            "gapCm": {
+              "isScriptInput": true,
+              "value": 1.5,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Gap between the print and the controls (cm)\", \"widget\":\"slider\", \"min\":0.5, \"max\":8, \"step\":0.5}",
+              "defaultValue": "1.5"
             },
             "scriptAsset": "@asset:Scripts/LastPrintPrintUI.ts",
             "inputNames.0": "assistantColor",
             "inputNames.1": "assistantWidthCm",
-            "inputNames.2": "buttonSizeCm",
-            "inputNames.3": "columnGapCm",
-            "inputNames.4": "follow",
-            "inputNames.5": "labelColor",
+            "inputNames.2": "follow",
+            "inputNames.3": "gapCm",
+            "inputNames.4": "layerButtonCm",
             "name": "LastPrintPrintUI",
             "enabled": true,
             "sceneObject": "@sceneObject:PrintUI",
@@ -1847,15 +1591,40 @@
       ]
     },
     {
-      "id": "d5bf7a35-3a96-46ca-9caf-6477cd0df0fa",
-      "name": "SupportMarkers",
+      "id": "45532422-6333-4417-87f1-aa620519eb86",
+      "name": "SnapZone",
       "enabled": true,
       "parentId": "77f010ec-3fdf-40c5-847a-0ecccc893840",
       "transform": {
         "position": [
-          -1,
-          -8,
-          -65
+          -2.5,
+          -9,
+          -60
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "layers": 1,
+      "components": []
+    },
+    {
+      "id": "64ce9fe2-e965-4027-a19e-1e0a5ae1f13b",
+      "name": "Print",
+      "enabled": true,
+      "parentId": "77f010ec-3fdf-40c5-847a-0ecccc893840",
+      "transform": {
+        "position": [
+          9.5,
+          -10,
+          -56
         ],
         "rotation": [
           0,
@@ -1871,52 +1640,207 @@
       "layers": 1,
       "components": [
         {
-          "id": "fec66c08-165a-4fcd-a0e8-948481d16d62",
+          "id": "4d71d021-5046-4f08-9b71-bb07cafdee59",
           "type": "ScriptComponent",
-          "name": "LastPrintSupportMarkersUI",
+          "name": "LastPrintPartController",
           "enabled": true,
           "properties": {
+            "debugCollider": {
+              "isScriptInput": true,
+              "value": false,
+              "type": "bool",
+              "uiInfo": "{\"hint\":\"Draw the grab collider\"}"
+            },
+            "growMs": {
+              "isScriptInput": true,
+              "value": 600,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Snap-and-grow duration (ms)\", \"widget\":\"slider\", \"min\":200, \"max\":1500, \"step\":50}",
+              "defaultValue": "600"
+            },
+            "dimOpacity": {
+              "isScriptInput": true,
+              "value": 0.30000001192092896,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Opacity of trees that are not in the current step\", \"widget\":\"slider\", \"min\":0.05, \"max\":1, \"step\":0.05}",
+              "defaultValue": "0.3"
+            },
+            "glowColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.55, y: 0.95, z: 1, w: 1}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Glow of the trees in the current step, and the pliers\", \"widget\":\"color\"}",
+              "defaultValue": "{0.55, 0.95, 1, 1}"
+            },
+            "outlineColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.92, y: 1, z: 1, w: 0.22}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Thin light outline around the print\", \"widget\":\"color\"}",
+              "defaultValue": "{0.92, 1, 1, 0.22}"
+            },
+            "snapRadiusCm": {
+              "isScriptInput": true,
+              "value": 10,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Releasing the print within this distance of the zone snaps it there (cm)\", \"widget\":\"slider\", \"min\":3, \"max\":20, \"step\":0.5}",
+              "defaultValue": "10"
+            },
+            "printColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.7, y: 0.93, z: 1, w: 0.55}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Print glow colour (slightly translucent)\", \"widget\":\"color\"}",
+              "defaultValue": "{0.7, 0.93, 1, 0.55}"
+            },
+            "ringRadiusCm": {
+              "isScriptInput": true,
+              "value": 6.5,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Snap ring radius (cm)\", \"widget\":\"slider\", \"min\":3, \"max\":12, \"step\":0.5}",
+              "defaultValue": "6.5"
+            },
+            "snapZone": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "45532422-6333-4417-87f1-aa620519eb86",
+                "name": "SnapZone"
+              },
+              "type": "SceneObject",
+              "uiInfo": "{\"hint\":\"Centre snap zone (the soft ring). The print snaps here and grows to true size.\"}"
+            },
+            "startOffsetCm": {
+              "isScriptInput": true,
+              "value": "{x: 12, y: -1, z: 4}",
+              "type": "vec3",
+              "uiInfo": "{\"hint\":\"Where the small print starts, relative to the snap zone (cm): to the side, a little closer\"}",
+              "defaultValue": "{12,-1,4}"
+            },
+            "tipColor": {
+              "isScriptInput": true,
+              "value": "{x: 1, y: 0.3, z: 0.85, w: 1}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Contact tips (magenta)\", \"widget\":\"color\"}",
+              "defaultValue": "{1, 0.3, 0.85, 1}"
+            },
+            "trunkColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.82, y: 0.85, z: 0.88, w: 1}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Tree trunks and branches (light grey)\", \"widget\":\"color\"}",
+              "defaultValue": "{0.82, 0.85, 0.88, 1}"
+            },
+            "scriptAsset": "@asset:Scripts/LastPrintPartController.ts",
+            "inputNames.0": "debugCollider",
+            "inputNames.1": "dimOpacity",
+            "inputNames.2": "glowColor",
+            "inputNames.3": "growMs",
+            "inputNames.4": "outlineColor",
+            "inputNames.5": "printColor",
+            "inputNames.6": "ringRadiusCm",
+            "inputNames.7": "snapRadiusCm",
+            "inputNames.8": "snapZone",
+            "inputNames.9": "startOffsetCm",
+            "inputNames.10": "tipColor",
+            "inputNames.11": "trunkColor",
+            "name": "LastPrintPartController",
+            "enabled": true,
+            "sceneObject": "@sceneObject:Print",
+            "isPrefabInstanceRoot": false,
+            "hasPrefabChanges": false,
+            "id": "4d71d021-5046-4f08-9b71-bb07cafdee59",
+            "type": "ScriptComponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cfc46c33-c5a5-4cf0-b7c7-dc5aa743dcba",
+      "name": "StepCard",
+      "enabled": true,
+      "parentId": "77f010ec-3fdf-40c5-847a-0ecccc893840",
+      "transform": {
+        "position": [
+          -2.5,
+          -9,
+          -60
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "layers": 1,
+      "components": [
+        {
+          "id": "9f4e30ef-0a51-4284-9603-fe65dfcf940e",
+          "type": "ScriptComponent",
+          "name": "LastPrintStepCardUI",
+          "enabled": true,
+          "properties": {
+            "carefulColor": {
+              "isScriptInput": true,
+              "value": "{x: 1, y: 0.78, z: 0.35, w: 1}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Title colour on the careful step\", \"widget\":\"color\"}",
+              "defaultValue": "{1, 0.78, 0.35, 1}"
+            },
+            "cardSizeCm": {
+              "isScriptInput": true,
+              "value": "{x: 13, y: 10}",
+              "type": "vec2",
+              "uiInfo": "{\"hint\":\"Card width x height (cm)\"}",
+              "defaultValue": "{13,10}"
+            },
+            "gapCm": {
+              "isScriptInput": true,
+              "value": 1.5,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Gap between the print and the card (cm)\", \"widget\":\"slider\", \"min\":0.5, \"max\":8, \"step\":0.5}",
+              "defaultValue": "1.5"
+            },
+            "edgeColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.55, y: 0.95, z: 1, w: 0.85}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Glass edge (cyan)\", \"widget\":\"color\"}",
+              "defaultValue": "{0.55, 0.95, 1, 0.85}"
+            },
             "follow": {
               "isScriptInput": true,
               "value": {
-                "UUID": "984249cd-562e-4568-92d6-1981bc5d5eba",
-                "name": "ActivePrint"
+                "UUID": "64ce9fe2-e965-4027-a19e-1e0a5ae1f13b",
+                "name": "Print"
               },
               "type": "SceneObject",
-              "uiInfo": "{\"hint\":\"The ActivePrint object the markers travel with\"}"
+              "uiInfo": "{\"hint\":\"The Print object this card follows\"}"
             },
-            "standInNote": {
+            "glassColor": {
               "isScriptInput": true,
-              "value": "Stand-in part · the real version recognises your print with the camera",
-              "type": "string",
-              "uiInfo": "{\"hint\":\"Note under the part (the part is a stand-in)\"}",
-              "defaultValue": "Stand-in part · the real version recognises your print with the camera"
+              "value": "{x: 0.75, y: 0.92, z: 1, w: 0.12}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Glass fill (light, low opacity: the display is additive)\", \"widget\":\"color\"}",
+              "defaultValue": "{0.75, 0.92, 1, 0.12}"
             },
-            "howToWidthCm": {
-              "isScriptInput": true,
-              "value": 9,
-              "type": "float",
-              "uiInfo": "{\"hint\":\"Width of the how-to line next to the bright marker (cm)\", \"widget\":\"slider\", \"min\":8, \"max\":24, \"step\":0.5}",
-              "defaultValue": "9"
-            },
-            "markerSizeCm": {
-              "isScriptInput": true,
-              "value": 3,
-              "type": "float",
-              "uiInfo": "{\"hint\":\"Marker disc diameter (cm)\", \"widget\":\"slider\", \"min\":2, \"max\":5, \"step\":0.1}",
-              "defaultValue": "3"
-            },
-            "scriptAsset": "@asset:Scripts/LastPrintSupportMarkersUI.ts",
-            "inputNames.0": "follow",
-            "inputNames.1": "howToWidthCm",
-            "inputNames.2": "markerSizeCm",
-            "inputNames.3": "standInNote",
-            "name": "LastPrintSupportMarkersUI",
+            "scriptAsset": "@asset:Scripts/LastPrintStepCardUI.ts",
+            "inputNames.0": "cardSizeCm",
+            "inputNames.1": "carefulColor",
+            "inputNames.2": "edgeColor",
+            "inputNames.3": "follow",
+            "inputNames.4": "gapCm",
+            "inputNames.5": "glassColor",
+            "name": "LastPrintStepCardUI",
             "enabled": true,
-            "sceneObject": "@sceneObject:SupportMarkers",
+            "sceneObject": "@sceneObject:StepCard",
             "isPrefabInstanceRoot": false,
             "hasPrefabChanges": false,
-            "id": "fec66c08-165a-4fcd-a0e8-948481d16d62",
+            "id": "9f4e30ef-0a51-4284-9603-fe65dfcf940e",
             "type": "ScriptComponent"
           }
         }

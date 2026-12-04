@@ -220,7 +220,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -1.000000, y: -8.000000, z: -65.000000}
+    Position: {x: -2.500000, y: -9.000000, z: -60.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -277,30 +277,6 @@
     []
   Components:
     - !<own> d7fa5d34-1112-47e4-999e-6baa81648a53
-- !<ScriptComponent/31afe722-81f9-4afb-879d-0e2156031b0a>
-  PrefabRemaps:
-    []
-  Name: LastPrintShelfController
-  Enabled: true
-  ScriptAsset: !<reference> f9d7734c-2012-4122-b56d-654d6c471e8e
-  ScriptInputsDefault:
-    itemScale: true
-    spacingCm: true
-    printColor: true
-    hoverColor: true
-    boardColor: true
-  ScriptTypesDefault:
-    {}
-  ScriptInputs:
-    "":
-      itemScale: 0.400000
-      spacingCm: !<float> 8.000000
-      printColor: !<Vec4> {x: 0.920000, y: 0.960000, z: 1.000000, w: 0.600000}
-      hoverColor: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.950000}
-      boardColor: !<Vec4> {x: 0.900000, y: 0.900000, z: 0.920000, w: 0.350000}
-  ScriptTypes:
-    "":
-      {}
 - !<ScriptComponent/354d8229-e498-4388-a257-756b974251aa>
   PrefabRemaps:
     []
@@ -332,6 +308,21 @@
     []
   Components:
     - !<own> 7324e01f-4e1c-422f-b942-b0f8b5187339
+- !<SceneObject/45532422-6333-4417-87f1-aa620519eb86>
+  PrefabRemaps:
+    []
+  Name: SnapZone
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -2.500000, y: -9.000000, z: -60.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<ScriptComponent/4b45b775-19f1-4324-90bb-95d2a986c41a>
   PrefabRemaps:
     []
@@ -339,9 +330,6 @@
   Enabled: true
   ScriptAsset: !<reference> 6c5e3cd3-a09d-4f54-a5d2-10f4e46c2391
   ScriptInputsDefault:
-    gapMm: true
-    panelWidthCm: true
-    panelHeightCm: true
     snapRadiusCm: true
     panelColor: true
     shelfColor: true
@@ -353,9 +341,9 @@
     {}
   ScriptInputs:
     "":
-      gapMm: !<float> 62.000000
-      panelWidthCm: !<float> 50.000000
-      panelHeightCm: !<float> 40.000000
+      gapMm: !<float> 25.000000
+      panelWidthCm: !<float> 24.000000
+      panelHeightCm: !<float> 20.000000
       snapRadiusCm: 1.500000
       panelColor: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.180000}
       shelfColor: !<Vec4> {x: 0.920000, y: 0.930000, z: 0.950000, w: 0.550000}
@@ -366,21 +354,42 @@
   ScriptTypes:
     "":
       {}
-- !<SceneObject/4cb6e0e5-2456-49d3-b836-76f14431b0b4>
+- !<ScriptComponent/4d71d021-5046-4f08-9b71-bb07cafdee59>
   PrefabRemaps:
     []
-  Name: ShelfLabels
+  Name: LastPrintPartController
   Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> ae787d7f-5cc1-4d25-af55-51d694502aa2
+  ScriptAsset: !<reference> b96805b4-5904-46d5-ae59-1c8eb210c7dd
+  ScriptInputsDefault:
+    snapRadiusCm: true
+    ringRadiusCm: true
+    growMs: true
+    printColor: true
+    outlineColor: true
+    trunkColor: true
+    tipColor: true
+    glowColor: true
+    dimOpacity: true
+    debugCollider: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      snapZone: !<reference.SceneObject> 45532422-6333-4417-87f1-aa620519eb86
+      startOffsetCm: !<Vec3> {x: 12.000000, y: -1.000000, z: 4.000000}
+      snapRadiusCm: !<float> 10.000000
+      ringRadiusCm: 6.500000
+      growMs: !<float> 600.000000
+      printColor: !<Vec4> {x: 0.700000, y: 0.930000, z: 1.000000, w: 0.550000}
+      outlineColor: !<Vec4> {x: 0.920000, y: 1.000000, z: 1.000000, w: 0.220000}
+      trunkColor: !<Vec4> {x: 0.820000, y: 0.850000, z: 0.880000, w: 1.000000}
+      tipColor: !<Vec4> {x: 1.000000, y: 0.300000, z: 0.850000, w: 1.000000}
+      glowColor: !<Vec4> {x: 0.550000, y: 0.950000, z: 1.000000, w: 1.000000}
+      dimOpacity: 0.300000
+      debugCollider: false
+  ScriptTypes:
+    "":
+      {}
 - !<ScriptComponent/5504400f-757e-4a37-9bee-45cab43b44d8>
   PrefabRemaps:
     []
@@ -405,6 +414,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/64ce9fe2-e965-4027-a19e-1e0a5ae1f13b>
+  PrefabRemaps:
+    []
+  Name: Print
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 9.500000, y: -10.000000, z: -56.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 4d71d021-5046-4f08-9b71-bb07cafdee59
 - !<SceneObject/6db1fe58-9987-441e-94ba-5d499b9b0d6a>
   PrefabRemaps:
     []
@@ -412,7 +436,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 10.000000, y: -6.000000, z: -80.000000}
+    Position: {x: 10.000000, y: 4.000000, z: -80.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -427,14 +451,13 @@
   Enabled: true
   ScriptAsset: !<reference> 3a1af77b-feb1-4047-ab47-6d7c1d7474af
   ScriptInputsDefault:
-    caption: true
     labelOffsetCm: true
     labelWidthCm: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      caption: Stand-in for your wall spot · shelf gap 62.0 mm
+      caption: Stand-in for your wall spot · gap 25.0 mm
       labelOffsetCm: 2.200000
       labelWidthCm: !<float> 24.000000
   ScriptTypes:
@@ -497,10 +520,10 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> 6db1fe58-9987-441e-94ba-5d499b9b0d6a
-    - !<own> b96bab15-4ab3-43be-b6c9-82445224b821
-    - !<own> 984249cd-562e-4568-92d6-1981bc5d5eba
     - !<own> 17e187ed-0332-4b79-833e-e43eb40f5522
-    - !<own> d5bf7a35-3a96-46ca-9caf-6477cd0df0fa
+    - !<own> 45532422-6333-4417-87f1-aa620519eb86
+    - !<own> 64ce9fe2-e965-4027-a19e-1e0a5ae1f13b
+    - !<own> cfc46c33-c5a5-4cf0-b7c7-dc5aa743dcba
   Components:
     - !<own> fd5c568a-7049-4e4a-8690-fe9d7e4cf23a
 - !<SceneObject/7a93bbcd-9ba3-4664-ab7a-348bfd46ffd6>
@@ -564,21 +587,29 @@
     []
   Components:
     - !<own> 5504400f-757e-4a37-9bee-45cab43b44d8
-- !<SceneObject/984249cd-562e-4568-92d6-1981bc5d5eba>
+- !<ScriptComponent/9f4e30ef-0a51-4284-9603-fe65dfcf940e>
   PrefabRemaps:
     []
-  Name: ActivePrint
+  Name: LastPrintStepCardUI
   Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: -1.000000, y: -8.000000, z: -65.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> f9e26660-247a-4b96-96c0-350a3bcbafc6
+  ScriptAsset: !<reference> bbc1adcf-31f4-4c62-9239-229dfc593107
+  ScriptInputsDefault:
+    glassColor: true
+    edgeColor: true
+    carefulColor: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      follow: !<reference.SceneObject> 64ce9fe2-e965-4027-a19e-1e0a5ae1f13b
+      cardSizeCm: !<Vec2> {x: 13.000000, y: 10.000000}
+      gapCm: 1.500000
+      glassColor: !<Vec4> {x: 0.750000, y: 0.920000, z: 1.000000, w: 0.120000}
+      edgeColor: !<Vec4> {x: 0.550000, y: 0.950000, z: 1.000000, w: 0.850000}
+      carefulColor: !<Vec4> {x: 1.000000, y: 0.780000, z: 0.350000, w: 1.000000}
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/a4b29652-e815-44df-9fef-50d5d3dfc4de>
   PrefabRemaps:
     []
@@ -613,38 +644,6 @@
     - !<own> 893bc63d-6256-480f-bf6c-dc8e909f26cb
   Components:
     []
-- !<ScriptComponent/ae787d7f-5cc1-4d25-af55-51d694502aa2>
-  PrefabRemaps:
-    []
-  Name: LastPrintShelfUI
-  Enabled: true
-  ScriptAsset: !<reference> 25f9e7ee-e258-4d85-a438-0c22f9669b8d
-  ScriptInputsDefault:
-    labelColor: true
-  ScriptTypesDefault:
-    {}
-  ScriptInputs:
-    "":
-      title: ""
-      labelColor: !<Vec4> {x: 0.900000, y: 0.940000, z: 1.000000, w: 1.000000}
-  ScriptTypes:
-    "":
-      {}
-- !<SceneObject/b96bab15-4ab3-43be-b6c9-82445224b821>
-  PrefabRemaps:
-    []
-  Name: Shelf
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: -8.000000, y: -18.000000, z: -68.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    - !<own> 4cb6e0e5-2456-49d3-b836-76f14431b0b4
-  Components:
-    - !<own> 31afe722-81f9-4afb-879d-0e2156031b0a
 - !<ScriptComponent/bdfd1b6b-6edc-4c2d-94fb-6be561955eca>
   PrefabRemaps:
     []
@@ -757,6 +756,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/cfc46c33-c5a5-4cf0-b7c7-dc5aa743dcba>
+  PrefabRemaps:
+    []
+  Name: StepCard
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -2.500000, y: -9.000000, z: -60.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 9f4e30ef-0a51-4284-9603-fe65dfcf940e
 - !<ScriptComponent/d1d507dd-2ee2-4208-8017-c375bbe14a43>
   PrefabRemaps:
     []
@@ -764,36 +778,20 @@
   Enabled: true
   ScriptAsset: !<reference> bc62eab3-579a-409b-8d27-8230cd702698
   ScriptInputsDefault:
+    layerButtonCm: true
     assistantColor: true
-    labelColor: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      follow: !<reference.SceneObject> 984249cd-562e-4568-92d6-1981bc5d5eba
-      assistantWidthCm: !<float> 26.000000
-      columnGapCm: !<float> 3.000000
-      buttonSizeCm: !<Vec2> {x: 9.000000, y: 2.600000}
+      follow: !<reference.SceneObject> 64ce9fe2-e965-4027-a19e-1e0a5ae1f13b
+      assistantWidthCm: !<float> 24.000000
+      gapCm: 1.500000
+      layerButtonCm: !<Vec2> {x: 8.000000, y: 2.400000}
       assistantColor: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
-      labelColor: !<Vec4> {x: 0.880000, y: 0.920000, z: 0.970000, w: 1.000000}
   ScriptTypes:
     "":
       {}
-- !<SceneObject/d5bf7a35-3a96-46ca-9caf-6477cd0df0fa>
-  PrefabRemaps:
-    []
-  Name: SupportMarkers
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: -1.000000, y: -8.000000, z: -65.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> fec66c08-165a-4fcd-a0e8-948481d16d62
 - !<ScriptComponent/d7fa5d34-1112-47e4-999e-6baa81648a53>
   PrefabRemaps:
     []
@@ -929,33 +927,6 @@
   ScriptTypes:
     "":
       {}
-- !<ScriptComponent/f9e26660-247a-4b96-96c0-350a3bcbafc6>
-  PrefabRemaps:
-    []
-  Name: LastPrintPrintController
-  Enabled: true
-  ScriptAsset: !<reference> 7fdfc386-d071-4a9b-978e-494e5a10e91c
-  ScriptInputsDefault:
-    supportColor: true
-    hookColor: true
-    supportWidthCm: true
-    removedSupportAlpha: true
-    supportBodyAlpha: true
-    debugCollider: true
-  ScriptTypesDefault:
-    {}
-  ScriptInputs:
-    "":
-      printColor: !<Vec4> {x: 0.920000, y: 0.970000, z: 1.000000, w: 0.720000}
-      supportColor: !<Vec4> {x: 1.000000, y: 0.600000, z: 0.150000, w: 1.000000}
-      hookColor: !<Vec4> {x: 1.000000, y: 0.320000, z: 0.260000, w: 1.000000}
-      supportWidthCm: 0.500000
-      removedSupportAlpha: 0.080000
-      supportBodyAlpha: 0.920000
-      debugCollider: false
-  ScriptTypes:
-    "":
-      {}
 - !<ScriptComponent/fd5c568a-7049-4e4a-8690-fe9d7e4cf23a>
   PrefabRemaps:
     []
@@ -964,40 +935,21 @@
   ScriptAsset: !<reference> 1c485de3-857a-49db-a77c-a81935acf8d6
   ScriptInputsDefault:
     sfxVolume: true
+    stepLeadInSecs: true
+    stageHalfCm: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      shelf: !<MappingBased.AssignableType_1> 31afe722-81f9-4afb-879d-0e2156031b0a
-      printCtl: !<MappingBased.AssignableType_2> f9e26660-247a-4b96-96c0-350a3bcbafc6
-      measure: !<MappingBased.AssignableType_3> 4b45b775-19f1-4324-90bb-95d2a986c41a
-      printUI: !<MappingBased.AssignableType_4> d1d507dd-2ee2-4208-8017-c375bbe14a43
-      shelfUI: !<MappingBased.AssignableType_5> ae787d7f-5cc1-4d25-af55-51d694502aa2
-      measureUI: !<MappingBased.AssignableType_6> 6fc1749a-20e9-4ea0-9da9-2865bda19f0a
-      markersUI: !<MappingBased.AssignableType_7> fec66c08-165a-4fcd-a0e8-948481d16d62
+      printCtl: !<MappingBased.AssignableType_1> 4d71d021-5046-4f08-9b71-bb07cafdee59
+      measure: !<MappingBased.AssignableType_2> 4b45b775-19f1-4324-90bb-95d2a986c41a
+      printUI: !<MappingBased.AssignableType_3> d1d507dd-2ee2-4208-8017-c375bbe14a43
+      stepCard: !<MappingBased.AssignableType_4> 9f4e30ef-0a51-4284-9603-fe65dfcf940e
+      measureUI: !<MappingBased.AssignableType_5> 6fc1749a-20e9-4ea0-9da9-2865bda19f0a
       sfxVolume: 0.700000
-      markerRadiusCm: 7.500000
+      stepLeadInSecs: 0.600000
       pressSettleSecs: 0.600000
-  ScriptTypes:
-    "":
-      {}
-- !<ScriptComponent/fec66c08-165a-4fcd-a0e8-948481d16d62>
-  PrefabRemaps:
-    []
-  Name: LastPrintSupportMarkersUI
-  Enabled: true
-  ScriptAsset: !<reference> 8278b04d-7683-41b1-b827-e0f3856fbb38
-  ScriptInputsDefault:
-    markerSizeCm: true
-    standInNote: true
-  ScriptTypesDefault:
-    {}
-  ScriptInputs:
-    "":
-      follow: !<reference.SceneObject> 984249cd-562e-4568-92d6-1981bc5d5eba
-      markerSizeCm: !<float> 3.000000
-      standInNote: Stand-in part · the real version recognises your print with the camera
-      howToWidthCm: !<float> 9.000000
+      stageHalfCm: !<Vec2> {x: 4.500000, y: 4.500000}
   ScriptTypes:
     "":
       {}

@@ -51,7 +51,7 @@
     - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">Measure labels and stand-in caption</span>"}'
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"Settings"}'
-    - '// @input string caption = "Stand-in for your wall spot · shelf gap 62.0 mm" {"hint":"Caption under the wall panel"}'
+    - '// @input string caption = "Stand-in for your wall spot · gap 25.0 mm" {"hint":"Caption under the wall panel"}'
     - '// @input float labelOffsetCm = 2.2 {"hint":"Height of the verdict above the measure line (cm)", "widget":"slider", "min":0.5, "max":6, "step":0.1}'
     - '// @input float labelWidthCm = 24 {"hint":"Verdict label width (cm)", "widget":"slider", "min":10, "max":40, "step":1}'
     - '// @ui {"widget":"group_end"}'

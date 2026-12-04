@@ -1,27 +1,24 @@
-// The one assistant line: always the obvious next step. Pure TypeScript.
+// The one assistant line above the print: always the obvious next step. Pure TypeScript.
+import type { GuidePhase } from './guide';
+
 export type AssistantState = {
-  printOut: boolean;          // a print has been pulled from the shelf
-  isDemo: boolean;            // the print out is the demo print (has supports)
-  pinsPlaced: 0 | 1 | 2;      // pinch points of the measurement in progress
-  measurements: number;       // pinned measurements
-  supportsMode: boolean;
-  step: number;               // 1-based current support step, 0 when done
-  totalSteps: number;
-  stepHowTo: string;
-  fragileLabel: string;
+  placed: boolean;        // the print has been pulled into the centre and grown to true size
+  pinsPlaced: 0 | 1;      // first edge of a fit-check pinched
+  guide: GuidePhase;
+  careful: boolean;       // the current step is the careful one
 };
 
-export const FINISH_MESSAGE = (label: string) => `All supports off · ${label} intact. Sand the marks at the base.`;
+export const HINT_PULL = 'Grab the print and pull it to the centre.';
+export const LINE_INTRO = 'True size, supports and all. Read the card, then pinch Done.';
+export const LINE_STEP = 'Watch the pliers, do the same on your print, then pinch Done.';
+export const LINE_CAREFUL = 'Careful step: go slowly, then pinch Done.';
+export const LINE_SECOND_EDGE = 'Pinch the second edge of the gap.';
+export const LINE_FINISHED = 'All supports off. Nicely done.';
 
 export function assistantLine(s: AssistantState): string {
-  if (s.supportsMode) {
-    if (s.step === 0) return FINISH_MESSAGE(s.fragileLabel);
-    return `Step ${s.step} of ${s.totalSteps}: ${s.stepHowTo}`;
-  }
-  if (!s.printOut) return 'Pinch a print from the shelf';
-  if (s.pinsPlaced === 1) return 'Pinch the second point';
-  if (s.measurements === 0) return 'Place the print, then pinch two points to check a spot';
-  return s.isDemo
-    ? 'Check another spot, or pinch Remove supports once it is printed'
-    : 'Pinch two more points to check another spot';
+  if (!s.placed) return HINT_PULL;
+  if (s.pinsPlaced === 1) return LINE_SECOND_EDGE;
+  if (s.guide === 'intro') return LINE_INTRO;
+  if (s.guide === 'finished') return LINE_FINISHED;
+  return s.careful ? LINE_CAREFUL : LINE_STEP;
 }

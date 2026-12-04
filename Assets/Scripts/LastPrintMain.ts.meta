@@ -29,16 +29,15 @@
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
-    markerRadiusCm: false
-    markersUI: false
     measure: false
     measureUI: false
     pressSettleSecs: false
     printCtl: false
     printUI: false
     sfxVolume: false
-    shelf: false
-    shelfUI: false
+    stageHalfCm: false
+    stepCard: false
+    stepLeadInSecs: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -48,34 +47,32 @@
   Attachments:
     []
   DefaultScriptInputs:
-    - shelf: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
-      printCtl: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
-      measure: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
-      printUI: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
-      shelfUI: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
-      measureUI: !<MappingBased.AssignableType_6> 00000000-0000-0000-0000-000000000000
-      markersUI: !<MappingBased.AssignableType_7> 00000000-0000-0000-0000-000000000000
+    - printCtl: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      measure: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      printUI: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      stepCard: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      measureUI: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
       sfxVolume: 0.700000
-      markerRadiusCm: !<float> 9.000000
+      stepLeadInSecs: 0.600000
       pressSettleSecs: 0.400000
+      stageHalfCm: !<Vec2> {x: 4.500000, y: 4.500000}
   ScriptTypes:
     -
       {}
   InputLines:
-    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">The Last Print – print assistant</span>"}'
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">The Last Print – support-removal assistant</span>"}'
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"References"}'
-    - '// @input AssignableType_1 shelf {"hint":"Shelf of prints"}'
-    - '// @input AssignableType_2 printCtl {"hint":"The print brought out at 1:1"}'
-    - '// @input AssignableType_3 measure {"hint":"Wall-panel spot stand-in and measuring"}'
-    - '// @input AssignableType_4 printUI {"hint":"Assistant line, size and controls by the print"}'
-    - '// @input AssignableType_5 shelfUI {"hint":"Names under the shelf prints"}'
-    - '// @input AssignableType_6 measureUI {"hint":"Verdict labels by the measure lines"}'
-    - '// @input AssignableType_7 markersUI {"hint":"Numbered support markers"}'
+    - '// @input AssignableType_1 printCtl {"hint":"The print: the Support Test part with its tree supports"}'
+    - '// @input AssignableType_2 measure {"hint":"Wall-panel spot stand-in and measuring"}'
+    - '// @input AssignableType_3 printUI {"hint":"Assistant line, layer switch, Turn / Zoom"}'
+    - '// @input AssignableType_4 stepCard {"hint":"Removal guide card"}'
+    - '// @input AssignableType_5 measureUI {"hint":"Verdict labels by the measure lines"}'
     - '// @ui {"widget":"group_end"}'
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"Settings"}'
     - '// @input float sfxVolume = 0.7 {"hint":"Sound cue volume (0 = silent)", "widget":"slider", "min":0, "max":1, "step":0.05}'
-    - '// @input float markerRadiusCm = 7.5 {"hint":"Radius of the support-marker fan around the part (cm)", "widget":"slider", "min":6, "max":14, "step":0.5}'
+    - '// @input float stepLeadInSecs = 0.6 {"hint":"Pause after a step lights up before the pliers show how (s)", "widget":"slider", "min":0, "max":2, "step":0.05}'
     - '// @input float pressSettleSecs = 0.6 {"hint":"Ignore a second press this soon after the last one (s): a hand pulling back through a button that just appeared is not a press", "widget":"slider", "min":0, "max":1.5, "step":0.05}'
+    - '// @input vec2 stageHalfCm = {4.5,4.5} {"hint":"Half size of the space kept clear around the print for the side UI (cm)"}'
     - '// @ui {"widget":"group_end"}'

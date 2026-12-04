@@ -44,6 +44,57 @@ export class Geo {
     this.quad([x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [0, 0, -1], c); // -Z
   }
 
+  /** Closed cylinder from a to b (cm), radius r. Side faces out, both ends capped. */
+  cylinder(a: number[], b: number[], r: number, seg: number, c: RGBA): void {
+    const ax = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const len = Math.hypot(ax[0], ax[1], ax[2]) || 1e-6;
+    const t = [ax[0] / len, ax[1] / len, ax[2] / len];
+    // any perpendicular u, then w = t x u
+    const ref = Math.abs(t[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+    let u = [t[1] * ref[2] - t[2] * ref[1], t[2] * ref[0] - t[0] * ref[2], t[0] * ref[1] - t[1] * ref[0]];
+    const ul = Math.hypot(u[0], u[1], u[2]);
+    u = [u[0] / ul, u[1] / ul, u[2] / ul];
+    const w = [t[1] * u[2] - t[2] * u[1], t[2] * u[0] - t[0] * u[2], t[0] * u[1] - t[1] * u[0]];
+    const dir = (k: number) => {
+      const ang = (k / seg) * Math.PI * 2;
+      return [Math.cos(ang) * u[0] + Math.sin(ang) * w[0], Math.cos(ang) * u[1] + Math.sin(ang) * w[1], Math.cos(ang) * u[2] + Math.sin(ang) * w[2]];
+    };
+    const b0 = this.base;
+    for (let k = 0; k <= seg; k++) {
+      const d = dir(k);
+      this.v.push(a[0] + r * d[0], a[1] + r * d[1], a[2] + r * d[2], d[0], d[1], d[2], ...c);
+      this.v.push(b[0] + r * d[0], b[1] + r * d[1], b[2] + r * d[2], d[0], d[1], d[2], ...c);
+    }
+    // (a_k, a_k+1, b_k): (w) x (t) = u, i.e. outward
+    for (let k = 0; k < seg; k++) {
+      const p = b0 + k * 2;
+      this.i.push(p, p + 2, p + 1, p + 2, p + 3, p + 1);
+    }
+    for (const end of [0, 1]) {
+      const o = end === 0 ? a : b;
+      const n = end === 0 ? [-t[0], -t[1], -t[2]] : t;
+      const cI = this.base;
+      this.v.push(o[0], o[1], o[2], n[0], n[1], n[2], ...c);
+      for (let k = 0; k <= seg; k++) {
+        const d = dir(k);
+        this.v.push(o[0] + r * d[0], o[1] + r * d[1], o[2] + r * d[2], n[0], n[1], n[2], ...c);
+      }
+      for (let k = 0; k < seg; k++) {
+        if (end === 0) this.i.push(cI, cI + k + 2, cI + k + 1); else this.i.push(cI, cI + k + 1, cI + k + 2);
+      }
+    }
+  }
+
+  /** Appends an indexed mesh (positions/normals in cm), scaled about the origin by s. */
+  mesh(positions: number[], normals: number[], indices: number[], c: RGBA, s = 1, offset: number[] = [0, 0, 0]): void {
+    const b0 = this.base;
+    for (let k = 0; k < positions.length; k += 3) {
+      this.v.push(positions[k] * s + offset[0], positions[k + 1] * s + offset[1], positions[k + 2] * s + offset[2],
+        normals[k], normals[k + 1], normals[k + 2], ...c);
+    }
+    for (const i of indices) this.i.push(b0 + i);
+  }
+
   /** UV sphere. Triangles (a,d,b),(d,c,b) are CCW from outside. */
   sphere(cx: number, cy: number, cz: number, r: number, lat: number, lon: number, c: RGBA): void {
     const b0 = this.base;
@@ -195,6 +246,22 @@ export class MeshPart {
   setAlpha(a: number): void {
     this.alpha = Math.max(0, Math.min(1, a));
     this.rebuild();
+  }
+
+  /**
+   * Per-frame colour / opacity without rebuilding the mesh: sets the cloned pass baseColor only.
+   * Opacity 0 disables the visual. Use for pulses and fades.
+   */
+  tint(c: RGBA, opacity: number): void {
+    const a = Math.max(0, Math.min(1, opacity)) * c[3];
+    this.visual.enabled = a > 0.003;
+    if (!this.mat) return;
+    const pass = this.mat.mainPass;
+    pass.baseColor = new vec4(c[0], c[1], c[2], a);
+    if (a < 0.999) {
+      pass.blendMode = BlendMode.Normal;
+      pass.depthWrite = false;
+    }
   }
 
   setDraw(draw: DrawFn): void {
