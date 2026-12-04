@@ -1,74 +1,80 @@
 ---
-status: approved
+status: draft
 ---
 
 # Design brief: The Last Print
 
-<!-- Filled in by plan-lens from the learner's design doc (docs/2026-12-03-thelastprint-design.md). Values the learner did not choose are marked (default). -->
+<!-- Filled in by plan-lens from the learner's redesign (2026-12-04). Values the learner did not choose are marked (default). Replaces the four-stage "closed loop" brief; that build is kept at commit a90cc1f. -->
 
 ## The one spatial moment
-Standing at the desk with a freshly printed cable clip, flush cutters in hand, the user sees the twin laid over the print: supports in orange, the thin hook in red, and numbered markers showing what to cut next. They say "next" (or pinch the marker), the cut support fades, and the next marker pulses. Around that moment sits a full loop: Preview → First layer → Supports → Fit test, and the Fit test result produces a v2 twin back in Preview.
+Two moments, one print. **Before printing:** the user pinches the wall bracket off a small shelf of prints, it pops out at true size in front of them, they hold it up against the spot where it will live, pinch two points across that spot, and the Lens answers right next to the line: "Print is 58.5 mm here · fits, 3.5 mm spare." **After printing:** with the real part and flush cutters in hand, the same bracket shows its supports in orange and the thin hook in red, and one numbered marker at a time says which support to cut next and how, until "All supports off · hook intact. Sand the marks at the base."
 
 ## Why it belongs on glasses
-- Uses: draws in the world (the twin sits on the desk and the print at 1:1 scale) and leaves your body free (hands hold the print and the cutters; eyes stay on the part).
-- Why it's better than the phone or laptop version: support removal and fit checks happen with both hands busy and eyes on a 5 cm part. A laptop makes you look away and put the cutters down at every step.
+- Uses: draws in the world (the print at 1:1 where it will live; supports marked on the part) and leaves your body free (both hands on the part and the cutters while the next step stays in view).
+- Why it's better than the phone or laptop version: a fit check needs the print at real size in the real spot, which a screen can't show, and support removal needs both hands busy and eyes on a 7 cm part; a laptop makes you put the cutters down and look away at every step.
 
 ## Product or overlay
-- Type: overlay. The guidance responds to a real print, a real bed and a real desk edge.
-- What the real version would sense: the printed part, the build plate and the first-layer defect, plus support positions on the real print.
-- Stand-in for the preview: all of it is authored data for one demo print (a desk-edge cable clip, versions v0 18.0 mm, v1 20.0 mm, v2 20.3 mm hook opening). The "real print", "build plate" and "desk" are 3D proxies placed in the room. The fit-test result is a tag the user picks. The Lens shows a small "Simulated detection" note on the stage strip in every stage. Only the desk-edge gap is measured live, by pinching two points.
+- Type: overlay. It responds to a real spot (the place the print will live) and a real printed part.
+- What the real version would sense: the real printed bracket and the position of its supports, recognised by the glasses' camera, and the real surfaces you measure.
+- Stand-in for the preview: the "printed part" is a 3D stand-in (the bracket with support geometry) placed where the floating print was; support positions are authored data (a first guess, later replaced from the learner's slicer screenshot). The spot being checked is a virtual wall panel with a shelf gap (default). The Lens and the demo video say plainly that the real version would recognise the print with the camera.
+
+## The prints
+- Shelf of three: **Wall bracket** (demo print, 60 × 72 × 28 mm, about 1 h 40 min, a lip that needs supports and one thin hook), **Small vase** (55 × 80 × 55 mm), **Phone stand** (70 × 85 × 75 mm).
+- The wall bracket is the print the learner will really print. Its STL is exported to `exports/`.
+- Six supports on the demo print, removed in a safe order: sturdy, easy ones first; the two touching the hook last. Each has a one-line how-to (e.g. "Cut at the base with flush cutters, twist away from the hook").
 
 ## Where things live
-- Where the user is looking during the main task: down and forward at the desk, about 60 cm away, roughly 30° below eye level. (default)
-- Desk proxy: 120 × 60 cm top, 75 cm high, near edge 45 cm in front of the user, with a 2.0 cm thick front edge to measure. (default)
-- Twin: translucent white (35 % opacity), 1:1 scale (about 5 × 3 cm), placed on the desk about 60 cm in front of the user, grab-able. (default placement)
-- Measure points: two small spheres (1.5 cm) that drop where the user pinches on the desk edge, joined by a thin line with the gap in mm. (default)
-- Fit verdict label: 3 cm above the twin, facing the user, text height about 1.2 cm, e.g. "Opening 18.0 mm · edge 20.0 mm · 2.0 mm too tight". The hook faces turn red (too tight) or green (fits). (default sizes)
-- Build-plate proxy (First layer): 22 × 22 cm plate on the desk, 25 cm to the left of the twin, with the clip's first-layer outline drawn on it. The flagged corner glows red, and a fix card (about 10 × 5 cm) is anchored at that corner: "Corner lifting → Raise bed temp +5 °C, then continue", with *Continue* / *Stop print* buttons. (default)
-- Printed-clip proxy (Supports): a solid clip with support geometry, on the desk where the twin was. The twin overlays it. Each support is orange; the hook is red. (default)
-- Support markers: numbered discs 3 cm across, fanned out 5–6 cm from their support on thin leader lines so they don't overlap on a 5 cm part. The current marker pulses and shows its reason underneath (e.g. "under the hook: cut last, fragile"). (default)
-- Fit-test tags: three 4 cm buttons (*too tight* / *too loose* / *misaligned*) in a small arc beside the hook opening. The chosen tag stays pinned to the hook, with the suggestion next to it, e.g. "Hook opening +0.3 mm (learned for this printer)". (default)
-- Stage strip: a small strip 8 cm below the twin (Preview · First layer · Supports · Fit), with the current stage lit. It follows the twin, never the head. The stage's main action button (*Adjust to fit*, *Print it*, *Continue*, *Done*, *Make v2*, *Reset loop*) sits on the strip. (default)
+- Where the user is looking during the main task: forward and slightly down, at the print and the spot about 60–80 cm away, a little below eye level. (default)
+- Print shelf: a small floating shelf, about 45 cm wide, 70 cm in front and 25 cm to the left, a little below eye level, holding the three prints at reduced size (about 40%) with their names underneath. (default)
+- Active print: pops out 65 cm in front of the user at 100% scale, a little below eye level; translucent white; grab-able. (default placement)
+- Size label: just under the print, light text, "60 × 72 × 28 mm" (updates with scale). (default)
+- Scale control: a slider beside the print with the percentage shown ("100%"), range 50–150%, snaps to 100%. (default)
+- Turn button: a "Turn 90°" button beside the print. (default; see Hands)
+- Wall spot stand-in: a light, low-opacity wall panel about 50 × 40 cm with a small shelf, 80 cm in front, whose shelf gap is 62.0 mm wide (default). The whole panel is the pinch target, so it is big and easy to hit.
+- Measure points and line: 1.5 cm dots where the user pinches the panel, joined by a thin line with its length in mm; the verdict sits right next to the line. Several measurements stay pinned. A "Clear" button sits by the assistant line. (default sizes)
+- Support mode: a "Remove supports" button beside the demo print. The printed-part stand-in replaces the floating print in the same place. Supports orange, hook red with a small "careful" note. Numbered markers (about 3 cm discs) fanned out on thin leader lines so they don't overlap on a 7 cm part; only the current one is bright and shows its how-to line. "Back" and "Done" buttons beside the part. (default sizes)
+- Assistant line: one short line of light text just above the print, always following it. (default)
 
 ## Hands and input
-- Move the twin: grab (pinch and drag).
-- Measure the gap: pinch two points on the desk edge.
-- Stage actions: pinch the buttons on the stage strip and the fix card.
-- Advance supports: pinch the pulsing marker. Go back: pinch a *Back* button on the strip.
-- Fit test: pinch the hook opening, then pinch one of the three tags.
+- Bring out a print: pinch it on the shelf.
+- Move the print: grab (pinch and drag).
+- Rotate: two-hand rotate as asked, plus a "Turn 90°" button that does the same job with one hand. (default; two-hand rotate can't be shown with a mouse in the preview)
+- Scale: drag the slider; the percentage updates live.
+- Check a spot: pinch two points on the wall panel. Pinch "Clear" to remove all measurements.
+- Supports: pinch "Remove supports" to start, pinch the bright marker to mark that step done, "Back" to undo, "Done" to return to the normal view.
 - Targets are big and highlight when aimed at.
-- Voice and the buttons that do the same jobs: "next" = pinch marker; "back" = *Back*; "too tight" / "too loose" / "misaligned" = the three tag buttons. Pinch alone must complete every stage.
+- Voice: none.
 
 ## When things show
-- Fit verdict: shows after the second measure point, hides when leaving Preview.
-- Measure points and line: show while measuring, then stay until the next measure or leaving Preview.
-- Build plate and fix card: only in First layer.
-- Support markers: only in Supports. Only the current marker pulses and shows its reason; the others are small and dim. A removed support fades out in under 300 ms. After the sixth: "6 supports removed · hook untouched" on the twin.
-- Tag buttons: show after pinching the hook opening in Fit test, hide once a tag is chosen. The pinned tag and suggestion stay until *Make v2*.
-- Stage strip: always with the twin.
-- If something needs attention out of view: nothing is out of view by design. Everything sits on the desk within about 40 cm of the twin. (default)
+- Shelf: always visible until a print is out, then stays small at the side.
+- Size label, scale slider, Turn button: with the active print.
+- Measurement line and verdict: from the second pinch until "Clear"; several can be pinned at once. The verdict is green (fits, 0.5 mm spare or more), amber ("Tight: 0.3 mm spare", under 0.5 mm) or red ("4.0 mm too wide · turn it 90° or scale to 94%"), and it updates when the print is rotated or scaled.
+- "Remove supports" button: only with the demo print, outside support mode.
+- Support markers: only in support mode; only the current one is bright with its how-to; done supports fade out. After the last one: "All supports off · hook intact. Sand the marks at the base."
+- Assistant line: always, with the obvious next step ("Pinch a print from the shelf", "Pinch two points to check a spot", "Step 3 of 6: cut the support under the lip").
+- If something needs attention out of view: nothing is out of view by design; everything sits within about 40 cm of the print.
 
 ## Done criteria
-Each one can be checked in Lens Studio's preview.
-1. Pinch-grab moves the twin. Pinching two points on the desk edge with v0 shows "Opening 18.0 mm · edge 20.0 mm · 2.0 mm too tight" on the twin, with the hook faces red. *Adjust to fit* switches to v1 and shows a green "fits".
-2. *Print it* opens First layer: the bed shows the first-layer outline with a red corner and the fix card anchored there; *Continue* goes to Supports.
-3. In Supports, supports are orange and the hook is red. Marker 1 pulses with its reason. Pinching the marker (or saying "next") fades that support and pulses the next. After 6 steps, "6 supports removed · hook untouched" appears. *Back* restores the last support.
-4. In Fit test, pinching the hook opening offers the three tags. *too tight* pins the tag and shows "Hook opening +0.3 mm (learned for this printer)". *Make v2* returns to Preview with the v2 twin, and the verdict uses the learned +0.3 mm offset.
-5. *Reset loop* returns to v0 in Preview with no learned offset.
+Each one can be checked in Lens Studio's preview, with a screenshot.
+1. Pinching a shelf item brings it out at 100% with W × H × D shown.
+2. The print can be moved (grab), rotated (Turn 90°) and scaled (slider), with the percentage shown.
+3. Pinching two points on the wall panel gives a correct green / amber / red verdict, and the verdict changes when the print is rotated or scaled.
+4. "Remove supports" walks through every support in order, "Back" restores the last one, and it ends with "All supports off · hook intact. Sand the marks at the base."
+5. The assistant line always shows the obvious next step.
 
 ## Out of scope
-- Recognizing a real print, bed or defect from the camera.
-- Slicer integration, G-code, printer control.
-- Loading other models. Only the clip, in v0, v1 and v2.
-- A real support-ordering algorithm. The order is authored, and the reasons are shown.
-- Fit against a mating part. Fit is only against a measured gap.
+- Recognising a real print, real supports or real surfaces from the camera (stand-ins only).
+- Slicing, G-code, printer control, loading your own models (only the three shelf prints).
+- A real support-ordering algorithm: the order is authored and the how-to lines are shown.
+- The old four-stage loop, stage strip, first layer, fit-test tags, v2 versions and voice.
 
 ## Risks and open questions
-- Simulated detection: the whole overlay runs on authored data. The video and write-up must say so plainly.
-- Voice may not work in the preview. Every voice command has a pinch path, and the video can use pinch.
-- Persistence: the learned offset is saved to persistent storage, but surviving a close-and-reopen can't be shown in the preview. Within one run it's a done criterion; across sessions it's a risk.
-- At 1:1, the clip is about 5 cm wide. Fanned-out markers keep targets pinchable, but reading the hook colours from 60 cm is "feel unproven".
-- Pinch-to-measure precision with a mouse: a gap under 2 mm or over 200 mm shows "Measure again" instead of a verdict.
+- Simulated detection: the printed part and its supports are authored stand-ins. The video and write-up must say the real version would recognise the print with the camera.
+- Support layout is a first guess until the learner's slicer screenshot arrives; it is data in `Assets/Scripts/core/prints.ts`.
+- Two-hand rotate can't be tried with a mouse in the preview; the Turn 90° button carries the demo. Two-hand feel is "feel unproven".
+- Pinch targets: in the earlier build the preview's simulated pinch never registered on a thin 2 cm desk-edge target. The measure surface is a large wall panel for that reason; prove early that pinches on it register.
+- At 1:1 the bracket is 7 cm tall: reading hook colours and markers from 65 cm is "feel unproven".
+- The wall panel's 62.0 mm gap is a default; change it to the real spot's size if known.
 
 ## Build notes for CLAD
 - Build for SPECS so it runs and can be demonstrated in Lens Studio's preview. No SPECS device is available.
@@ -79,6 +85,8 @@ Each one can be checked in Lens Studio's preview.
 - Get the basic flow working first, then add detail.
 - Write LEAF scenarios for each done criterion, run them in preview, and report which pass. Say which criteria have no test.
 - Don't record, identify, or follow people.
+- The project is on the 4.0 package line: InteractionKit 4.0 and UIKit 4.0 are SIK and UI Kit under their new names (`import {IK} from "InteractionKit.lspkg/IK"`). Don't install the legacy SpectaclesInteractionKit / SpectaclesUIKit packages.
+- Build on the tested core in `Assets/Scripts/core/` (`prints.ts`, `printFit.ts`, `assistant.ts`, `supports.ts`); keep `npm test` passing. Commit after each working step with no Claude author or co-author lines.
 
 ## After the build: judge it
 This part is for you, after CLAD finishes.
