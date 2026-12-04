@@ -39,3 +39,23 @@ test('lip supports reach the underside of the lip (5.2 cm)', () => {
 test('support columns stand on the build plate', () => {
   for (const s of DEMO_SUPPORTS) assert.equal(supportColumnCm(s.pos, 0.4).min[1], 0);
 });
+
+const overlaps = (a: { min: number[]; max: number[] }, b: { min: number[]; max: number[] }) =>
+  [0, 1, 2].every(i => a.min[i] < b.max[i] - 1e-9 && b.min[i] < a.max[i] - 1e-9);
+
+test('supports marked as not touching the hook stay clear of the hook', () => {
+  const hook = bracketBoxesCm().filter(b => b.part === 'hook');
+  for (const s of DEMO_SUPPORTS.filter(d => !d.touchesFragile)) {
+    const col = supportColumnCm(s.pos, 0.5);
+    for (const h of hook) assert.ok(!overlaps(col, h), `${s.id} runs through the hook`);
+  }
+});
+test('the gusset support stands under the lip gusset (4.6 cm), inside its footprint', () => {
+  const s4 = DEMO_SUPPORTS.find(d => d.id === 's4')!;
+  const col = supportColumnCm(s4.pos, 0.5);
+  const gusset = bracketBoxesCm()[2];
+  assert.equal(col.max[1], gusset.min[1]);
+  assert.ok(col.min[0] >= gusset.min[0] && col.max[0] <= gusset.max[0]);
+  assert.ok(col.min[2] >= gusset.min[2] && col.max[2] <= gusset.max[2]);
+  assert.match(s4.howTo, /gusset/);
+});

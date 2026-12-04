@@ -31,10 +31,10 @@ export const DEMO_SUPPORTS: PrintSupport[] = [
     howTo: 'Snap off the left lip support with pliers, pulling down' },
   { id: 's2', order: 2, touchesFragile: false, pos: { x: 2.2, y: 2.6, z: 1.4 },
     howTo: 'Snap off the right lip support with pliers, pulling down' },
-  { id: 's3', order: 3, touchesFragile: false, pos: { x: 0, y: 2.6, z: 1.9 },
+  { id: 's3', order: 3, touchesFragile: false, pos: { x: 1.2, y: 2.6, z: 1.9 }, // clear of the hook tip
     howTo: 'Cut the front lip support at the base with flush cutters' },
-  { id: 's4', order: 4, touchesFragile: false, pos: { x: 0, y: 0.6, z: 0.9 },
-    howTo: 'Peel the base support away from the back plate' },
+  { id: 's4', order: 4, touchesFragile: false, pos: { x: -1.2, y: 2.3, z: 0.7 }, // under the lip gusset
+    howTo: 'Peel the support under the lip gusset away from the back plate' },
   { id: 's5', order: 5, touchesFragile: true, pos: { x: -0.5, y: 1.2, z: 1.6 },
     howTo: 'Cut at the base with flush cutters, twist away from the hook' },
   { id: 's6', order: 6, touchesFragile: true, pos: { x: 0.5, y: 1.2, z: 1.6 },
