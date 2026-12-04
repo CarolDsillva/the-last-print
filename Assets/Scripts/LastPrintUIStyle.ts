@@ -22,16 +22,16 @@ export const TINT_PRIMARY: ButtonTint = {
   inactive: new vec4(0.34, 0.37, 0.42, 0.7)
 }
 export const TINT_SECONDARY: ButtonTint = {
-  idle: new vec4(0.38, 0.42, 0.48, 0.92),
-  hover: new vec4(0.5, 0.54, 0.6, 0.95),
-  pressed: new vec4(0.3, 0.33, 0.38, 0.95),
-  inactive: new vec4(0.3, 0.32, 0.36, 0.6)
+  idle: new vec4(0.52, 0.56, 0.63, 0.9),
+  hover: new vec4(0.64, 0.68, 0.75, 0.95),
+  pressed: new vec4(0.44, 0.48, 0.55, 0.95),
+  inactive: new vec4(0.4, 0.42, 0.46, 0.6)
 }
 export const TINT_CHIP_IDLE: ButtonTint = {
-  idle: new vec4(0.3, 0.33, 0.38, 0.7),
-  hover: new vec4(0.3, 0.33, 0.38, 0.7),
-  pressed: new vec4(0.3, 0.33, 0.38, 0.7),
-  inactive: new vec4(0.3, 0.33, 0.38, 0.7)
+  idle: new vec4(0.5, 0.53, 0.6, 0.8),
+  hover: new vec4(0.62, 0.65, 0.72, 0.9),
+  pressed: new vec4(0.5, 0.53, 0.6, 0.8),
+  inactive: new vec4(0.5, 0.53, 0.6, 0.8)
 }
 export const TINT_CHIP_LIT: ButtonTint = {
   idle: new vec4(0.98, 0.52, 0.12, 1),

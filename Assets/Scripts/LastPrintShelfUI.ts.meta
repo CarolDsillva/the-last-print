@@ -1,0 +1,54 @@
+- !<AssetImportMetadata/1414c296-db60-4c01-92a7-def52c175b1e>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 25f9e7ee-e258-4d85-a438-0c22f9669b8d
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 25f9e7ee-e258-4d85-a438-0c22f9669b8d
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 5ea842b5-ac65-4f7a-91e8-e631127cbf64
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/5ea842b5-ac65-4f7a-91e8-e631127cbf64>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 94c977ea-b237-4700-a440-84938eb9a406
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    labelColor: false
+    title: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - title: Prints
+      labelColor: !<Vec4> {x: 0.900000, y: 0.940000, z: 1.000000, w: 1.000000}
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">Shelf labels</span>"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Settings"}'
+    - '// @input string title {"hint":"Optional shelf title (empty = none)"}'
+    - '// @input vec4 labelColor = "{0.9, 0.94, 1, 1}" {"hint":"Label colour", "widget":"color"}'
+    - '// @ui {"widget":"group_end"}'
