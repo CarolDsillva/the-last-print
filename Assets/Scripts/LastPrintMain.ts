@@ -169,6 +169,7 @@ export class LastPrintMain extends BaseScriptComponent {
     this.audio?.play('click');
     this.session.startSupports();
     this.printCtl.setSupportMode(true);
+    this.shelf.setVisible(false); // nothing to pick mid-way, and it sat under the bottom markers
     this.printUI.setSliderValue(scaleToSlider(1));
     const p = this.session.current()!;
     const centre = { x: 0, y: p.sizeMm.h / 20 };
@@ -179,11 +180,11 @@ export class LastPrintMain extends BaseScriptComponent {
       this.markerLocal[s.id] = local;
       return { id: s.id, number: s.order, localPos: local };
     });
-    const hook = p.fragile ? p.fragile.center : { x: 0, y: 1.6, z: 1.8 };
-    const hookLocal = this.printCtl.rootLocal({ x: hook.x, y: hook.y, z: front });
     this.markersUI.show(true);
     this.markersUI.setMarkers(specs, p.fragile ? p.fragile.note : 'Careful',
-      new vec3(hookLocal.x, -p.sizeMm.h / 20 - 1.4, hookLocal.z), this.markerRadiusCm + 5.4);
+      // the careful note sits above the part's left edge: leaders fan out below, the verdict sits to the right
+      this.printCtl.rootLocal({ x: -3.5, y: p.sizeMm.h / 10 + 0.9, z: front }), this.markerRadiusCm + 5.4,
+      this.printCtl.rootLocal({ x: centre.x, y: centre.y, z: front }));
     this.refresh();
   }
 
@@ -209,6 +210,7 @@ export class LastPrintMain extends BaseScriptComponent {
     this.audio?.play('click');
     this.session.endSupports();
     this.printCtl.setSupportMode(false);
+    this.shelf.setVisible(true);
     this.markersUI.show(false);
     this.refresh();
   }

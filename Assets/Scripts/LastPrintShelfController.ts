@@ -83,6 +83,11 @@ export class LastPrintShelfController extends BaseScriptComponent {
     return this.items.slice();
   }
 
+  /** Shows or hides the whole shelf (with its labels); hidden while supports come off. */
+  setVisible(on: boolean): void {
+    this.getSceneObject().enabled = on;
+  }
+
   /** Marks the print that is out (dimmed on the shelf). */
   setOut(id: string | null): void {
     for (const p of PRINTS) this.tint(p.id, false, p.id === id ? 0.25 : this.printColor.a);

@@ -940,6 +940,7 @@
     hookColor: true
     supportWidthCm: true
     removedSupportAlpha: true
+    supportBodyAlpha: true
     debugCollider: true
   ScriptTypesDefault:
     {}
@@ -950,6 +951,7 @@
       hookColor: !<Vec4> {x: 1.000000, y: 0.320000, z: 0.260000, w: 1.000000}
       supportWidthCm: 0.500000
       removedSupportAlpha: 0.080000
+      supportBodyAlpha: 0.920000
       debugCollider: false
   ScriptTypes:
     "":
@@ -995,6 +997,7 @@
       follow: !<reference.SceneObject> 984249cd-562e-4568-92d6-1981bc5d5eba
       markerSizeCm: !<float> 3.000000
       standInNote: Stand-in part · the real version recognises your print with the camera
+      howToWidthCm: !<float> 9.000000
   ScriptTypes:
     "":
       {}

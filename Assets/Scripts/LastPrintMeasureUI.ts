@@ -32,7 +32,7 @@ export class LastPrintMeasureUI extends BaseScriptComponent {
   onAwake(): void {
     this.captionText = makeLabel(this.getSceneObject(), 'Caption', 30, 1.3, new vec4(0.85, 0.9, 0.97, 1));
     this.captionText.text = this.caption;
-    this.captionText.getSceneObject().getTransform().setLocalPosition(new vec3(0, -8.6, 2));
+    this.captionText.getSceneObject().getTransform().setLocalPosition(new vec3(0, 5, 2)); // above the spot, clear of the measure labels and the markers
   }
 
   setCaption(text: string): void {

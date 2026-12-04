@@ -45,6 +45,11 @@ export class LastPrintPrintController extends BaseScriptComponent {
   @hint('Opacity of a support once it is off')
   @widget(new SliderWidget(0, 0.5, 0.01))
   removedSupportAlpha: number = 0.08;
+
+  @input
+  @hint("Opacity of the part body in support mode (reads better behind the markers)")
+  @widget(new SliderWidget(0.3, 1, 0.01))
+  supportBodyAlpha: number = 0.92;
   @ui.group_end
 
   @ui.separator
@@ -60,6 +65,7 @@ export class LastPrintPrintController extends BaseScriptComponent {
   private supports: Record<string, MeshPart> = {};
   private leaders: Record<string, MeshPart> = {};
   private hookPart: MeshPart | null = null;
+  private bodyPart: MeshPart | null = null;
   private collider!: ColliderComponent;
   private manipulation: InteractableManipulation | null = null;
   private spawnPos: vec3 = vec3.zero();
@@ -156,6 +162,7 @@ export class LastPrintPrintController extends BaseScriptComponent {
       this.hookPart.setColor([c.r, c.g, c.b, 1]);
       this.hookPart.setAlpha(on ? 1 : this.printColor.a);
     }
+    if (this.bodyPart) this.bodyPart.setAlpha(on ? this.supportBodyAlpha : this.printColor.a);
     if (this.manipulation) this.manipulation.setCanRotate(!on);
     if (on) {
       this.getTransform().setWorldRotation(quat.quatIdentity());
@@ -191,6 +198,7 @@ export class LastPrintPrintController extends BaseScriptComponent {
     const parts: MeshPart[] = [];
     if (p.id === 'bracket') {
       const body = new MeshPart(root, 'Body', this.material, rgba, drawBracketBody);
+      this.bodyPart = body;
       body.setAlpha(col.a);
       this.hookPart = new MeshPart(root, 'Hook', this.material, rgba, drawBracketHook);
       this.hookPart.setAlpha(col.a);

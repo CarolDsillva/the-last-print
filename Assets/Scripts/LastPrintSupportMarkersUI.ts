@@ -39,6 +39,11 @@ export class LastPrintSupportMarkersUI extends BaseScriptComponent {
   @input
   @hint('Note under the part (the part is a stand-in)')
   standInNote: string = 'Stand-in part · the real version recognises your print with the camera';
+
+  @input
+  @hint('Width of the how-to line next to the bright marker (cm)')
+  @widget(new SliderWidget(8, 24, 0.5))
+  howToWidthCm: number = 9;
   @ui.group_end
 
   private readonly markerEvent = new Event<string>();
@@ -49,10 +54,13 @@ export class LastPrintSupportMarkersUI extends BaseScriptComponent {
   private careful!: Text;
   private note!: Text;
   private visible = false;
+  private fanCentre: vec3 = vec3.zero();
 
   onAwake(): void {
     const root = this.getSceneObject();
-    this.howTo = makeLabel(root, 'HowTo', 12, 2.2, LIGHT_TEXT, 'center', 40);
+    this.howTo = makeLabel(root, 'HowTo', this.howToWidthCm, 2.6, LIGHT_TEXT, 'center', 40);
+    this.howTo.sizeToFit = false; // wrap to two readable lines instead of shrinking to one tiny one
+    this.howTo.horizontalOverflow = HorizontalOverflow.Wrap;
     this.careful = makeLabel(root, 'CarefulNote', 9, 1.2, VERDICT_COLORS.red);
     this.note = makeLabel(root, 'StandInNote', 26, 1.1, new vec4(0.85, 0.9, 0.97, 1));
     this.note.text = this.standInNote;
@@ -61,7 +69,8 @@ export class LastPrintSupportMarkersUI extends BaseScriptComponent {
   }
 
   /** Builds the markers once (positions are ActivePrint-root-local cm). */
-  setMarkers(specs: MarkerSpec[], carefulText: string, carefulPos: vec3, noteY: number): void {
+  setMarkers(specs: MarkerSpec[], carefulText: string, carefulPos: vec3, noteY: number, fanCentre: vec3): void {
+    this.fanCentre = fanCentre;
     if (this.markers.length === 0) {
       for (const s of specs) this.markers.push(this.makeMarker(s));
     }
@@ -91,11 +100,24 @@ export class LastPrintSupportMarkersUI extends BaseScriptComponent {
     const cur = this.markers.find(m => m.spec.id === currentId);
     this.howTo.getSceneObject().enabled = !!cur;
     if (cur) {
-      // the how-to sits just under the bright marker, centred on it
+      // the how-to sits on the outer side of the bright marker (away from the part and the
+      // other markers): beside side markers, below bottom ones; wrapped to two short lines
       const p = cur.spec.localPos;
-      this.howTo.horizontalAlignment = HorizontalAlignment.Center;
+      const d = new vec3(p.x - this.fanCentre.x, p.y - this.fanCentre.y, 0);
+      const dir = d.length > 1e-3 ? d.normalize() : new vec3(0, -1, 0);
+      const r = this.markerSizeCm / 2 + 0.4;
+      const w = this.howToWidthCm;
       this.howTo.text = howTo;
-      this.howTo.getSceneObject().getTransform().setLocalPosition(new vec3(p.x, p.y - this.markerSizeCm / 2 - 1.4, p.z + 0.3));
+      let pos: vec3;
+      if (Math.abs(dir.x) >= 0.6) {
+        const right = dir.x > 0;
+        this.howTo.horizontalAlignment = right ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+        pos = new vec3(p.x + (right ? r + w / 2 : -r - w / 2), p.y, p.z + 0.3);
+      } else {
+        this.howTo.horizontalAlignment = HorizontalAlignment.Center;
+        pos = new vec3(p.x, p.y - r - 1.4, p.z + 0.3);
+      }
+      this.howTo.getSceneObject().getTransform().setLocalPosition(pos);
     }
   }
 

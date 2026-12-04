@@ -1728,13 +1728,21 @@
               "uiInfo": "{\"hint\":\"Support column width (cm)\", \"widget\":\"slider\", \"min\":0.2, \"max\":1, \"step\":0.05}",
               "defaultValue": "0.5"
             },
+            "supportBodyAlpha": {
+              "isScriptInput": true,
+              "value": 0.9200000166893005,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Opacity of the part body in support mode (reads better behind the markers)\", \"widget\":\"slider\", \"min\":0.3, \"max\":1, \"step\":0.01}",
+              "defaultValue": "0.92"
+            },
             "scriptAsset": "@asset:Scripts/LastPrintPrintController.ts",
             "inputNames.0": "debugCollider",
             "inputNames.1": "hookColor",
             "inputNames.2": "printColor",
             "inputNames.3": "removedSupportAlpha",
-            "inputNames.4": "supportColor",
-            "inputNames.5": "supportWidthCm",
+            "inputNames.4": "supportBodyAlpha",
+            "inputNames.5": "supportColor",
+            "inputNames.6": "supportWidthCm",
             "name": "LastPrintPrintController",
             "enabled": true,
             "sceneObject": "@sceneObject:ActivePrint",
@@ -1877,13 +1885,6 @@
               "type": "SceneObject",
               "uiInfo": "{\"hint\":\"The ActivePrint object the markers travel with\"}"
             },
-            "markerSizeCm": {
-              "isScriptInput": true,
-              "value": 3,
-              "type": "float",
-              "uiInfo": "{\"hint\":\"Marker disc diameter (cm)\", \"widget\":\"slider\", \"min\":2, \"max\":5, \"step\":0.1}",
-              "defaultValue": "3"
-            },
             "standInNote": {
               "isScriptInput": true,
               "value": "Stand-in part · the real version recognises your print with the camera",
@@ -1891,10 +1892,25 @@
               "uiInfo": "{\"hint\":\"Note under the part (the part is a stand-in)\"}",
               "defaultValue": "Stand-in part · the real version recognises your print with the camera"
             },
+            "howToWidthCm": {
+              "isScriptInput": true,
+              "value": 9,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Width of the how-to line next to the bright marker (cm)\", \"widget\":\"slider\", \"min\":8, \"max\":24, \"step\":0.5}",
+              "defaultValue": "9"
+            },
+            "markerSizeCm": {
+              "isScriptInput": true,
+              "value": 3,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Marker disc diameter (cm)\", \"widget\":\"slider\", \"min\":2, \"max\":5, \"step\":0.1}",
+              "defaultValue": "3"
+            },
             "scriptAsset": "@asset:Scripts/LastPrintSupportMarkersUI.ts",
             "inputNames.0": "follow",
-            "inputNames.1": "markerSizeCm",
-            "inputNames.2": "standInNote",
+            "inputNames.1": "howToWidthCm",
+            "inputNames.2": "markerSizeCm",
+            "inputNames.3": "standInNote",
             "name": "LastPrintSupportMarkersUI",
             "enabled": true,
             "sceneObject": "@sceneObject:SupportMarkers",
@@ -1943,6 +1959,48 @@
             "isPrefabInstanceRoot": false,
             "hasPrefabChanges": false,
             "id": "bdfd1b6b-6edc-4c2d-94fb-6be561955eca",
+            "type": "ScriptComponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cdefcf24-cb5a-43b9-8aed-406cdb4f403c",
+      "name": "LEAF Plugin Bridge",
+      "enabled": true,
+      "parentId": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "layers": 1,
+      "components": [
+        {
+          "id": "f0b51808-08c2-4950-81a1-3eba3e314529",
+          "type": "ScriptComponent",
+          "name": "MessagingBridge",
+          "enabled": true,
+          "properties": {
+            "scriptAsset": "@asset:Packages/Leaf.lspkg/Scenarios/scenario/MessagingBridge.ts",
+            "name": "MessagingBridge",
+            "enabled": true,
+            "sceneObject": "@sceneObject:LEAF Plugin Bridge",
+            "isPrefabInstanceRoot": false,
+            "hasPrefabChanges": false,
+            "id": "f0b51808-08c2-4950-81a1-3eba3e314529",
             "type": "ScriptComponent"
           }
         }
@@ -10263,6 +10321,152 @@
       }
     },
     {
+      "id": "405d384e-9453-43b6-9f86-36d73c07c1a6",
+      "name": "Loader",
+      "type": "Material",
+      "path": "Packages/Bitmoji 3D.lsc/Loader.mat",
+      "properties": {
+        "passInfos.0.arcColor.value": {
+          "x": 1,
+          "y": 1,
+          "z": 1,
+          "w": 1
+        },
+        "passInfos.0.arcColor.label": "Arc Color",
+        "passInfos.0.arcAlpha.value": 0.8999999761581421,
+        "passInfos.0.arcAlpha.label": "Arc Alpha",
+        "passInfos.0.innerSpeed.value": 6,
+        "passInfos.0.innerSpeed.label": "Inner Rotation Speed",
+        "passInfos.0.outerSpeed.value": 4,
+        "passInfos.0.outerSpeed.label": "Outer Rotation Speed",
+        "passInfos.0.softness.value": 0.20000000298023224,
+        "passInfos.0.softness.label": "Softness",
+        "passInfos.0.alphaTestThreshold.value": null,
+        "passInfos.0.alphaTestThreshold.hidden": true,
+        "passInfos.0.alphaTestThreshold.label": "Alpha Test Threshold",
+        "passInfos.0.alphaTestThreshold.min": 0,
+        "passInfos.0.alphaTestThreshold.max": 1,
+        "passInfos.0.PreviewEnabled": 0,
+        "passInfos.0.depthWrite": true,
+        "passInfos.0.depthTest": true,
+        "passInfos.0.depthFunction": {
+          "value": "LessEqual",
+          "type": "enum",
+          "enumType": "Editor.Assets.DepthFunction",
+          "options": [
+            "Never",
+            "Less",
+            "Equal",
+            "LessEqual",
+            "Greater",
+            "NotEqual",
+            "GreaterEqual",
+            "Always"
+          ]
+        },
+        "passInfos.0.twoSided": true,
+        "passInfos.0.cullMode": {
+          "value": "FrontAndBack",
+          "type": "enum",
+          "enumType": "Editor.Assets.CullMode",
+          "options": [
+            "Front",
+            "Back",
+            "FrontAndBack"
+          ]
+        },
+        "passInfos.0.blendMode": {
+          "value": "PremultipliedAlphaAuto",
+          "type": "enum",
+          "enumType": "Editor.Assets.BlendMode",
+          "options": [
+            "Disabled",
+            "Normal",
+            "Multiply",
+            "MultiplyLegacy",
+            "Add",
+            "AddLegacy",
+            "PremultipliedAlpha",
+            "Glass",
+            "ColoredGlass",
+            "AlphaTest",
+            "AlphaToCoverage",
+            "Screen",
+            "Min",
+            "Max",
+            "PremultipliedAlphaAuto",
+            "Custom",
+            "Darken",
+            "ColorBurn",
+            "Lighten",
+            "ColorDodge",
+            "Overlay",
+            "SoftLight",
+            "HardLight",
+            "VividLight",
+            "LinearLight",
+            "PinLight",
+            "HardMix",
+            "Diff",
+            "Exclusion",
+            "Subtract",
+            "Hue",
+            "Saturation",
+            "Color",
+            "Luminosity",
+            "Average",
+            "Negation",
+            "HardReflect",
+            "HardGlow",
+            "HardPhoenix",
+            "Realistic",
+            "Division",
+            "Bright",
+            "Forgray",
+            "NotBright",
+            "Intense"
+          ]
+        },
+        "passInfos.0.polygonOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "passInfos.0.frustumCulling": {
+          "value": "Extend",
+          "type": "enum",
+          "enumType": "Editor.Assets.FrustumCullMode",
+          "options": [
+            "Auto",
+            "Extend"
+          ]
+        },
+        "passInfos.0.instanceCount": 1,
+        "passInfos.0.id": "d4e618c1-ebdd-490c-be5a-d6b08f7744df",
+        "passInfos.0.type": "PassInfo",
+        "name": "Loader",
+        "fileMeta.id": "af0cead4-1e6d-bdfc-e265-411fa99bbda0",
+        "id": "405d384e-9453-43b6-9f86-36d73c07c1a6",
+        "type": "Material"
+      }
+    },
+    {
+      "id": "3642f110-de5e-4fcd-9cf9-bdd9164d8108",
+      "name": "Loader",
+      "type": "ObjectPrefab",
+      "path": "Packages/Bitmoji 3D.lsc/Loader.prefab",
+      "properties": {
+        "prefabInstances.0": "@id:e9468ba6-aeb2-4a2f-b7c8-b263708d0a5e (Loader)",
+        "lazyLoading": false,
+        "retainAssets": true,
+        "sceneObjects.0": "@id:e9468ba6-aeb2-4a2f-b7c8-b263708d0a5e (Loader)",
+        "rootSceneObjects.0": "@id:e9468ba6-aeb2-4a2f-b7c8-b263708d0a5e (Loader)",
+        "name": "Loader",
+        "fileMeta.id": "c2b9b777-d1f8-9bc6-cffb-693211ec0af6",
+        "id": "3642f110-de5e-4fcd-9cf9-bdd9164d8108",
+        "type": "ObjectPrefab"
+      }
+    },
+    {
       "id": "0d2e1d60-d188-4640-bf9f-3841becac30d",
       "name": "HandMaterial",
       "type": "Material",
@@ -11211,152 +11415,6 @@
         "fileMeta.id": "00e9f4a2-ddd9-6281-df38-dff7676102ef",
         "id": "0b963e22-299f-479f-8d12-5a6687e2731a",
         "type": "Material"
-      }
-    },
-    {
-      "id": "405d384e-9453-43b6-9f86-36d73c07c1a6",
-      "name": "Loader",
-      "type": "Material",
-      "path": "Packages/Bitmoji 3D.lsc/Loader.mat",
-      "properties": {
-        "passInfos.0.arcColor.value": {
-          "x": 1,
-          "y": 1,
-          "z": 1,
-          "w": 1
-        },
-        "passInfos.0.arcColor.label": "Arc Color",
-        "passInfos.0.arcAlpha.value": 0.8999999761581421,
-        "passInfos.0.arcAlpha.label": "Arc Alpha",
-        "passInfos.0.innerSpeed.value": 6,
-        "passInfos.0.innerSpeed.label": "Inner Rotation Speed",
-        "passInfos.0.outerSpeed.value": 4,
-        "passInfos.0.outerSpeed.label": "Outer Rotation Speed",
-        "passInfos.0.softness.value": 0.20000000298023224,
-        "passInfos.0.softness.label": "Softness",
-        "passInfos.0.alphaTestThreshold.value": null,
-        "passInfos.0.alphaTestThreshold.hidden": true,
-        "passInfos.0.alphaTestThreshold.label": "Alpha Test Threshold",
-        "passInfos.0.alphaTestThreshold.min": 0,
-        "passInfos.0.alphaTestThreshold.max": 1,
-        "passInfos.0.PreviewEnabled": 0,
-        "passInfos.0.depthWrite": true,
-        "passInfos.0.depthTest": true,
-        "passInfos.0.depthFunction": {
-          "value": "LessEqual",
-          "type": "enum",
-          "enumType": "Editor.Assets.DepthFunction",
-          "options": [
-            "Never",
-            "Less",
-            "Equal",
-            "LessEqual",
-            "Greater",
-            "NotEqual",
-            "GreaterEqual",
-            "Always"
-          ]
-        },
-        "passInfos.0.twoSided": true,
-        "passInfos.0.cullMode": {
-          "value": "FrontAndBack",
-          "type": "enum",
-          "enumType": "Editor.Assets.CullMode",
-          "options": [
-            "Front",
-            "Back",
-            "FrontAndBack"
-          ]
-        },
-        "passInfos.0.blendMode": {
-          "value": "PremultipliedAlphaAuto",
-          "type": "enum",
-          "enumType": "Editor.Assets.BlendMode",
-          "options": [
-            "Disabled",
-            "Normal",
-            "Multiply",
-            "MultiplyLegacy",
-            "Add",
-            "AddLegacy",
-            "PremultipliedAlpha",
-            "Glass",
-            "ColoredGlass",
-            "AlphaTest",
-            "AlphaToCoverage",
-            "Screen",
-            "Min",
-            "Max",
-            "PremultipliedAlphaAuto",
-            "Custom",
-            "Darken",
-            "ColorBurn",
-            "Lighten",
-            "ColorDodge",
-            "Overlay",
-            "SoftLight",
-            "HardLight",
-            "VividLight",
-            "LinearLight",
-            "PinLight",
-            "HardMix",
-            "Diff",
-            "Exclusion",
-            "Subtract",
-            "Hue",
-            "Saturation",
-            "Color",
-            "Luminosity",
-            "Average",
-            "Negation",
-            "HardReflect",
-            "HardGlow",
-            "HardPhoenix",
-            "Realistic",
-            "Division",
-            "Bright",
-            "Forgray",
-            "NotBright",
-            "Intense"
-          ]
-        },
-        "passInfos.0.polygonOffset": {
-          "x": 0,
-          "y": 0
-        },
-        "passInfos.0.frustumCulling": {
-          "value": "Extend",
-          "type": "enum",
-          "enumType": "Editor.Assets.FrustumCullMode",
-          "options": [
-            "Auto",
-            "Extend"
-          ]
-        },
-        "passInfos.0.instanceCount": 1,
-        "passInfos.0.id": "d4e618c1-ebdd-490c-be5a-d6b08f7744df",
-        "passInfos.0.type": "PassInfo",
-        "name": "Loader",
-        "fileMeta.id": "af0cead4-1e6d-bdfc-e265-411fa99bbda0",
-        "id": "405d384e-9453-43b6-9f86-36d73c07c1a6",
-        "type": "Material"
-      }
-    },
-    {
-      "id": "3642f110-de5e-4fcd-9cf9-bdd9164d8108",
-      "name": "Loader",
-      "type": "ObjectPrefab",
-      "path": "Packages/Bitmoji 3D.lsc/Loader.prefab",
-      "properties": {
-        "prefabInstances.0": "@id:e9468ba6-aeb2-4a2f-b7c8-b263708d0a5e (Loader)",
-        "lazyLoading": false,
-        "retainAssets": true,
-        "sceneObjects.0": "@id:e9468ba6-aeb2-4a2f-b7c8-b263708d0a5e (Loader)",
-        "rootSceneObjects.0": "@id:e9468ba6-aeb2-4a2f-b7c8-b263708d0a5e (Loader)",
-        "name": "Loader",
-        "fileMeta.id": "c2b9b777-d1f8-9bc6-cffb-693211ec0af6",
-        "id": "3642f110-de5e-4fcd-9cf9-bdd9164d8108",
-        "type": "ObjectPrefab"
       }
     }
   ]
