@@ -40,7 +40,7 @@ export class LastPrintPrintUI extends BaseScriptComponent {
   @input
   @hint('Gap between the print and the controls column (cm)')
   @widget(new SliderWidget(1, 10, 0.5))
-  columnGapCm: number = 2.5;
+  columnGapCm: number = 3;
 
   @input
   @hint('Button width x height (cm)')

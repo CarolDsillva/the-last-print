@@ -772,7 +772,7 @@
     "":
       follow: !<reference.SceneObject> 984249cd-562e-4568-92d6-1981bc5d5eba
       assistantWidthCm: !<float> 26.000000
-      columnGapCm: 2.500000
+      columnGapCm: !<float> 3.000000
       buttonSizeCm: !<Vec2> {x: 9.000000, y: 2.600000}
       assistantColor: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
       labelColor: !<Vec4> {x: 0.880000, y: 0.920000, z: 0.970000, w: 1.000000}

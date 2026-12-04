@@ -237,8 +237,11 @@ export class LastPrintMain extends BaseScriptComponent {
     this.printUI.setAssistant(this.session.assistant());
     this.printUI.setSizeText(this.session.sizeText());
     this.printUI.setScaleText(this.session.scaleText());
-    const halfH = this.printCtl.halfHeightCm();
-    const halfW = this.printCtl.halfWidthCm();
+    // lay the UI out around at least the print's 100 % upright size, so scaling down or turning
+    // it never pulls the controls in over the size label or the assistant line
+    const cur0 = this.session.current();
+    const halfH = Math.max(this.printCtl.halfHeightCm(), cur0 ? cur0.sizeMm.h / 20 : 0);
+    const halfW = Math.max(this.printCtl.halfWidthCm(), cur0 ? cur0.sizeMm.w / 20 : 0);
     if (supports) {
       this.printUI.setLayout(halfH, this.markerRadiusCm - 2, this.markerRadiusCm + 3.2, -1);
       const cur = this.session.currentSupport();
