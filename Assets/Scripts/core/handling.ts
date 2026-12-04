@@ -1,7 +1,7 @@
 // Print handling rules: slider value <-> scale, snapping to 100%. Pure TypeScript.
 export const SCALE_MIN = 0.5;
 export const SCALE_MAX = 1.5;
-export const SNAP_TO_TRUE_SIZE = 0.03; // within ±3 % of 100 % snaps to 100 %
+export const SNAP_TO_TRUE_SIZE = 0.01; // within ±1 % of 100 % snaps to 100 % (keeps 101-103 % reachable)
 
 /** Slider value 0..1 -> scale 0.5..1.5, whole percent, snapping to 1.0 near true size. */
 export function sliderToScale(v: number): number {
