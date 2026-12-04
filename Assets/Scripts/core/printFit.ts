@@ -1,6 +1,6 @@
 // Fit check: how wide is the print along a measured line, and does it fit?
 // Pure TypeScript: no Lens Studio APIs. Quaternions are {x,y,z,w}, unit length.
-import type { Vec3 } from './twin';
+import type { Vec3 } from './vec';
 import { measureGapMm } from './fit';
 
 export type Quat = { x: number; y: number; z: number; w: number };

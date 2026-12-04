@@ -1,20 +1,20 @@
-- !<AssetImportMetadata/f17eec2d-9e8b-4bc8-a005-13d2bf49242d>
+- !<AssetImportMetadata/b9ceae4b-8f3b-426b-9b7b-f4729087eff6>
   ImportedAssetIds:
-    TypeScriptAsset: !<reference> 215e6c2f-1e24-47c7-83b8-ab15f1276cf7
+    TypeScriptAsset: !<reference> 52d8b1dd-4d33-452f-b98d-61234615ade8
   ImporterName: TypeScriptAssetImporter
-  PrimaryAsset: !<reference> 215e6c2f-1e24-47c7-83b8-ab15f1276cf7
+  PrimaryAsset: !<reference> 52d8b1dd-4d33-452f-b98d-61234615ade8
   PackageType: NotAPackage
   LegacyPackagePolicy: ~
   ExtraData:
     {}
   AssetDataMap:
-    TypeScriptAsset: !<own> 1411b7bd-b022-48c6-ab8d-477c7a87fc62
+    TypeScriptAsset: !<own> b899212a-bb0f-4845-af5d-b422b549d0d5
   DependentFiles:
     []
   ImporterSettings: !<AssetImporterSettings>
     {}
   CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
-- !<TypeScriptAssetData/1411b7bd-b022-48c6-ab8d-477c7a87fc62>
+- !<TypeScriptAssetData/b899212a-bb0f-4845-af5d-b422b549d0d5>
   SvgIcon: ""
   SetupScript:
     code: ""
@@ -25,12 +25,11 @@
   VersionPrerelease: ""
   UpdateOrder: 0
   RunInEditor: false
-  ComponentUid: a6c9ade7-624c-495f-9730-1dd72b91bd15
+  ComponentUid: fbd17464-6f68-4d57-80e7-b50ad8c46a8e
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
-    hideProxyVisuals: false
-    material: false
+    {}
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -40,11 +39,10 @@
   Attachments:
     []
   DefaultScriptInputs:
-    - material: !<reference.Material> 00000000-0000-0000-0000-000000000000
-      hideProxyVisuals: true
+    -
+      {}
   ScriptTypes:
     -
       {}
   InputLines:
-    - '// @input Asset.Material material {"hint":"Bright material (vertex-colour capable; unlit reads best on the additive display)"}'
-    - '// @input bool hideProxyVisuals = true {"hint":"Disable the proxy GLB RenderMeshVisuals already on this object/children"}'
+    []

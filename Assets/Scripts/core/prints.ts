@@ -1,6 +1,6 @@
 // The Last Print — shelf catalog. Pure TypeScript: no Lens Studio APIs.
 // Sizes are the true printed size in millimetres (W = x, H = y, D = z, print-local).
-import type { Vec3 } from './twin';
+import type { Vec3 } from './vec';
 
 export type PrintSupport = {
   id: string;

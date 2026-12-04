@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { SupportSequence } from '../../Assets/Scripts/core/supports';
-import { getTwin } from '../../Assets/Scripts/core/twin';
+import { DEMO_SUPPORTS } from '../../Assets/Scripts/core/prints';
 
-const shuffled = () => [...getTwin('v1').supports].reverse();
+const shuffled = () => [...DEMO_SUPPORTS].reverse();
 
 test('starts at order 1 even when input is shuffled', () => {
   assert.equal(new SupportSequence(shuffled()).current()?.id, 's1');
