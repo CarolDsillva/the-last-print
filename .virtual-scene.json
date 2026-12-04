@@ -1194,6 +1194,152 @@
           }
         }
       ]
+    },
+    {
+      "id": "77f010ec-3fdf-40c5-847a-0ecccc893840",
+      "name": "LastPrint",
+      "enabled": true,
+      "parentId": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "layers": 1,
+      "components": []
+    },
+    {
+      "id": "6db1fe58-9987-441e-94ba-5d499b9b0d6a",
+      "name": "WallPanel",
+      "enabled": true,
+      "parentId": "77f010ec-3fdf-40c5-847a-0ecccc893840",
+      "transform": {
+        "position": [
+          10,
+          -6,
+          -80
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "layers": 1,
+      "components": [
+        {
+          "id": "4b45b775-19f1-4324-90bb-95d2a986c41a",
+          "type": "ScriptComponent",
+          "name": "LastPrintMeasureController",
+          "enabled": true,
+          "properties": {
+            "debugCollider": {
+              "isScriptInput": true,
+              "value": false,
+              "type": "bool",
+              "uiInfo": "{\"hint\":\"Draw the pinch-target collider\"}"
+            },
+            "snapRadiusCm": {
+              "isScriptInput": true,
+              "value": 1.5,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Snap a pinch onto a spot edge when it lands within this distance (cm). 0 = off\", \"widget\":\"slider\", \"min\":0, \"max\":4, \"step\":0.1}",
+              "defaultValue": "1.5"
+            },
+            "dotDiameterCm": {
+              "isScriptInput": true,
+              "value": 1.5,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Measure dot diameter (cm)\", \"widget\":\"slider\", \"min\":0.5, \"max\":3, \"step\":0.1}",
+              "defaultValue": "1.5"
+            },
+            "gapMm": {
+              "isScriptInput": true,
+              "value": 62,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Width of the shelf gap between the two uprights, in mm (the spot being checked)\", \"widget\":\"slider\", \"min\":20, \"max\":150, \"step\":0.5}",
+              "defaultValue": "62"
+            },
+            "panelWidthCm": {
+              "isScriptInput": true,
+              "value": 50,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Panel width (cm)\", \"widget\":\"slider\", \"min\":20, \"max\":80, \"step\":1}",
+              "defaultValue": "50"
+            },
+            "maxPinned": {
+              "isScriptInput": true,
+              "value": 6,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Most measurements kept pinned at once\", \"widget\":\"slider\", \"min\":1, \"max\":10, \"step\":1}",
+              "defaultValue": "6"
+            },
+            "measureColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.45, y: 0.9, z: 1, w: 1}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Measure dots, line and spot-edge marks\", \"widget\":\"color\"}",
+              "defaultValue": "{0.45, 0.9, 1, 1}"
+            },
+            "panelColor": {
+              "isScriptInput": true,
+              "value": "{x: 1, y: 1, z: 1, w: 0.18}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Panel board colour (light, low opacity on the additive display)\", \"widget\":\"color\"}",
+              "defaultValue": "{1, 1, 1, 0.18}"
+            },
+            "panelHeightCm": {
+              "isScriptInput": true,
+              "value": 40,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Panel height (cm)\", \"widget\":\"slider\", \"min\":20, \"max\":60, \"step\":1}",
+              "defaultValue": "40"
+            },
+            "shelfColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.92, y: 0.93, z: 0.95, w: 0.55}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Shelf and uprights colour\", \"widget\":\"color\"}",
+              "defaultValue": "{0.92, 0.93, 0.95, 0.55}"
+            },
+            "scriptAsset": "@asset:Scripts/LastPrintMeasureController.ts",
+            "inputNames.0": "debugCollider",
+            "inputNames.1": "dotDiameterCm",
+            "inputNames.2": "gapMm",
+            "inputNames.3": "maxPinned",
+            "inputNames.4": "measureColor",
+            "inputNames.5": "panelColor",
+            "inputNames.6": "panelHeightCm",
+            "inputNames.7": "panelWidthCm",
+            "inputNames.8": "shelfColor",
+            "inputNames.9": "snapRadiusCm",
+            "name": "LastPrintMeasureController",
+            "enabled": true,
+            "sceneObject": "@sceneObject:WallPanel",
+            "isPrefabInstanceRoot": false,
+            "hasPrefabChanges": false,
+            "id": "4b45b775-19f1-4324-90bb-95d2a986c41a",
+            "type": "ScriptComponent"
+          }
+        }
+      ]
     }
   ],
   "assets": [

@@ -6,6 +6,7 @@
     - !<own> 0005641c-028d-459a-0000-000000014b4d
     - !<own> c3e1dc2c-c74d-443d-8411-53184b67e430
     - !<own> 88aeaedf-ebc6-44db-b4d8-d0e5284ca2e4
+    - !<own> 77f010ec-3fdf-40c5-847a-0ecccc893840
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - id: 1
@@ -290,6 +291,40 @@
     []
   Components:
     - !<own> 7324e01f-4e1c-422f-b942-b0f8b5187339
+- !<ScriptComponent/4b45b775-19f1-4324-90bb-95d2a986c41a>
+  PrefabRemaps:
+    []
+  Name: LastPrintMeasureController
+  Enabled: true
+  ScriptAsset: !<reference> 6c5e3cd3-a09d-4f54-a5d2-10f4e46c2391
+  ScriptInputsDefault:
+    gapMm: true
+    panelWidthCm: true
+    panelHeightCm: true
+    snapRadiusCm: true
+    panelColor: true
+    shelfColor: true
+    measureColor: true
+    dotDiameterCm: true
+    maxPinned: true
+    debugCollider: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      gapMm: !<float> 62.000000
+      panelWidthCm: !<float> 50.000000
+      panelHeightCm: !<float> 40.000000
+      snapRadiusCm: 1.500000
+      panelColor: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.180000}
+      shelfColor: !<Vec4> {x: 0.920000, y: 0.930000, z: 0.950000, w: 0.550000}
+      measureColor: !<Vec4> {x: 0.450000, y: 0.900000, z: 1.000000, w: 1.000000}
+      dotDiameterCm: 1.500000
+      maxPinned: !<float> 6.000000
+      debugCollider: false
+  ScriptTypes:
+    "":
+      {}
 - !<ScriptComponent/5504400f-757e-4a37-9bee-45cab43b44d8>
   PrefabRemaps:
     []
@@ -314,6 +349,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/6db1fe58-9987-441e-94ba-5d499b9b0d6a>
+  PrefabRemaps:
+    []
+  Name: WallPanel
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 10.000000, y: -6.000000, z: -80.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 4b45b775-19f1-4324-90bb-95d2a986c41a
 - !<ScriptComponent/7324e01f-4e1c-422f-b942-b0f8b5187339>
   PrefabRemaps:
     []
@@ -358,6 +408,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/77f010ec-3fdf-40c5-847a-0ecccc893840>
+  PrefabRemaps:
+    []
+  Name: LastPrint
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 6db1fe58-9987-441e-94ba-5d499b9b0d6a
+  Components:
+    []
 - !<SceneObject/7a93bbcd-9ba3-4664-ab7a-348bfd46ffd6>
   PrefabRemaps:
     []
