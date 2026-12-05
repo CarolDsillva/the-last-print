@@ -31,3 +31,6 @@ ls-live-instance.json.tmp
 node_modules/
 .superpowers/
 .claude/settings.local.json
+
+# Added by Lens Studio (LEAF plugin)
+leaf_plugin_settings.json
