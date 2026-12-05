@@ -160,7 +160,7 @@ export class LastPrintFitUI extends BaseScriptComponent {
 
     // under the column: the link to the guide, only after a green verdict (setPrintIt)
     this.printItRoot = createChildSceneObjectWithParentLayer('PrintItButton', this.column);
-    this.printItRoot.getTransform().setLocalPosition(new vec3(0, -(innerH / 2 + g + 0.4 + this.printItSizeCm.y / 2 + 0.5), 0));
+    this.printItRoot.getTransform().setLocalPosition(new vec3(0, -(innerH / 2 + g + 0.3 + this.printItSizeCm.y / 2), 0));
     const pb = this.printItRoot.createComponent(Button.getTypeName()) as Button;
     pb.setVariant({ theme: 'System3', shape: 'Capsule', style: 'Primary' });
     pb.size = new vec3(this.printItSizeCm.x, this.printItSizeCm.y, 1);

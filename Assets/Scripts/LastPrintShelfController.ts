@@ -465,6 +465,8 @@ export class LastPrintShelfController extends BaseScriptComponent {
       this.glowOuter.tint([0.55, 0.92, 1, 1], 0.12 * g);
       this.glowInner.tint([0.8, 0.98, 1, 1], 0.16 * g);
     }
+    // the hint goes after the first turn, by the ring or by grabbing the model (or hideRingHint)
+    if (!this.ringUsed && Math.abs(quat.angleBetween(this.getTransform().getWorldRotation(), this.startRot())) > 3 * DEG) this.ringUsed = true;
     if (this.ringUsed && this.turnLabel.getSceneObject().enabled) this.turnLabel.getSceneObject().enabled = false;
     const changed = Math.abs(rx - this.ringSize.x) / rx > 0.03 || Math.abs(rz - this.ringSize.y) / rz > 0.03;
     if (!force && !changed) return;
@@ -477,12 +479,18 @@ export class LastPrintShelfController extends BaseScriptComponent {
     // knob at the ring's front-right, outside it and raised above the ring targets (no collider overlap)
     const ka = 50 * DEG;
     this.knob.getTransform().setLocalPosition(new vec3(Math.cos(ka) * (rx + 2.6), 2.6, Math.sin(ka) * (rz + 2.6)));
-    this.turnLabel.getSceneObject().getTransform().setLocalPosition(new vec3(0, -1.6, rz + 0.6));
+    // on the ring's front edge (not under it, where the assistant line is)
+    this.turnLabel.getSceneObject().getTransform().setLocalPosition(new vec3(0, 0.7, rz + 0.6));
   }
 
   private fadeIn(): void {
     this.tween.run('fade', 300, k => { this.fade = k; });
   }
+
+  /** Hides "Drag the ring to turn" for good (e.g. once the user has moved on to measuring). */
+  hideRingHint(): void { this.ringUsed = true; }
+
+  private startRot(): quat { return quat.angleAxis(this.startYawDeg * DEG, vec3.up()); }
 
   private update(): void {
     this.tween.update();

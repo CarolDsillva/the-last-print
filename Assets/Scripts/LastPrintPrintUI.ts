@@ -125,7 +125,10 @@ export class LastPrintPrintUI extends BaseScriptComponent {
   private build(): void {
     const root = this.getSceneObject();
     this.assistantRoot = createChildSceneObjectWithParentLayer('AssistantLine', root);
-    this.assistantText = makeLabel(this.assistantRoot, 'AssistantText', this.assistantWidthCm, 2.2, this.assistantColor);
+    // over the part, at most assistantWidthCm wide: wraps to two lines rather than running past the display edge
+    this.assistantText = makeLabel(this.assistantRoot, 'AssistantText', this.assistantWidthCm, 3.0, this.assistantColor, 'center', 40);
+    this.assistantText.sizeToFit = false;
+    this.assistantText.horizontalOverflow = HorizontalOverflow.Wrap;
 
     this.viewRow = createChildSceneObjectWithParentLayer('ViewRow', root);
     const row = this.viewRow.createComponent(FlexLayout.getTypeName()) as FlexLayout;
@@ -210,7 +213,7 @@ export class LastPrintPrintUI extends BaseScriptComponent {
 
   private place(): void {
     const h = this.half;
-    this.assistantRoot.getTransform().setLocalPosition(this.following ? new vec3(0, h.y + 2.2, 0.5) : new vec3(0, 8, 0.5));
+    this.assistantRoot.getTransform().setLocalPosition(this.following ? new vec3(0, h.y + 2.6, 0.5) : new vec3(0, 8, 0.5));
     const rowY = -(h.y + this.rowDropCm);
     this.viewRow.getTransform().setLocalPosition(new vec3(0, rowY, 0.5));
     // Home rides in the row's last slot once placed; under the centre ring before the pull

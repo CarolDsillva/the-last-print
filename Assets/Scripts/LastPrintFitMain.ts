@@ -125,6 +125,7 @@ export class LastPrintFitMain extends BaseScriptComponent {
     const b = { x: m.b.x, y: m.b.y, z: m.b.z };
     // a pinch that just measured also enables Clear: the hand pulling back through it is not a press
     this.lastPressAt = getTime();
+    this.shelf.hideRingHint(); // moved on to measuring: the turn hint has done its job
     n.items.push({ a, b, midpoint: m.midpoint, wa: m.a, wb: m.b });
     while (n.items.length > n.measure.maxPinned) n.items.shift();
     this.session.addMeasurement(a, b);
