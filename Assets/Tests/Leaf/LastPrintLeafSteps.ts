@@ -1,4 +1,4 @@
-// The Last Print - shared LEAF steps for the v3 scenarios (one print, pull to centre, removal guide).
+// The Last Print - shared LEAF steps: home screen, Preview & Fit (v4) and the removal guide (v3).
 // Taps and drags go through LEAF's DefaultLeafInteractor; state is read from the rendered text
 // (AssistantText, StepTitle, StepText, Length/Verdict) and the Print / Scaler / Tree_* transforms.
 import { DefaultLeafInteractor } from 'Leaf.lspkg/Interactors/interactor/DefaultLeafInteractor';
@@ -33,6 +33,18 @@ export class LastPrintLeafSteps extends DefaultLeafInteractor {
       this.targetingMode = prev;
     }
     await sleep(SETTLE_MS);
+  }
+
+  /** From the home screen into the Support Removal Guide (the v3 scenarios start here). */
+  async enterGuide(): Promise<void> {
+    await this.tap('GuideCard');
+    await sleep(500);
+  }
+
+  /** From the home screen into Preview & Fit. */
+  async enterFit(): Promise<void> {
+    await this.tap('FitCard');
+    await sleep(500);
   }
 
   /** Grabs the small print and pulls it toward the centre ring in short drags until it snaps. */
@@ -104,4 +116,22 @@ export function colorOf(parent: string, child: string): vec4 {
   const v = partVisual(parent, child);
   if (!v) throw new Error(`${parent}/${child} has no visual`);
   return v.mainMaterial.mainPass.baseColor as vec4;
+}
+
+/** Preview & Fit: shown size relative to true size (ShelfScaler carries true scale x zoom). */
+export function shelfZoom(): number {
+  return obj('ShelfScaler').getTransform().getLocalScale().x / 0.1;
+}
+
+export function fitAssistant(): string {
+  return textOf('FitAssistantText');
+}
+
+export function badge(): string {
+  return textOf('SizeBadgeText');
+}
+
+export function enabledInHierarchy(name: string): boolean {
+  const so = findSceneObjectByName(name);
+  return !!so && so.isEnabledInHierarchy;
 }

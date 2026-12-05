@@ -9,6 +9,7 @@ import { treeShapes } from '../../Scripts/core/trees';
 export class LastPrintDC2Scenario extends Scenario {
   async run(): Promise<void> {
     await waitForLens();
+    await new LastPrintLeafSteps().enterGuide(); // v4: the lens opens on the home screen
     await new LastPrintLeafSteps().pullToCentre();
 
     const shapes = treeShapes();

@@ -8,6 +8,7 @@ import { LastPrintLeafSteps, obj, printScale, textOf, waitForLens } from './Last
 export class LastPrintDC5Scenario extends Scenario {
   async run(): Promise<void> {
     await waitForLens();
+    await new LastPrintLeafSteps().enterGuide(); // v4: the lens opens on the home screen
     const steps = new LastPrintLeafSteps();
     await steps.pullToCentre();
 

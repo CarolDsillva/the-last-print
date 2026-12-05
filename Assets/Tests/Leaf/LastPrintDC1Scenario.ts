@@ -7,6 +7,7 @@ import { LastPrintLeafSteps, assistant, obj, printScale, textOf, waitForLens } f
 export class LastPrintDC1Scenario extends Scenario {
   async run(): Promise<void> {
     await waitForLens();
+    await new LastPrintLeafSteps().enterGuide(); // v4: the lens opens on the home screen
     const zone = obj('SnapZone').getTransform().getWorldPosition();
     const start = obj('Print').getTransform().getWorldPosition();
     // small, to the side, with the pull hint and no guide yet

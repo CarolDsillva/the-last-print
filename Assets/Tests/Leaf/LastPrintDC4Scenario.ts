@@ -22,6 +22,7 @@ export class LastPrintDC4Scenario extends Scenario {
 
   async run(): Promise<void> {
     await waitForLens();
+    await new LastPrintLeafSteps().enterGuide(); // v4: the lens opens on the home screen
     const steps = new LastPrintLeafSteps();
     await steps.pullToCentre();
     expect(textOf('StepTitle')).toBe('Before you start');
