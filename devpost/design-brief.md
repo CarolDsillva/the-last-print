@@ -6,6 +6,18 @@ status: draft
 
 <!-- Filled in by plan-lens from the learner's refocus (2026-12-04, v3). Values the learner did not choose are marked (default). Replaces the shelf/bracket version (kept at commit 7374181) and the four-stage version (commit a90cc1f). -->
 
+## Two modes (v4, Dec 5)
+The Lens now opens on a **home screen**: "The Last Print" in clean light type, "Your 3D printing assistant." under it, and two large glass cards side by side, each with its model floating and slowly turning above it. Cards glow softly on hover and press; everything fades and eases in over about 300 ms. Each mode has a small **Home** button that returns here (a mode keeps its state while you are away).
+
+1. **Preview & Fit**: "See it at real size and check it fits." The learner's own model, a perfume shelf (`exports/perfume_shelf.stl`, converted by `tools/stlToGlb.mjs` to `Assets/Prints/perfume-shelf.glb`), appears as the same glowing translucent hologram at true size, **upright in its real use position**: floor plate down so bottles would stand on it, back panel toward the wall stand-in, the 174 mm length along the wall. True size is 17.4 × 5.95 × 6.4 cm (W × H × D). It rests on a desk stand-in in front of a wall stand-in with two niches: **Niche A, 170 mm** (red: "4.3 mm too wide · scale to 97%") and **Niche B, 185 mm** (green: "fits, 10.7 mm spare").
+   - Hands (IK InteractableManipulation): grab to move, free one-hand rotation, two-hand pinch-apart scaling, all smoothed.
+   - One-hand controls that also work with the mouse in the preview: a **rotation ring** around the model (drag sideways to turn about up, up/down to tilt) and a **zoom handle** (drag up-right to grow, down-left to shrink). No Turn 90° button in this mode.
+   - A clearly labelled **True size** button eases back to 100 %, keeps position and rotation, and settles the model onto the desk. A badge says "True size · 100%" (green) or "Zoomed 240% · not true size" (amber).
+   - The pinch-measure verdict appears only at true size; when zoomed the assistant says "Tap True size to check the fit."
+2. **Support Removal Guide**: "Step by step, without breaking your print." Unchanged from v3 (below): the Support Test part, its 11 tree supports, 5 steps, the pliers animation and the 3x guide zoom.
+
+In both modes the real version would recognise the print with the glasses' camera; the preview uses stand-ins and says so.
+
 ## The one spatial moment
 The user has just printed a curved tube on their FDM printer in PLA, covered in tree supports. A small glowing hologram of the print floats at the side of their workspace. They grab it and pull it to the centre; it snaps there and grows to true size, supports and all. Then, like a training scenario, it walks them through taking the supports off: the trees for this step glow and pulse, a pliers animation shows exactly how to grip, twist and lift, and a thin glass card says "Step 2 of 6" with one how-to line, while their hands do it on the real print. After the last, careful step under the low end: "All supports off."
 
@@ -14,7 +26,7 @@ The user has just printed a curved tube on their FDM printer in PLA, covered in 
 - Why it's better than the phone or laptop version: support removal needs both hands and eyes on a 10 cm part; a screen makes you put the pliers down and look away at every step, and can't show which tree on *your* part is next at real size.
 
 ## Product or overlay
-- Type: overlay. It guides work on a real printed part.
+- Type: overlay. It guides work on a real printed part (guide) and places the model at true size where it will live (Preview & Fit).
 - What the real version would sense: the real printed tube and where its supports are, recognised by the glasses' camera.
 - Stand-in for the preview: the print is a 3D stand-in with procedurally built tree supports from a data list (first guess, later updated from the learner's slicer screenshot). The fit check measures a virtual wall spot stand-in. The Lens and the demo video say plainly that the real version would recognise the print with the camera.
 
@@ -75,6 +87,14 @@ Each one can be checked in Lens Studio's preview, with a screenshot.
 3. The layer switch shows Print / Supports / Contact points.
 4. Every removal step plays its animation; Done, Replay and Back work; the finish message shows after the last step.
 5. Move, rotate, zoom and the fit check work on the print.
+
+### v4 done criteria
+1. The home screen is polished, with two cards and turning models.
+2. Preview & Fit shows the shelf upright at true size.
+3. Free rotation (ring) and smooth zoom (handle) work.
+4. True size animates back to 100 %, the badge updates, and the fit check works again.
+5. The guide is unchanged and works end to end (v3 criteria 1–5, entered from the home screen).
+6. Home works from both modes.
 
 ## Out of scope
 - Recognising the real print or its supports from the camera (stand-in only).

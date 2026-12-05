@@ -8,6 +8,8 @@
 
 > **v3 refocus (Dec 4 2026, late):** the learner narrowed the Lens to ONE print: a curved PLA tube printed on FDM with tree supports. The support-removal guide is the hero, run like a training scenario: pull the print to the centre, each step's trees glow, a pliers animation plays, a glass step card offers Done / Replay / Back, and a layer switch shows Print / Supports / Contact points, all in a holographic look. Move, rotate, zoom and the pinch-to-measure fit check stay as light basics. The shelf, vase, phone stand and wall bracket are dropped; that build is kept at commit `7374181`. The build spec is `devpost/design-brief.md`. The sections below describe the v2 shelf version and are kept for history.
 
+> **v4 (Dec 5 2026): two modes behind a home screen.** The Lens opens on a home screen ("The Last Print · Your 3D printing assistant.") with two glass cards, each with its model turning above it. **Preview & Fit** shows the learner's own perfume shelf at true size, upright in its use position (17.4 × 5.95 × 6.4 cm, 174 mm along the wall), with grab / two-hand scale, a one-hand rotation ring and zoom handle, a True size button with a green/amber size badge, and a pinch-measure fit check against two wall niches (170 mm: too wide, red; 185 mm: fits, green) that only answers at true size. **Support Removal Guide** is the v3 guide, unchanged. Each mode has a Home button. The real version would recognise the print with the glasses' camera; the preview uses stand-ins and says so. Spec: `devpost/design-brief.md` ("Two modes").
+
 ## 1. Intent and why
 
 3D printing wastes time and plastic at two moments where your hands are busy and your eyes are on a physical thing:
