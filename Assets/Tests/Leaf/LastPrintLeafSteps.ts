@@ -6,8 +6,11 @@ import { findInteractablesByName } from 'Leaf.lspkg/Interactors/InteractableUtil
 import { findSceneObjectByName, sleep } from 'Leaf.lspkg/Utils/common/Utils';
 import { TargetingMode } from 'InteractionKit.lspkg/Core/Interactor/Interactor';
 
-/** Longer than LastPrintMain.pressSettleSecs (0.6 s), so each press counts. */
-export const SETTLE_MS = 800;
+/** Longer than LastPrintMain.pressSettleSecs (0.9 s), so each press counts. */
+export const SETTLE_MS = 1100;
+
+/** What the last pullToCentre saw of the scan moment (v5 A). */
+export const scanSeen = { recognised: false, note: '' };
 
 export class LastPrintLeafSteps extends DefaultLeafInteractor {
   constructor() {
@@ -56,8 +59,20 @@ export class LastPrintLeafSteps extends DefaultLeafInteractor {
       if (rest.length < 4) break;
       await this.dragBy('Print', rest.uniformScale(1 / 25), 300);
     }
-    // the last release inside the ring snaps it; the grow takes about 0.6 s
-    await sleep(1000);
+    // the last release inside the ring snaps it; the grow takes about 0.6 s, then the simulated scan
+    // (under 3 s) auto-continues: wait for it, noting "Print recognised" and the on-screen note
+    await sleep(800);
+    scanSeen.recognised = false;
+    scanSeen.note = '';
+    for (let i = 0; i < 40; i++) {
+      const scan = findSceneObjectByName('Scan');
+      if (scan && scan.enabled) {
+        if (textOf('ScanStatus') === 'Print recognised') scanSeen.recognised = true;
+        scanSeen.note = textOf('ScanNote');
+      } else if (i > 2) break;
+      await sleep(100);
+    }
+    await sleep(300);
   }
 }
 

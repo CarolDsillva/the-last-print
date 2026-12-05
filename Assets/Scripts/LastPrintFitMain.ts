@@ -14,6 +14,7 @@ import { LastPrintMeasureUI } from './LastPrintMeasureUI';
 import { LastPrintFitUI } from './LastPrintFitUI';
 import { LastPrintAudio } from './LastPrintAudio';
 import { LastPrintFitGhost } from './LastPrintFitGhost';
+import { LastPrintScanFx } from './LastPrintScanFx';
 import { FitSession, FitMeasure } from './core/fitSession';
 import { SHELF_SIZE_MM } from './core/shelf';
 
@@ -58,16 +59,22 @@ export class LastPrintFitMain extends BaseScriptComponent {
   private lastPressAt = -10;
   private lastKey = '';
   private wasTrue = true;
+  private scan: LastPrintScanFx | null = null;
+  private scanPending = true;
 
   onAwake(): void {
     this.createEvent('OnStartEvent').bind(() => this.start());
     this.createEvent('UpdateEvent').bind(() => this.update());
+    // the simulated scan plays each time Preview & Fit opens
+    this.createEvent('OnEnableEvent').bind(() => { this.scanPending = true; });
+    this.createEvent('OnDisableEvent').bind(() => this.scan?.stop());
   }
 
   private start(): void {
     this.audio = new LastPrintAudio(this.getSceneObject(), this.sfxVolume);
     this.settle = this.makeSettleCue();
     const mat = requireAsset('../Materials/MeshKitMat.mat') as Material;
+    this.scan = new LastPrintScanFx(this.getSceneObject(), 'FitScan', mat);
     const spec = {
       mesh: this.shelf.modelMesh(), edges: this.shelf.edgeMesh(), trueScale: this.shelf.trueScale(),
       baseCentre: this.shelf.meshBaseCentre(),
@@ -125,6 +132,13 @@ export class LastPrintFitMain extends BaseScriptComponent {
 
   private update(): void {
     if (!this.audio) return;
+    if (this.scanPending && this.scan) {
+      // over the shelf as shown: its root sits at the base, so the centre is half its height up
+      this.scanPending = false;
+      const b = this.shelf.boundsCm();
+      this.scan.play(this.shelf.getTransform().getWorldPosition().add(new vec3(0, b.y / 2, 0)), b.uniformScale(0.5));
+    }
+    this.scan?.update();
     this.session.setZoom(this.shelf.getZoom());
     // refresh the text and ghosts when what they say changes (zoom %)
     if (this.session.badge().text !== this.lastKey) this.refresh();

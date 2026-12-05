@@ -13,6 +13,8 @@ import { LastPrintPartController } from './LastPrintPartController';
 import { LastPrintPrintUI } from './LastPrintPrintUI';
 import { LastPrintStepCardUI } from './LastPrintStepCardUI';
 import { LastPrintAudio } from './LastPrintAudio';
+import { LastPrintScanFx } from './LastPrintScanFx';
+import { removalSteps } from './core/trees';
 import { PrintSession, Layer } from './core/session';
 
 const LOG = '[LastPrint]';
@@ -56,6 +58,10 @@ export class LastPrintMain extends BaseScriptComponent {
   @input
   @hint('Half size of the space kept clear around the print for the side UI (cm)')
   stageHalfCm: vec2 = new vec2(4.5, 4.5);
+
+  @input
+  @hint('After the pull, a short simulated scan recognises the print and locks the supports overlay on (under 3 s; any press skips it)')
+  scanOnPlace: boolean = true;
   @ui.group_end
 
   private session = new PrintSession();
@@ -63,6 +69,9 @@ export class LastPrintMain extends BaseScriptComponent {
   private ready = false;
   private lastPressAt = -10;
   private playAt = -1;
+  private scan: LastPrintScanFx | null = null;
+  private scanLocked = false;
+  private readonly allTrees: string[] = [].concat(...removalSteps().map(s => s.trees));
 
   onAwake(): void {
     this.createEvent('OnStartEvent').bind(() => this.start());
@@ -81,6 +90,7 @@ export class LastPrintMain extends BaseScriptComponent {
       return;
     }
     this.audio = new LastPrintAudio(this.getSceneObject(), this.sfxVolume);
+    this.scan = new LastPrintScanFx(this.getSceneObject(), 'Scan', requireAsset('../Materials/MeshKitMat.mat') as Material);
 
     this.printCtl.onReleased.add(p => this.released(p));
     this.printUI.onLayer.add(l => { if (this.press('layer ' + l)) this.setLayer(l); });
@@ -102,6 +112,7 @@ export class LastPrintMain extends BaseScriptComponent {
       return false;
     }
     this.lastPressAt = t;
+    if (this.scan && this.scan.isPlaying()) this.endScan('skipped');
     return true;
   }
 
@@ -124,7 +135,7 @@ export class LastPrintMain extends BaseScriptComponent {
     if (this.session.isPlaced() || !this.printCtl.withinSnap(p)) return;
     this.session.snap();
     this.audio?.play('ok');
-    this.printCtl.snapToCentre(() => this.refresh());
+    this.printCtl.snapToCentre(() => { this.refresh(); this.startScan(); });
     this.refresh();
   }
 
@@ -198,6 +209,7 @@ export class LastPrintMain extends BaseScriptComponent {
 
   private update(): void {
     if (!this.ready) return;
+    this.updateScan();
     if (this.playAt >= 0 && getTime() >= this.playAt) {
       this.playAt = -1;
       this.printCtl.playRemoval(this.session.guide.currentTrees());
@@ -231,6 +243,37 @@ export class LastPrintMain extends BaseScriptComponent {
     const c = g.card();
     print(`${LOG} state placed=${placed} scale=${this.session.displayScale()} layer=${this.session.getLayer()} ` +
       `guide=${g.phase()} card="${c.title}" removed=[${g.removedTrees().join(',')}] assistant="${this.session.assistant()}"`);
+  }
+
+  // ---------- the scan moment (simulated recognition) ----------
+
+  /** The scan line sweeps the part with the supports hidden; then "Print recognised" and they lock on, glowing. */
+  private startScan(): void {
+    if (!this.scanOnPlace || !this.scan || !this.session.isPlaced()) return;
+    this.scanLocked = false;
+    this.printCtl.setLayer('print');
+    this.scan.play(this.printCtl.centreWorld(), this.printCtl.halfExtentsCm());
+  }
+
+  private updateScan(): void {
+    if (!this.scan || !this.scan.isPlaying()) return;
+    this.scan.update();
+    if (!this.scan.isPlaying()) { this.endScan('done'); return; }
+    if (this.scan.phase() === 'lock' && !this.scanLocked) {
+      this.scanLocked = true;
+      // the overlay locks on: every tree glows for a moment, then the guide state takes over again
+      this.printCtl.setLayer(this.session.getLayer());
+      this.printCtl.setSupportsState(this.allTrees, []);
+      this.audio?.play('ok');
+    }
+  }
+
+  private endScan(why: string): void {
+    if (this.scan && this.scan.isPlaying()) this.scan.stop();
+    this.scanLocked = false;
+    this.printCtl.setLayer(this.session.getLayer());
+    print(`${LOG} scan: ${why}`);
+    this.refresh();
   }
 
 }

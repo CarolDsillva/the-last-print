@@ -1,7 +1,7 @@
 // DC1: the print starts small at the side; pulling it to the centre grows it to true size.
 import { Scenario } from 'Leaf.lspkg/Scenarios/scenario/Scenario';
 import { expect } from 'Leaf.lspkg/Utils/common/Expect';
-import { LastPrintLeafSteps, assistant, obj, printScale, textOf, waitForLens } from './LastPrintLeafSteps';
+import { LastPrintLeafSteps, assistant, obj, printScale, scanSeen, textOf, waitForLens } from './LastPrintLeafSteps';
 
 @component
 export class LastPrintDC1Scenario extends Scenario {
@@ -26,6 +26,10 @@ export class LastPrintDC1Scenario extends Scenario {
     expect(obj('Card').enabled).toBe(true);
     expect(obj('ViewRow').enabled).toBe(true);
     expect(textOf('StepTitle')).toBe('Before you start');
+    // v5 A: the simulated scan played, said "Print recognised", labelled itself, and auto-continued
+    expect(scanSeen.recognised).toBe(true);
+    expect(scanSeen.note).toBe('Simulated in preview');
+    expect(obj('Scan').enabled).toBe(false);
     expect(assistant()).toBe('True size, supports and all. Read the card, then pinch Done.');
   }
 }
