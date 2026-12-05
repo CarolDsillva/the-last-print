@@ -243,7 +243,6 @@
     deskSizeCm: true
     ringPadCm: true
     degPerCm: true
-    zoomPerCm: true
     smoothing: true
     trueSizeMs: true
     debugColliders: true
@@ -259,7 +258,7 @@
       deskSizeCm: !<Vec3> {x: 40.000000, y: 0.600000, z: 22.000000}
       ringPadCm: 2.200000
       degPerCm: !<float> 6.000000
-      zoomPerCm: 0.090000
+      zoomPerCm: 0.150000
       smoothing: !<float> 12.000000
       trueSizeMs: !<float> 450.000000
       debugColliders: false

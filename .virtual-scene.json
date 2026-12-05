@@ -2323,10 +2323,10 @@
             },
             "zoomPerCm": {
               "isScriptInput": true,
-              "value": 0.09000000357627869,
+              "value": 0.15000000596046448,
               "type": "float",
               "uiInfo": "{\"hint\":\"Zoom handle: zoom grows by e^(k x cm moved)\", \"widget\":\"slider\", \"min\":0.02, \"max\":0.3, \"step\":0.01}",
-              "defaultValue": "0.09"
+              "defaultValue": "0.15"
             },
             "scriptAsset": "@asset:Scripts/LastPrintShelfController.ts",
             "inputNames.0": "debugColliders",

@@ -77,7 +77,7 @@ export class LastPrintShelfController extends BaseScriptComponent {
   @input
   @hint('Zoom handle: zoom grows by e^(k x cm moved)')
   @widget(new SliderWidget(0.02, 0.3, 0.01))
-  zoomPerCm: number = 0.09;
+  zoomPerCm: number = 0.15;
 
   @input
   @hint('Smoothing of ring / handle motion (higher = snappier)')
@@ -378,11 +378,11 @@ export class LastPrintShelfController extends BaseScriptComponent {
     this.arrows.setDraw(drawRingArrows(rx, ry, 1));
     for (let i = 0; i < this.segments.length; i++) {
       // evenly round the ring (the zoom handle sits outside it, lower left)
-      const a = Math.PI / 2 + (i / this.segments.length) * Math.PI * 2;
+      const a = Math.PI / 2 + ((i + 0.5) / this.segments.length) * Math.PI * 2; // 105°, 135°, ...
       const [x, y] = ellipsePoint(rx, ry, a);
       this.segments[i].getTransform().setLocalPosition(new vec3(x, y, 0));
     }
-    const [hx, hy] = ellipsePoint(rx + 2.2, ry + 2.2, -Math.PI * 0.8);
+    const [hx, hy] = ellipsePoint(rx + 3, ry + 3, (210 * Math.PI) / 180); // in the gap between two ring targets
     this.handle.getTransform().setLocalPosition(new vec3(hx, hy, 0.5));
     this.turnLabel.getSceneObject().getTransform().setLocalPosition(new vec3(0, ry + 1.4, 0));
   }
