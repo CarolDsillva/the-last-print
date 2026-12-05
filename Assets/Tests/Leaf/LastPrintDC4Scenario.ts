@@ -5,6 +5,7 @@ import { sleep } from 'Leaf.lspkg/Utils/common/Utils';
 import { LastPrintLeafSteps, obj, partShown, printScale, textOf, waitForLens } from './LastPrintLeafSteps';
 import { removalSteps, FINISH_TEXT, PRE_STEP_TEXT, HOW_TO_CAREFUL } from '../../Scripts/core/trees';
 import { PRACTICE_NOTE } from '../../Scripts/LastPrintMain';
+import { LastPrintPartController } from '../../Scripts/LastPrintPartController';
 
 @component
 export class LastPrintDC4Scenario extends Scenario {
@@ -66,9 +67,14 @@ export class LastPrintDC4Scenario extends Scenario {
     expect(textOf('StepText')).toBe(FINISH_TEXT.replace(/^All supports off\.\s*/, ''));
     expect(textOf('AssistantText').indexOf('All supports off') < 0).toBe(true);
     for (const s of plan) for (const id of s.trees) expect(partShown('Tree_' + id, 'Trunk')).toBe(false);
+    // v5 D: the contact marks light up as a sanding map, the cleanup label's leader points at them
+    const partCtl = obj("Print").getComponent(LastPrintPartController.getTypeName()) as LastPrintPartController;
+    expect(partCtl.isSandingMap()).toBe(true);
+    expect(obj('Leader').isEnabledInHierarchy).toBe(true);
     // the finish's Done goes back to the start of the guide
     await steps.tap('DoneButton');
     expect(textOf('StepTitle')).toBe('Before you start');
     expect(partShown('Tree_' + plan[0].trees[0], 'Trunk')).toBe(true);
+    expect(partCtl.isSandingMap()).toBe(false);
   }
 }

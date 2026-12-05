@@ -227,7 +227,9 @@ export class LastPrintMain extends BaseScriptComponent {
     this.printUI.setLayout(lay);
     this.stepCard.setLayout(lay);
     const g = this.session.guide;
-    this.stepCard.setAnchor(g.phase() === 'step' ? this.printCtl.trunkWorld(g.currentTrees()) : null);
+    // the label's leader: to the current trunk during a step, to the lit contact marks at the finish
+    this.stepCard.setAnchor(g.phase() === 'step' ? this.printCtl.trunkWorld(g.currentTrees())
+      : g.phase() === 'finished' ? this.printCtl.marksCentreWorld() : null);
     this.stepCard.setDimmed(this.printCtl.isAnimating());
   }
 
@@ -246,6 +248,7 @@ export class LastPrintMain extends BaseScriptComponent {
     const card = g.card();
     this.stepCard.setCard(card, card.phase === 'finished' ? finishBody(card.text) : undefined);
     this.printCtl.setSupportsState(g.phase() === 'step' ? g.currentTrees() : [], g.removedTrees());
+    this.printCtl.setSandingMap(g.phase() === 'finished');
     const c = g.card();
     print(`${LOG} state placed=${placed} scale=${this.session.displayScale()} layer=${this.session.getLayer()} ` +
       `guide=${g.phase()} card="${c.title}" removed=[${g.removedTrees().join(',')}] assistant="${this.session.assistant()}"`);

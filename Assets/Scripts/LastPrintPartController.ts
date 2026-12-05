@@ -245,6 +245,10 @@ export class LastPrintPartController extends BaseScriptComponent {
   isAnimating(): boolean { return this.supports.isAnimating(); }
   /** World point on the trunk of the first of these trees, for the how-to label's leader line. */
   trunkWorld(ids: string[]): vec3 | null { return ids.length ? this.supports.trunkWorld(ids[0]) : null; }
+  /** The finish's sanding map: every contact mark lit. */
+  setSandingMap(on: boolean): void { this.supports.setSandingMap(on); }
+  isSandingMap(): boolean { return this.supports.isSandingMap(); }
+  marksCentreWorld(): vec3 | null { return this.supports.marksCentreWorld(); }
   /** World centre of the part as shown. */
   centreWorld(): vec3 { return this.getTransform().getWorldPosition(); }
   isTreeGone(id: string): boolean { return this.supports.isGone(id); }

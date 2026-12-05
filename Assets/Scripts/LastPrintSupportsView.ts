@@ -46,6 +46,7 @@ export class LastPrintSupportsView {
   private animTrees: string[] = [];
   private markGlowStart = -10;
   private markTrees: string[] = [];
+  private sanding = false;   // the finish: every contact mark lit steadily (a sanding map)
   playCount = 0;
 
   constructor(parent: SceneObject, material: Material | null, look: SupportsLook) {
@@ -71,6 +72,24 @@ export class LastPrintSupportsView {
   }
 
   treeIds(): string[] { return Object.keys(this.trees); }
+
+  /** The finish: light every contact mark (where a tip touched the part) as a map of what to sand. */
+  setSandingMap(on: boolean): void {
+    if (on === this.sanding) return;
+    this.sanding = on;
+    print(`${LOG} sanding map ${on ? 'on' : 'off'}`);
+  }
+  isSandingMap(): boolean { return this.sanding; }
+
+  /** World centre of all the contact marks (for the label's leader line). */
+  marksCentreWorld(): vec3 | null {
+    let sum = vec3.zero();
+    let n = 0;
+    for (const id in this.trees) for (const t of this.trees[id].shape.tips) { sum = sum.add(new vec3(t.x, t.y, t.z)); n++; }
+    if (!n) return null;
+    const any = this.trees[Object.keys(this.trees)[0]].marks.sceneObject;
+    return any.getTransform().getWorldTransform().multiplyPoint(sum.uniformScale(1 / n));
+  }
 
   /** The step state: `current` glows and pulses, `removed` are gone (unless animating out). */
   setState(current: string[], removed: string[]): void {
@@ -179,7 +198,8 @@ export class LastPrintSupportsView {
       tr.tips.tint(this.look.tip, (isCurrent && !isAnim ? 0.8 + 0.2 * pulse : 1) * op * this.supportsVis);
       const gone = isRemoved || (isAnim && this.animStart < 0);
       tr.dots.tint(this.look.contact, gone ? 0 : this.contactsVis * (0.75 + 0.25 * pulse));
-      tr.marks.tint(this.look.mark, this.markTrees.indexOf(id) >= 0 ? markGlow : 0);
+      const steady = this.sanding ? 0.65 + 0.35 * pulse : 0;
+      tr.marks.tint(this.look.mark, Math.max(steady, this.markTrees.indexOf(id) >= 0 ? markGlow : 0));
     }
     this.plate.tint(this.look.plate, Math.max(this.supportsVis, this.contactsVis * 0.5));
   }
