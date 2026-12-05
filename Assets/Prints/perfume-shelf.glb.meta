@@ -1,0 +1,128 @@
+- !<AssetImportMetadata/5fb1374b-3b51-4614-bf69-fa0c1cb1e36f>
+  ImportedAssetIds:
+    .hidden/Hologram: !<reference> b2909066-43ed-48fa-ace8-f0452413d11e
+    26ba073d67b9d0dd: !<reference> 3a484893-efc7-4212-b6f8-c39870675c02
+    346a73ce9ff44565: !<reference> f8ef8d59-9897-4de2-867d-51d8ab4e0898
+    88ab437fd121cc69: !<reference> f6ae1193-b36d-4e32-9afe-fd48792ca053
+    8c2c6f3cf8d060fd: !<reference> 62499d7b-d7ba-42c4-aef3-8a2a2d8cc55f
+    99afecdb2b60b989: !<reference> 5f6b6116-61e2-425f-bf14-d93deacbd9b5
+    Materials/Hologram: !<reference> 860499e4-dce3-4747-aa1c-92abdd2a7ecd
+    Materials/Hologram|Hologram|GraphPassInfo: !<reference> 9e5ade7a-0231-4fee-8857-04f5972169cd
+    Meshes/PerfumeShelf: !<reference> 0de06d99-b37c-4cc4-bea9-148e485f5d77
+    Scene: !<reference> 745eee31-66f3-4964-83d7-e1d69614a1f7
+  ImporterName: GltfImporter
+  PrimaryAsset: !<reference> 745eee31-66f3-4964-83d7-e1d69614a1f7
+  PackageType: LegacyPackage
+  LegacyPackagePolicy: CanBeUnpackedTransparent
+  ExtraData:
+    {}
+  AssetDataMap:
+    Scene: !<own> d225bfa6-d1d9-4451-b2f4-f36c5d64b1bf
+  DependentFiles:
+    []
+  ImporterSettings: !<GltfImporterSettings>
+    UseLegacyImporter: false
+    WithMaterials: true
+    NamingConvention: ByCategorySanitizeV2
+    PersistentIdGenerationAlgorithm: DescriptorBasedV2
+    AnimationCurveOptimization: true
+    CustomAnimationSamplingRate: 30.000000
+    ImportVertexColor: true
+    ImportTangents: true
+    ImportMorphTargetAnimation: true
+    ConvertMetersToCentimeters: true
+    RegenerateTangents: false
+    OptimizeMesh: true
+  CompressionSettings: !<ComplexCompressionSettings>
+    Presets:
+      None Compression: !<FileCompressionSettings>
+        {}
+    ExtensionMappings:
+      mesh: None Compression
+    Overrides:
+      {}
+- !<SceneObject/3a484893-efc7-4212-4907-3c678f98a3fd>
+  PrefabRemaps:
+    []
+  Name: perfume-shelf
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 100.000000, y: 100.000000, z: 100.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> f6ae1193-b36d-4e32-6501-02b786d35fac
+  Components:
+    []
+- !<SceneObject/5f6b6116-61e2-425f-40eb-26c21534264a>
+  PrefabRemaps:
+    []
+  Name: PerfumeShelf
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> f8ef8d59-9897-4de2-7982-ae2754b1f767
+- !<SceneObject/62499d7b-d7ba-42c4-510c-75d5d2733aa0>
+  PrefabRemaps:
+    []
+  Name: Scene0
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 5f6b6116-61e2-425f-40eb-26c21534264a
+  Components:
+    []
+- !<ObjectPrefabAssetData/d225bfa6-d1d9-4451-b2f4-f36c5d64b1bf>
+  Prototype: !<ObjectOwner/aad69c8c-e285-419d-89b0-d325a7f57a0f>
+    PackagePath: ""
+    objects:
+      - !<own> 3a484893-efc7-4212-4907-3c678f98a3fd
+- !<SceneObject/f6ae1193-b36d-4e32-6501-02b786d35fac>
+  PrefabRemaps:
+    []
+  Name: Scenes
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 62499d7b-d7ba-42c4-510c-75d5d2733aa0
+  Components:
+    []
+- !<RenderMeshVisual/f8ef8d59-9897-4de2-7982-ae2754b1f767>
+  PrefabRemaps:
+    []
+  Name: PerfumeShelf
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> 860499e4-dce3-4747-aa1c-92abdd2a7ecd
+  Mesh: !<reference> 0de06d99-b37c-4cc4-bea9-148e485f5d77
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
