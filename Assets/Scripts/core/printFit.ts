@@ -58,7 +58,8 @@ export function printExtentAlongMm(size: SizeMm, rot: Quat, scale: number, dir: 
 const WORLD_UP: Vec3 = { x: 0, y: 1, z: 0 };
 
 /** Verdict for the print measured between two pinched points a, b (world cm). */
-export function checkFit(size: SizeMm, rot: Quat, scale: number, a: Vec3, b: Vec3): PrintFit {
+/** allowTurn: suggest a quarter turn when it would fit (off for parts that only make sense one way up, like a wall shelf). */
+export function checkFit(size: SizeMm, rot: Quat, scale: number, a: Vec3, b: Vec3, allowTurn = true): PrintFit {
   const gapMm = measureGapMm(a, b);
   const dir = { x: b.x - a.x, y: b.y - a.y, z: b.z - a.z };
   const printMm = printExtentAlongMm(size, rot, scale, dir);
@@ -75,6 +76,6 @@ export function checkFit(size: SizeMm, rot: Quat, scale: number, a: Vec3, b: Vec
   // Too wide: suggest a quarter turn about world up if that fits, and the largest whole % that fits.
   const turned = printExtentAlongMm(size, quatMul(quatAxisAngle(WORLD_UP, 90), rot), scale, dir);
   const pct = Math.floor((scale * gapMm * 100) / printMm);
-  const fixes = turned <= gapMm ? `turn it 90° or scale to ${pct}%` : `scale to ${pct}%`;
+  const fixes = allowTurn && turned <= gapMm ? `turn it 90° or scale to ${pct}%` : `scale to ${pct}%`;
   return { color: 'red', printMm, spareMm: spare, text: `${f1(-spare)} mm too wide · ${fixes}` };
 }
