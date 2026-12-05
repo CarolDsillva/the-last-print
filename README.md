@@ -1,0 +1,73 @@
+# The Last Print
+
+**A 3D printing assistant for SPECS glasses.** See a print at real size where it will live and check that it fits. After printing, take its supports off step by step without breaking it.
+
+Built for [Learn AR with SPECS](https://learn-specs.devpost.com/) (Round 2). Designed with the `plan-lens` interview, which wrote [`devpost/design-brief.md`](devpost/design-brief.md), and built by Snap's CLAD agents in Lens Studio.
+
+| Home | Preview & Fit | Support Removal Guide |
+|---|---|---|
+| ![Home](.clad/steps/v4-dc1.png) | ![Preview & Fit](.clad/steps/v4-dc4.png) | ![Guide](.clad/steps/v4-dc5.png) |
+
+## The two modes
+
+**Preview & Fit**
+- My perfume-shelf model appears at true size (17.4 × 5.95 × 6.4 cm), standing upright in its real use position.
+- Move it, turn it freely and zoom in. A badge shows whether it's at true size, and **True size** eases it back.
+- Pinch the two sides of a spot to measure it. The verdict, red "too wide" or green "fits", appears only at true size, using the model's real size and rotation.
+
+**Support Removal Guide**
+- My printed overhang test appears with its PLA tree supports.
+- Five steps in a safe order. For each step, the trees to remove glow and a pliers animation shows how: grip low, twist, lift.
+- The careful step comes last. **View** switches between Print, Supports and Contact points. It finishes with cleanup tips.
+
+## Run it
+
+1. Open `lens_studio_project_thelastprint.esproj` in **Lens Studio 5.25 or later**.
+2. In the Preview panel, choose **SPECS 27 stereo** and **Interactive**.
+3. Clicking acts as a pinch. Use WASD to walk, Q and E to go down and up, and right-drag to look around.
+
+### Controls in the preview (the mouse is one hand)
+
+| Action | How |
+|---|---|
+| Open a mode | Click its card on the home screen |
+| Move the model | Click and hold on it, then drag |
+| Rotate freely | Drag the cyan ring around the model: sideways turns it, up and down tilts it |
+| Zoom | Drag the **Zoom** knob: up and right grows it, down and left shrinks it |
+| Back to real scale | **True size** |
+| Measure a spot | Click the two inner edges of a niche; **Clear** removes the measurements |
+| Guide | Drag the small print to the glowing ring, then use **Done**, **Replay**, **Back** and **View** |
+| Return | **Home** |
+
+On SPECS you can also scale the model by pinching with both hands and pulling them apart (InteractionKit `InteractableManipulation`).
+
+## Tests
+
+- **Core logic:** `npm test`. These are 59 Node tests in `tests/core/` covering the fit verdict, the true-size session, the guide step order and the tree supports.
+- **LEAF:** the scenarios are in `Assets/Tests/Leaf/`, one per done criterion. To run them, open the LEAF panel in Lens Studio with Preview 1 set to SPECS 27 and running, then run every scenario.
+
+## Project layout
+
+| Path | What |
+|---|---|
+| `Assets/Scripts/` | Lens scripts: home, Preview & Fit, guide and UI |
+| `Assets/Scripts/core/` | Pure TypeScript logic, shared by the Lens and the tests |
+| `Assets/Prints/` | The models, converted from STL |
+| `exports/` | The source STLs |
+| `tools/stlToGlb.mjs` | STL to GLB converter: mm to cm, centred pivot, upright |
+| `devpost/` | The design brief, video script and Devpost description |
+| `docs/` | The design document |
+
+## What's simulated / What's next
+
+**Simulated in the preview, and labelled "Simulated in preview" on screen:**
+- **Recognising the real print and its supports with the camera.** SPECS would see the printed part. The preview plays a short labelled scan and uses a 3D stand-in.
+- **The real wall spot.** It's a virtual wall with two niches, 170 mm and 185 mm.
+- **The support layout.** It's authored data in `Assets/Scripts/core/`, not read from a slicer.
+- **The two-hand feel** is untested without real glasses ("feel unproven"). The preview demo uses the one-hand ring and handle.
+
+**What's next:**
+- Recognise the part with the SPECS camera and anchor the guide to the real print.
+- Import support layouts from slicers (Bambu Studio, Cura, PrusaSlicer).
+- Measure real spots using world-mesh depth.
+- Load any model from your own STL library.
