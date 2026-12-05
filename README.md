@@ -6,19 +6,21 @@ Built for [Learn AR with SPECS](https://learn-specs.devpost.com/) (Round 2). Des
 
 | Home | Preview & Fit | Support Removal Guide |
 |---|---|---|
-| ![Home](.clad/steps/v4-dc1.png) | ![Preview & Fit](.clad/steps/v4-dc4.png) | ![Guide](.clad/steps/v4-dc5.png) |
+| ![Home](.clad/steps/v41-home.png) | ![Preview & Fit](.clad/steps/v41-fit-verdicts.png) | ![Guide](.clad/steps/v5-b-step1.png) |
 
 ## The two modes
 
 **Preview & Fit**
 - My perfume-shelf model appears at true size (17.4 × 5.95 × 6.4 cm), standing upright in its real use position.
 - Move it, turn it freely and zoom in. A badge shows whether it's at true size, and **True size** eases it back.
-- Pinch the two sides of a spot to measure it. The verdict, red "too wide" or green "fits", appears only at true size, using the model's real size and rotation.
+- Pinch the two sides of a spot to measure it. The verdict, red "too wide" or green "fits", appears only at true size, measuring the shelf in its use orientation. A true-size ghost shows inside the spot: green clearance bars, or red overhanging ends.
+- After a green fit, **Print it → Support guide** takes you to the guide.
 
 **Support Removal Guide**
 - My printed overhang test appears with its PLA tree supports.
-- Five steps in a safe order. For each step, the trees to remove glow and a pliers animation shows how: grip low, twist, lift.
-- The careful step comes last. **View** switches between Print, Supports and Contact points. It finishes with cleanup tips.
+- A short scan, labelled "Simulated in preview", recognises the print and locks the supports on.
+- Five steps in a safe order. For each step, the trees to remove glow and a pliers animation shows how: grip low, twist, lift. The how-to label sits next to those trees, with a slim Step N of 5 strip below.
+- The careful step comes last. **View** switches between Print, Supports and Contact points. It finishes with cleanup tips beside a glowing sanding map of the contact marks.
 
 ## Run it
 
@@ -32,12 +34,15 @@ Built for [Learn AR with SPECS](https://learn-specs.devpost.com/) (Round 2). Des
 |---|---|
 | Open a mode | Click its card on the home screen |
 | Move the model | Click and hold on it, then drag |
-| Rotate freely | Drag the cyan ring around the model: sideways turns it, up and down tilts it |
-| Zoom | Drag the **Zoom** knob: up and right grows it, down and left shrinks it |
+| Rotate freely | Drag the flat cyan ring at the shelf's base: sideways turns it, up and down tilts it |
+| Zoom | Drag the round **Zoom** knob at the ring's lower right: up and right grows it, down and left shrinks it |
 | Back to real scale | **True size** |
-| Measure a spot | Click the two inner edges of a niche; **Clear** removes the measurements |
-| Guide | Drag the small print to the glowing ring, then use **Done**, **Replay**, **Back** and **View** |
+| Measure a spot | Click the two inner edges of a niche, left then right; **Clear** removes the measurements |
+| Go to the guide after a green fit | **Print it → Support guide** |
+| Guide | Drag the small print to the glowing ring. After the scan, use **Done**, **Replay** and **Back** on the strip, **View** to cycle the layers, and **1:1 / 3×** to switch zoom. At the finish, **Done** starts the guide over |
 | Return | **Home** |
+
+In the preview, wait about 1 s between pinches; faster presses are ignored on purpose, because the simulated hand brushes neighbouring buttons as it pulls back.
 
 On SPECS you can also scale the model by pinching with both hands and pulling them apart (InteractionKit `InteractableManipulation`).
 

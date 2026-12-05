@@ -19,9 +19,9 @@ The Lens opens on a home screen with two modes.
 - My own perfume-shelf model, converted from my STL, appears as a glowing hologram at **true size** (17.4 × 5.95 × 6.4 cm). It stands upright, the way it will sit on the wall.
 - I can grab it, turn it in any direction and zoom in to inspect it.
 - A badge always says whether I'm looking at true size. One **True size** tap puts it back.
-- I pinch the two sides of a spot to measure it. The Lens checks the print along that line, using its real size and rotation, and answers in place:
-  - red, "4.3 mm too wide · scale to 97%", with the clash shown on the model;
-  - green, "fits, 10.7 mm spare".
+- I pinch the two sides of a spot to measure it. The Lens checks the print, at its real size in its use orientation, along that line and answers in place, with a true-size ghost of the shelf inside the spot:
+  - red, "4.3 mm too wide · scale to 97%", with the overhanging ends glowing red;
+  - green, "fits, 10.7 mm spare", with clearance bars, and a link straight to the Support guide.
 - The verdict only appears at true size, so a zoomed model can never give a false "fits".
 
 **Support Removal Guide**
@@ -30,7 +30,7 @@ The Lens opens on a home screen with two modes.
 - For each step, the trees to remove glow and pulse, and a short pliers animation shows how: grip low, twist a quarter turn, lift.
 - The how-to line sits **on the part**, next to those trees, while my hands do the work.
 - A **View** switch shows the print alone, the supports, or just the contact points.
-- It finishes with the cleanup: a deburring tool or 220-grit sandpaper, and a heat gun for white stress marks.
+- It finishes with the cleanup: a deburring tool or 220-grit sandpaper, and a heat gun for white stress marks, next to a glowing sanding map of every contact mark.
 
 ## How it uses glasses
 
