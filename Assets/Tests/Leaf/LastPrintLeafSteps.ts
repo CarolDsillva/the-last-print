@@ -135,3 +135,16 @@ export function enabledInHierarchy(name: string): boolean {
   const so = findSceneObjectByName(name);
   return !!so && so.isEnabledInHierarchy;
 }
+
+/** Guide: the View toggle's label (the layer being shown). */
+export function viewLabel(): string {
+  const so = findSceneObjectByName('ViewButton');
+  if (!so) return '';
+  const find = (o: SceneObject): string | null => {
+    const t = o.getComponent('Component.Text') as Text;
+    if (t) return t.text;
+    for (let i = 0; i < o.getChildrenCount(); i++) { const r = find(o.getChild(i)); if (r !== null) return r; }
+    return null;
+  };
+  return find(so) || '';
+}

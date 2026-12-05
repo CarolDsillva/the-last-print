@@ -15,7 +15,7 @@ export class LastPrintDC1Scenario extends Scenario {
     expect(start.x - zone.x).toBeGreaterThan(8);
     expect(assistant()).toBe('Grab the print and pull it to the centre.');
     expect(obj('Card').enabled).toBe(false);
-    expect(obj('LayerSwitch').enabled).toBe(false);
+    expect(obj('ViewRow').enabled).toBe(false);
 
     const steps = new LastPrintLeafSteps();
     await steps.pullToCentre();
@@ -24,7 +24,7 @@ export class LastPrintDC1Scenario extends Scenario {
     expect(obj('Print').getTransform().getWorldPosition().distance(zone)).toBeLessThan(0.1);
     expect(printScale()).toBeCloseTo(1, 3);
     expect(obj('Card').enabled).toBe(true);
-    expect(obj('LayerSwitch').enabled).toBe(true);
+    expect(obj('ViewRow').enabled).toBe(true);
     expect(textOf('StepTitle')).toBe('Before you start');
     expect(assistant()).toBe('True size, supports and all. Read the card, then pinch Done.');
   }

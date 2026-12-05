@@ -287,7 +287,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -6.300000, y: -4.000000, z: -52.000000}
+    Position: {x: 3.000000, y: -4.000000, z: -52.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -458,7 +458,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -6.300000, y: -4.000000, z: -52.000000}
+    Position: {x: 3.000000, y: -4.000000, z: -52.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -466,39 +466,6 @@
     []
   Components:
     []
-- !<ScriptComponent/4b45b775-19f1-4324-90bb-95d2a986c41a>
-  PrefabRemaps:
-    []
-  Name: LastPrintMeasureController
-  Enabled: true
-  ScriptAsset: !<reference> 6c5e3cd3-a09d-4f54-a5d2-10f4e46c2391
-  ScriptInputsDefault:
-    snapRadiusCm: true
-    namePrefix: true
-    panelColor: true
-    shelfColor: true
-    measureColor: true
-    dotDiameterCm: true
-    maxPinned: true
-    debugCollider: true
-  ScriptTypesDefault:
-    {}
-  ScriptInputs:
-    "":
-      gapMm: !<float> 25.000000
-      panelWidthCm: !<float> 24.000000
-      panelHeightCm: !<float> 20.000000
-      snapRadiusCm: 1.500000
-      namePrefix: ""
-      panelColor: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.180000}
-      shelfColor: !<Vec4> {x: 0.920000, y: 0.930000, z: 0.950000, w: 0.550000}
-      measureColor: !<Vec4> {x: 0.450000, y: 0.900000, z: 1.000000, w: 1.000000}
-      dotDiameterCm: 1.500000
-      maxPinned: !<float> 6.000000
-      debugCollider: false
-  ScriptTypes:
-    "":
-      {}
 - !<ScriptComponent/4d71d021-5046-4f08-9b71-bb07cafdee59>
   PrefabRemaps:
     []
@@ -607,42 +574,6 @@
     []
   Components:
     - !<own> 4d71d021-5046-4f08-9b71-bb07cafdee59
-- !<SceneObject/6db1fe58-9987-441e-94ba-5d499b9b0d6a>
-  PrefabRemaps:
-    []
-  Name: WallPanel
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: 8.500000, y: -30.000000, z: -80.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    - !<own> 8027d2e1-083a-467f-9e0b-e5dacaae5280
-  Components:
-    - !<own> 4b45b775-19f1-4324-90bb-95d2a986c41a
-- !<ScriptComponent/6fc1749a-20e9-4ea0-9da9-2865bda19f0a>
-  PrefabRemaps:
-    []
-  Name: LastPrintMeasureUI
-  Enabled: true
-  ScriptAsset: !<reference> 3a1af77b-feb1-4047-ab47-6d7c1d7474af
-  ScriptInputsDefault:
-    labelOffsetCm: true
-    labelWidthCm: true
-    namePrefix: true
-  ScriptTypesDefault:
-    {}
-  ScriptInputs:
-    "":
-      caption: Stand-in for your wall spot · gap 25.0 mm
-      labelOffsetCm: 2.200000
-      labelWidthCm: !<float> 24.000000
-      namePrefix: ""
-  ScriptTypes:
-    "":
-      {}
 - !<ScriptComponent/7324e01f-4e1c-422f-b942-b0f8b5187339>
   PrefabRemaps:
     []
@@ -699,7 +630,6 @@
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
   Children:
-    - !<own> 6db1fe58-9987-441e-94ba-5d499b9b0d6a
     - !<own> 17e187ed-0332-4b79-833e-e43eb40f5522
     - !<own> 45532422-6333-4417-87f1-aa620519eb86
     - !<own> 64ce9fe2-e965-4027-a19e-1e0a5ae1f13b
@@ -721,21 +651,6 @@
     []
   Components:
     - !<own> ef88ffd2-dccf-45ab-a5ba-d9e9270b3c92
-- !<SceneObject/8027d2e1-083a-467f-9e0b-e5dacaae5280>
-  PrefabRemaps:
-    []
-  Name: MeasureLabels
-  Enabled: true
-  Layers: 1
-  LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
-    HasSegmentScaleCompensation: false
-  Children:
-    []
-  Components:
-    - !<own> 6fc1749a-20e9-4ea0-9da9-2865bda19f0a
 - !<ScriptComponent/84c1b6ab-379e-41bd-9857-ac5de36e1201>
   PrefabRemaps:
     []
@@ -874,20 +789,24 @@
   Enabled: true
   ScriptAsset: !<reference> bbc1adcf-31f4-4c62-9239-229dfc593107
   ScriptInputsDefault:
-    cardSizeCm: true
+    stripSizeCm: true
+    labelWidthCm: true
     glassColor: true
     edgeColor: true
     carefulColor: true
+    dimmedOpacity: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
       follow: !<reference.SceneObject> 64ce9fe2-e965-4027-a19e-1e0a5ae1f13b
-      cardSizeCm: !<Vec2> {x: 13.000000, y: 11.000000}
+      stripSizeCm: !<Vec2> {x: 16.000000, y: 5.400000}
       gapCm: 1.500000
+      labelWidthCm: 9.500000
       glassColor: !<Vec4> {x: 0.750000, y: 0.920000, z: 1.000000, w: 0.120000}
       edgeColor: !<Vec4> {x: 0.550000, y: 0.950000, z: 1.000000, w: 0.850000}
       carefulColor: !<Vec4> {x: 1.000000, y: 0.780000, z: 0.350000, w: 1.000000}
+      dimmedOpacity: 0.350000
   ScriptTypes:
     "":
       {}
@@ -1059,7 +978,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -6.300000, y: -4.000000, z: -52.000000}
+    Position: {x: 3.000000, y: -4.000000, z: -52.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -1074,16 +993,17 @@
   Enabled: true
   ScriptAsset: !<reference> bc62eab3-579a-409b-8d27-8230cd702698
   ScriptInputsDefault:
-    layerButtonHeightCm: true
+    rowDropCm: true
+    viewButtonCm: true
     assistantColor: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
       follow: !<reference.SceneObject> 64ce9fe2-e965-4027-a19e-1e0a5ae1f13b
-      assistantWidthCm: !<float> 24.000000
-      gapCm: 1.500000
-      layerButtonHeightCm: 2.400000
+      assistantWidthCm: !<float> 20.000000
+      rowDropCm: 9.500000
+      viewButtonCm: !<Vec2> {x: 10.000000, y: 2.800000}
       assistantColor: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ScriptTypes:
     "":
@@ -1335,13 +1255,11 @@
   ScriptInputs:
     "":
       printCtl: !<MappingBased.AssignableType_1> 4d71d021-5046-4f08-9b71-bb07cafdee59
-      measure: !<MappingBased.AssignableType_2> 4b45b775-19f1-4324-90bb-95d2a986c41a
-      printUI: !<MappingBased.AssignableType_3> d1d507dd-2ee2-4208-8017-c375bbe14a43
-      stepCard: !<MappingBased.AssignableType_4> 9f4e30ef-0a51-4284-9603-fe65dfcf940e
-      measureUI: !<MappingBased.AssignableType_5> 6fc1749a-20e9-4ea0-9da9-2865bda19f0a
+      printUI: !<MappingBased.AssignableType_2> d1d507dd-2ee2-4208-8017-c375bbe14a43
+      stepCard: !<MappingBased.AssignableType_3> 9f4e30ef-0a51-4284-9603-fe65dfcf940e
       sfxVolume: 0.700000
       stepLeadInSecs: 0.600000
-      pressSettleSecs: 0.600000
+      pressSettleSecs: 0.900000
       guideZoom: true
       stageHalfCm: !<Vec2> {x: 4.500000, y: 4.500000}
   ScriptTypes:

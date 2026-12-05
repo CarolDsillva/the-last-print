@@ -108,6 +108,13 @@ export class LastPrintSupportsView {
 
   isAnimating(): boolean { return this.animStart >= 0; }
 
+  /** World point half-way up a tree's trunk (where a leader line can point). Read-only. */
+  trunkWorld(id: string): vec3 | null {
+    const t = this.trees[id];
+    if (!t) return null;
+    return t.pivot.getTransform().getWorldTransform().multiplyPoint(new vec3(0, t.shape.split.y * 0.5, 0));
+  }
+
   /** True once a tree has visibly come off (removed, or its animation has finished). */
   isGone(id: string): boolean {
     if (this.removed.indexOf(id) >= 0) return true;

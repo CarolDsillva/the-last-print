@@ -1,8 +1,9 @@
-// DC3: the layer switch shows Print / Supports / Contact points, and each one changes what is drawn.
+// DC3: one View toggle cycles Print -> Supports -> Contact points (its label is the current layer),
+// and each layer changes what is drawn. v5: replaces the three layer buttons.
 import { Scenario } from 'Leaf.lspkg/Scenarios/scenario/Scenario';
 import { expect } from 'Leaf.lspkg/Utils/common/Expect';
 import { sleep } from 'Leaf.lspkg/Utils/common/Utils';
-import { LastPrintLeafSteps, partShown, textOf, visible, waitForLens } from './LastPrintLeafSteps';
+import { LastPrintLeafSteps, partShown, textOf, viewLabel, visible, waitForLens } from './LastPrintLeafSteps';
 
 @component
 export class LastPrintDC3Scenario extends Scenario {
@@ -16,23 +17,27 @@ export class LastPrintDC3Scenario extends Scenario {
     expect(partShown('Tree_t1', 'Trunk')).toBe(true);
     expect(visible('Contacts_t1')).toBe(false);
 
-    await steps.tap('LayerContactsButton');
+    expect(viewLabel()).toBe('View: Supports');
+    await steps.tap('ViewButton');
     await sleep(400);
     expect(partShown('Tree_t1', 'Trunk')).toBe(false);
     expect(visible('Contacts_t1')).toBe(true);
     expect(visible('Part')).toBe(true);
 
-    await steps.tap('LayerPrintButton');
+    expect(viewLabel()).toBe('View: Contact points');
+    await steps.tap('ViewButton');
     await sleep(400);
     expect(partShown('Tree_t1', 'Trunk')).toBe(false);
     expect(visible('Contacts_t1')).toBe(false);
     expect(visible('Part')).toBe(true);
 
-    await steps.tap('LayerSupportsButton');
+    expect(viewLabel()).toBe('View: Print');
+    await steps.tap('ViewButton');
     await sleep(400);
     expect(partShown('Tree_t1', 'Trunk')).toBe(true);
     expect(visible('Contacts_t1')).toBe(false);
     // the button labels read as the brief names them
+    expect(viewLabel()).toBe('View: Supports');
     expect(textOf('AssistantText').length).toBeGreaterThan(0);
   }
 }

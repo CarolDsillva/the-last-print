@@ -94,3 +94,17 @@ export function lightContent(content: ElementContent, color: vec4 = UI_TEXT): El
   content.textColorOverride = color
   return content
 }
+
+/** Guide View toggle: cyan/white glass (not orange). LIT is the brighter cyan glow just after a change. */
+export const TINT_VIEW: ButtonTint = {
+  idle: new vec4(0.22, 0.62, 0.78, 0.9),
+  hover: new vec4(0.36, 0.78, 0.92, 1),
+  pressed: new vec4(0.5, 0.9, 1, 1),
+  inactive: new vec4(0.4, 0.46, 0.5, 0.6)
+}
+export const TINT_VIEW_LIT: ButtonTint = {
+  idle: new vec4(0.45, 0.88, 1, 1),
+  hover: new vec4(0.6, 0.95, 1, 1),
+  pressed: new vec4(0.7, 1, 1, 1),
+  inactive: new vec4(0.4, 0.46, 0.5, 0.6)
+}

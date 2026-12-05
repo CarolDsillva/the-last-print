@@ -30,8 +30,6 @@
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
     guideZoom: false
-    measure: false
-    measureUI: false
     pressSettleSecs: false
     printCtl: false
     printUI: false
@@ -49,10 +47,8 @@
     []
   DefaultScriptInputs:
     - printCtl: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
-      measure: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
-      printUI: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
-      stepCard: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
-      measureUI: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      printUI: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      stepCard: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
       sfxVolume: 0.700000
       stepLeadInSecs: 0.600000
       pressSettleSecs: 0.400000
@@ -66,16 +62,14 @@
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"References"}'
     - '// @input AssignableType_1 printCtl {"hint":"The print: the Support Test part with its tree supports"}'
-    - '// @input AssignableType_2 measure {"hint":"Wall-panel spot stand-in and measuring"}'
-    - '// @input AssignableType_3 printUI {"hint":"Assistant line, layer switch, Turn / Zoom"}'
-    - '// @input AssignableType_4 stepCard {"hint":"Removal guide card"}'
-    - '// @input AssignableType_5 measureUI {"hint":"Verdict labels by the measure lines"}'
+    - '// @input AssignableType_2 printUI {"hint":"Assistant line, View toggle, zoom icon, Home"}'
+    - '// @input AssignableType_3 stepCard {"hint":"Removal guide card"}'
     - '// @ui {"widget":"group_end"}'
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"Settings"}'
     - '// @input float sfxVolume = 0.7 {"hint":"Sound cue volume (0 = silent)", "widget":"slider", "min":0, "max":1, "step":0.05}'
     - '// @input float stepLeadInSecs = 0.6 {"hint":"Pause after a step lights up before the pliers show how (s)", "widget":"slider", "min":0, "max":2, "step":0.05}'
-    - '// @input float pressSettleSecs = 0.6 {"hint":"Ignore a second press this soon after the last one (s): a hand pulling back through a button that just appeared is not a press", "widget":"slider", "min":0, "max":1.5, "step":0.05}'
+    - '// @input float pressSettleSecs = 0.9 {"hint":"Ignore a second press this soon after the last one (s): a hand pulling back through a button that just appeared is not a press", "widget":"slider", "min":0, "max":1.5, "step":0.05}'
     - '// @input bool guideZoom = true {"hint":"Show the removal steps zoomed (3×) so the trees, tips and pliers read clearly; \"True size\" goes back"}'
     - '// @input vec2 stageHalfCm = {4.5,4.5} {"hint":"Half size of the space kept clear around the print for the side UI (cm)"}'
     - '// @ui {"widget":"group_end"}'

@@ -32,8 +32,8 @@
     assistantColor: false
     assistantWidthCm: false
     follow: false
-    gapCm: false
-    layerButtonHeightCm: false
+    rowDropCm: false
+    viewButtonCm: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -45,22 +45,22 @@
   DefaultScriptInputs:
     - follow: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       assistantWidthCm: !<float> 34.000000
-      gapCm: !<float> 2.000000
-      layerButtonHeightCm: 2.400000
+      rowDropCm: 9.500000
+      viewButtonCm: !<Vec2> {x: 10.000000, y: 2.800000}
       assistantColor: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ScriptTypes:
     -
       {}
   InputLines:
-    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">Print UI – assistant line, layer switch, Turn / Zoom</span>"}'
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">Print UI – assistant line, View toggle, zoom icon, Home</span>"}'
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"References"}'
     - '// @input SceneObject follow {"hint":"The Print object this UI follows (position only, stays facing the user)"}'
     - '// @ui {"widget":"group_end"}'
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"Settings"}'
-    - '// @input float assistantWidthCm = 24 {"hint":"Assistant line width (cm)", "widget":"slider", "min":16, "max":50, "step":1}'
-    - '// @input float gapCm = 1.5 {"hint":"Gap between the print and the controls (cm)", "widget":"slider", "min":0.5, "max":8, "step":0.5}'
-    - '// @input float layerButtonHeightCm = 2.4 {"hint":"Layer button height (cm); widths fit each label", "widget":"slider", "min":1.6, "max":4, "step":0.1}'
+    - '// @input float assistantWidthCm = 20 {"hint":"Assistant line width (cm)", "widget":"slider", "min":16, "max":50, "step":1}'
+    - '// @input float rowDropCm = 9.5 {"hint":"How far below the print the View row sits (cm, below the guide strip)", "widget":"slider", "min":2, "max":20, "step":0.5}'
+    - '// @input vec2 viewButtonCm = {10,2.8} {"hint":"View toggle width x height (cm)"}'
     - '// @input vec4 assistantColor = "{1, 1, 1, 1}" {"hint":"Assistant line colour", "widget":"color"}'
     - '// @ui {"widget":"group_end"}'

@@ -34,10 +34,10 @@ export class LastPrintDC4Scenario extends Scenario {
     // step 1, then Back to the intro, then forward again
     await steps.tap('DoneButton');
     expect(textOf('StepTitle')).toBe('Step 1 of 5');
-    // the steps show at 3x so the trees and pliers read; the layer switch stays beside the part
+    // the steps show at 3x so the trees and pliers read; the View toggle stays under the part
     await sleep(400);
     expect(printScale()).toBeCloseTo(3, 2);
-    expect(obj('LayerSwitch').enabled).toBe(true);
+    expect(obj('ViewRow').enabled).toBe(true);
     await this.watchAnimation(plan[0].trees[0]);
     await steps.tap('BackButton');
     expect(textOf('StepTitle')).toBe('Before you start');
@@ -59,7 +59,13 @@ export class LastPrintDC4Scenario extends Scenario {
     }
     expect(plan[4].howTo).toBe(HOW_TO_CAREFUL);
     expect(textOf('StepTitle')).toBe('All supports off');
-    expect(textOf('StepText')).toBe(FINISH_TEXT);
+    // v5: the headline says "All supports off" once; the label beside the part carries the cleanup text
+    expect(textOf('StepText')).toBe(FINISH_TEXT.replace(/^All supports off\.\s*/, ''));
+    expect(textOf('AssistantText').indexOf('All supports off') < 0).toBe(true);
     for (const s of plan) for (const id of s.trees) expect(partShown('Tree_' + id, 'Trunk')).toBe(false);
+    // the finish's Done goes back to the start of the guide
+    await steps.tap('DoneButton');
+    expect(textOf('StepTitle')).toBe('Before you start');
+    expect(partShown('Tree_' + plan[0].trees[0], 'Trunk')).toBe(true);
   }
 }

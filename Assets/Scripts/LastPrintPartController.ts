@@ -241,6 +241,12 @@ export class LastPrintPartController extends BaseScriptComponent {
   }
   playRemoval(ids: string[]): void { this.supports.playRemoval(ids); }
   removalPlays(): number { return this.supports.playCount; }
+  /** Is the pliers removal animation playing right now? (the guide strip dims meanwhile) */
+  isAnimating(): boolean { return this.supports.isAnimating(); }
+  /** World point on the trunk of the first of these trees, for the how-to label's leader line. */
+  trunkWorld(ids: string[]): vec3 | null { return ids.length ? this.supports.trunkWorld(ids[0]) : null; }
+  /** World centre of the part as shown. */
+  centreWorld(): vec3 { return this.getTransform().getWorldPosition(); }
   isTreeGone(id: string): boolean { return this.supports.isGone(id); }
 
   /** Half size of the print as shown now (cm), for laying the UI out around it. */
