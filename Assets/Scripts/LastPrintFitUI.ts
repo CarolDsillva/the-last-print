@@ -1,8 +1,9 @@
 // LastPrintFitUI - passive view for Preview & Fit (on the authored FitUI object).
-// Shows: the assistant line along the top; beside the model a column with the size badge
-//   ("True size · 100%" green / "Zoomed 240% · not true size" amber), a clearly labelled
-//   True size button, Clear (once something is measured) and a small Home button. Built from
-//   UIKit Button / FlexLayout; groups ease in, never pop.
+// Shows: the assistant line under the scene, and beside the model ONE glass column (light
+//   RoundedRectangle glass, same recipe as the guide's step card) holding, at one width and one
+//   spacing: the size badge pill ("True size · 100%" green / "Zoomed 240% · not true size" amber),
+//   a clearly labelled True size button, Clear (dimmed until something is measured) and Home.
+//   Built from UIKit Button / RoundedRectangle / FlexLayout; it eases in, never pops.
 // Emits: onTrueSize, onClear, onHome.
 // Must not: hold state or decide anything; LastPrintFitMain pushes what it shows.
 import Event, { PublicApi } from 'InteractionKit.lspkg/Utils/Event';
@@ -18,34 +19,40 @@ import { makeLabel, LIGHT_TEXT, VERDICT_COLORS } from './LastPrintTextUI';
 import { Tweener, EASE_MS, lerp } from './LastPrintTween';
 
 const LOG = '[LastPrint] fitUI:';
+const ROWS = 4; // badge, True size, Clear, Home
 
 export type FitUIMode = { badgeText: string; badgeColor: string; measurements: number };
 
 @component
 export class LastPrintFitUI extends BaseScriptComponent {
-  @ui.label('<span style="color: #60A5FA;">Fit UI – assistant line, size badge, True size, Home</span>')
+  @ui.label('<span style="color: #60A5FA;">Fit UI – assistant line, size badge, True size, Clear, Home</span>')
   @ui.separator
   @ui.group_start('Settings')
   @input
-  @hint('Where the side column sits, relative to this object (cm)')
-  columnOffsetCm: vec2 = new vec2(15, 1);
+  @hint('Where the glass column sits, relative to this object (cm)')
+  columnOffsetCm: vec2 = new vec2(12.5, 2);
 
   @input
-  @hint('Height of the assistant line above this object (cm)')
-  @widget(new SliderWidget(2, 20, 0.5))
-  assistantYCm: number = 10;
+  @hint('Height of the assistant line relative to this object (cm)')
+  @widget(new SliderWidget(-20, 20, 0.5))
+  assistantYCm: number = -13;
 
   @input
   @hint('Assistant line width (cm)')
   @widget(new SliderWidget(16, 50, 1))
-  assistantWidthCm: number = 30;
+  assistantWidthCm: number = 28;
 
   @input
-  @hint('Side-column button width x height (cm)')
-  buttonCm: vec2 = new vec2(7.5, 2.6);
+  @hint('Width x height of every row in the column (cm)')
+  rowCm: vec2 = new vec2(8.6, 2.5);
+
+  @input
+  @hint('Gap between rows and the glass padding (cm)')
+  @widget(new SliderWidget(0.2, 1.5, 0.05))
+  gapCm: number = 0.6;
 
   @input('vec4', '{0.75, 0.92, 1, 0.12}')
-  @hint('Badge glass fill (light, low opacity)')
+  @hint('Glass fill (light, low opacity)')
   @widget(new ColorWidget())
   glassColor: vec4 = new vec4(0.75, 0.92, 1, 0.12);
   @ui.group_end
@@ -60,10 +67,10 @@ export class LastPrintFitUI extends BaseScriptComponent {
   private tween = new Tweener();
   private assistantText!: Text;
   private badgeText!: Text;
-  private badgeGlass!: RoundedRectangle;
+  private badgePill!: RoundedRectangle;
   private column!: SceneObject;
   private assistantRoot!: SceneObject;
-  private clearObj!: SceneObject;
+  private clearButton!: Button;
   private lastAssistant = '';
   private lastBadge = '';
 
@@ -85,10 +92,11 @@ export class LastPrintFitUI extends BaseScriptComponent {
     this.badgeText.text = m.badgeText;
     const c = VERDICT_COLORS[m.badgeColor] || LIGHT_TEXT;
     this.badgeText.textFill.color = c;
-    this.badgeGlass.borderColor = new vec4(c.r, c.g, c.b, 0.9);
+    this.badgePill.borderColor = new vec4(c.r, c.g, c.b, 0.95);
+    this.badgePill.backgroundColor = new vec4(c.r * 0.16, c.g * 0.16, c.b * 0.16, 0.16);
     if (m.badgeText !== this.lastBadge) print(`${LOG} badge="${m.badgeText}"`);
     this.lastBadge = m.badgeText;
-    this.clearObj.enabled = m.measurements > 0;
+    this.clearButton.inactive = m.measurements === 0;
   }
 
   // ---------- build ----------
@@ -97,68 +105,83 @@ export class LastPrintFitUI extends BaseScriptComponent {
     const root = this.getSceneObject();
     this.assistantRoot = createChildSceneObjectWithParentLayer('FitAssistantLine', root);
     this.assistantRoot.getTransform().setLocalPosition(new vec3(0, this.assistantYCm, 0));
-    this.assistantText = makeLabel(this.assistantRoot, 'FitAssistantText', this.assistantWidthCm, 2.0, LIGHT_TEXT, 'center', 40);
+    this.assistantText = makeLabel(this.assistantRoot, 'FitAssistantText', this.assistantWidthCm, 3.6, LIGHT_TEXT, 'center', 40);
+    this.assistantText.horizontalOverflow = HorizontalOverflow.Wrap; // two short lines, never past the view edge
 
+    const r = this.rowCm;
+    const g = this.gapCm;
+    const innerH = ROWS * r.y + (ROWS - 1) * g;
     this.column = createChildSceneObjectWithParentLayer('FitColumn', root);
     this.column.getTransform().setLocalPosition(new vec3(this.columnOffsetCm.x, this.columnOffsetCm.y, 0));
-    const bs = this.buttonCm;
 
-    // the badge: a glass chip with the state in green / amber
-    const badge = createChildSceneObjectWithParentLayer('SizeBadge', this.column);
-    badge.getTransform().setLocalPosition(new vec3(0, 3 * (bs.y + 0.7), 0));
-    const glassObj = createChildSceneObjectWithParentLayer('BadgeGlass', badge);
-    glassObj.getTransform().setLocalPosition(new vec3(0, 0, -0.1));
-    this.badgeGlass = glassObj.createComponent(RoundedRectangle.getTypeName()) as RoundedRectangle;
-    this.badgeGlass.size = new vec2(bs.x + 3.5, bs.y + 0.4);
-    this.badgeGlass.cornerRadius = (bs.y + 0.4) / 2;
-    const g = this.glassColor;
-    const fill = new vec4(g.r * g.a, g.g * g.a, g.b * g.a, g.a);
-    this.badgeGlass.gradient = false;
-    this.badgeGlass.backgroundColor = fill;
-    this.badgeGlass.initialize();
-    this.badgeGlass.gradient = false;
-    this.badgeGlass.backgroundColor = fill;
-    this.badgeGlass.border = true;
-    this.badgeGlass.borderSize = 0.1;
-    this.badgeText = makeLabel(badge, 'SizeBadgeText', bs.x + 2.5, bs.y - 0.6, VERDICT_COLORS.green, 'center', 34);
+    // the glass the column sits on
+    const glassObj = createChildSceneObjectWithParentLayer('FitColumnGlass', this.column);
+    glassObj.getTransform().setLocalPosition(new vec3(0, 0, -0.2));
+    const glass = this.glass(glassObj, new vec2(r.x + 2 * g + 0.4, innerH + 2 * g + 0.4), 1.2, this.glassColor);
+    glass.border = true;
+    glass.borderSize = 0.08;
+    glass.borderColor = new vec4(0.55, 0.95, 1, 0.7);
 
     const colObj = createChildSceneObjectWithParentLayer('FitButtons', this.column);
-    colObj.getTransform().setLocalPosition(new vec3(0, bs.y + 0.7, 0));
     const col = colObj.createComponent(FlexLayout.getTypeName()) as FlexLayout;
     col.direction = FlexDirection.Column;
-    col.width = bs.x;
-    col.height = 3 * bs.y + 2 * 0.7;
+    col.width = r.x;
+    col.height = innerH;
     col.justifyContent = FlexJustify.Start;
     col.alignItems = FlexAlign.Center;
-    col.rowGap = 0.7;
-    this.makeButton(createChildSceneObjectWithParentLayer('TrueSizeButton', this.item(colObj, 'TrueSizeRow', bs)),
-      'True size', TINT_PRIMARY, bs, () => this.trueSizeEvent.invoke());
-    this.clearObj = createChildSceneObjectWithParentLayer('FitClearButton', this.item(colObj, 'FitClearRow', bs));
-    this.makeButton(this.clearObj, 'Clear', TINT_SECONDARY, bs, () => this.clearEvent.invoke());
-    const homeSize = new vec2(bs.x * 0.7, bs.y);
-    this.makeButton(createChildSceneObjectWithParentLayer('FitHomeButton', this.item(colObj, 'FitHomeRow', homeSize)),
-      'Home', TINT_SECONDARY, homeSize, () => this.homeEvent.invoke());
+    col.rowGap = g;
+
+    // row 1: the badge, a pill the same size as the buttons
+    const badge = createChildSceneObjectWithParentLayer('SizeBadge', this.item(colObj, 'SizeBadgeRow'));
+    const pillObj = createChildSceneObjectWithParentLayer('BadgePill', badge);
+    pillObj.getTransform().setLocalPosition(new vec3(0, 0, -0.05));
+    this.badgePill = this.glass(pillObj, r, r.y / 2, new vec4(0.5, 1, 0.6, 0.16));
+    this.badgePill.border = true;
+    this.badgePill.borderSize = 0.1;
+    this.badgeText = makeLabel(badge, 'SizeBadgeText', r.x - 0.6, r.y - 0.7, VERDICT_COLORS.green, 'center', 30);
+
+    this.makeButton(createChildSceneObjectWithParentLayer('TrueSizeButton', this.item(colObj, 'TrueSizeRow')),
+      'True size', TINT_PRIMARY, () => this.trueSizeEvent.invoke());
+    this.clearButton = this.makeButton(createChildSceneObjectWithParentLayer('FitClearButton', this.item(colObj, 'FitClearRow')),
+      'Clear', TINT_SECONDARY, () => this.clearEvent.invoke());
+    this.makeButton(createChildSceneObjectWithParentLayer('FitHomeButton', this.item(colObj, 'FitHomeRow')),
+      'Home', TINT_SECONDARY, () => this.homeEvent.invoke());
     col.refreshChildren();
-    this.clearObj.enabled = false;
+    this.clearButton.inactive = true;
   }
 
-  private item(parent: SceneObject, name: string, size: vec2): SceneObject {
-    const r = createChildSceneObjectWithParentLayer(name, parent);
-    const it = r.createComponent(FlexItem.getTypeName()) as FlexItem;
-    it.overrideWidth = size.x;
-    it.overrideHeight = size.y;
+  /** Light glass: premultiplied fill (RoundedRectangle ignores fill alpha otherwise). */
+  private glass(obj: SceneObject, size: vec2, corner: number, c: vec4): RoundedRectangle {
+    const rr = obj.createComponent(RoundedRectangle.getTypeName()) as RoundedRectangle;
+    rr.size = size;
+    rr.cornerRadius = corner;
+    const fill = new vec4(c.r * c.a, c.g * c.a, c.b * c.a, c.a);
+    rr.gradient = false;
+    rr.backgroundColor = fill;
+    rr.initialize();
+    rr.gradient = false;
+    rr.backgroundColor = fill;
+    return rr;
+  }
+
+  private item(parent: SceneObject, name: string): SceneObject {
+    const o = createChildSceneObjectWithParentLayer(name, parent);
+    const it = o.createComponent(FlexItem.getTypeName()) as FlexItem;
+    it.overrideWidth = this.rowCm.x;
+    it.overrideHeight = this.rowCm.y;
     it.flexShrink = 0;
-    return r;
+    return o;
   }
 
-  private makeButton(obj: SceneObject, label: string, tint: ButtonTint, size: vec2, onTap: () => void): Button {
+  private makeButton(obj: SceneObject, label: string, tint: ButtonTint, onTap: () => void): Button {
     const b = obj.createComponent(Button.getTypeName()) as Button;
     b.setVariant({ theme: 'System3', shape: 'Capsule', style: 'Primary' });
-    b.size = new vec3(size.x, size.y, 1);
+    b.size = new vec3(this.rowCm.x, this.rowCm.y, 1);
     b.initialize();
     tintButton(b, tint);
-    lightContent(addContentToElement(obj, { text: label, textSize: 38 }), LIGHT_TEXT);
+    lightContent(addContentToElement(obj, { text: label, textSize: 36 }), LIGHT_TEXT);
     b.onTriggerUp.add(() => {
+      if (b.inactive) return;
       print(`${LOG} tap ${obj.name}`);
       onTap();
     });

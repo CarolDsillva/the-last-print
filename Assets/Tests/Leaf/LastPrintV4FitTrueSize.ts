@@ -1,5 +1,6 @@
 // v4-DC2: Preview & Fit opens with the perfume shelf upright at true size (17.4 x 5.95 x 6.4 cm),
-// resting on the desk stand-in, badge "True size · 100%".
+// turned about 28° so its front lip, floor and back panel read, resting on the desk stand-in,
+// badge "True size · 100%".
 import { Scenario } from 'Leaf.lspkg/Scenarios/scenario/Scenario';
 import { expect } from 'Leaf.lspkg/Utils/common/Expect';
 import { LastPrintLeafSteps, badge, enabledInHierarchy, fitAssistant, obj, shelfZoom, waitForLens } from './LastPrintLeafSteps';
@@ -14,9 +15,13 @@ export class LastPrintV4FitTrueSizeScenario extends Scenario {
     expect(shelfZoom()).toBeCloseTo(1, 3);
     expect(badge()).toBe('True size · 100%');
     expect(fitAssistant()).toBe('Grab it, turn it with the ring, zoom with the handle. Pinch two edges of a niche to check the fit.');
-    // upright, in its use position: no tilt, longest side along the wall, shortest up
+    // upright (no tilt) and turned 25-30° about up
     const shelf = obj('Shelf').getTransform();
-    expect(quat.angleBetween(shelf.getWorldRotation(), quat.quatIdentity())).toBeLessThan(0.01);
+    const q = shelf.getWorldRotation();
+    expect(q.multiplyVec3(vec3.up()).dot(vec3.up())).toBeGreaterThan(0.9999);
+    const yawDeg = Math.abs(quat.angleBetween(q, quat.quatIdentity())) * 180 / Math.PI;
+    expect(yawDeg).toBeGreaterThan(25);
+    expect(yawDeg).toBeLessThan(30.5);
     const mesh = (obj('ShelfModel').getComponent('Component.RenderMeshVisual') as RenderMeshVisual).mesh;
     const size = mesh.aabbMax.sub(mesh.aabbMin).uniformScale(0.1); // mm -> cm at true size
     expect(size.x).toBeCloseTo(17.43, 1);

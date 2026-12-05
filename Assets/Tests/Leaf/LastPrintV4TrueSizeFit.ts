@@ -1,10 +1,11 @@
 // v4-DC4: zoomed, the fit check waits ("Tap True size to check the fit."); True size eases back to
 // 100 %, keeps the rotation, settles on the desk, and the niche verdicts come back:
-// niche A 170 mm red (4.3 mm too wide), niche B 185 mm green (fits, 10.7 mm spare).
+// niche A 170 mm red (4.3 mm too wide), niche B 185 mm green (fits, 10.7 mm spare), each with a
+// true-size ghost of the shelf standing in the niche (hidden while zoomed).
 import { Scenario } from 'Leaf.lspkg/Scenarios/scenario/Scenario';
 import { expect } from 'Leaf.lspkg/Utils/common/Expect';
 import { sleep } from 'Leaf.lspkg/Utils/common/Utils';
-import { LastPrintLeafSteps, badge, fitAssistant, obj, shelfZoom, textOf, waitForLens } from './LastPrintLeafSteps';
+import { LastPrintLeafSteps, badge, enabledInHierarchy, fitAssistant, obj, shelfZoom, textOf, waitForLens } from './LastPrintLeafSteps';
 
 @component
 export class LastPrintV4TrueSizeFitScenario extends Scenario {
@@ -18,6 +19,8 @@ export class LastPrintV4TrueSizeFitScenario extends Scenario {
     await steps.tap('FitASpotEdgeRight');
     expect(textOf('FitALength')).toBe('170.0 mm');
     expect(textOf('FitAVerdict')).toBe('4.3 mm too wide · scale to 97%');
+    expect(enabledInHierarchy('FitAGhost')).toBe(true);
+    expect(enabledInHierarchy('FitAGhostOverhang0')).toBe(true);
 
     // zoom in: no verdict, the assistant asks for True size
     await steps.dragBy('ZoomHandle', new vec3(0.1, 0.1, 0), 900);
@@ -26,6 +29,7 @@ export class LastPrintV4TrueSizeFitScenario extends Scenario {
     expect(badge().indexOf('not true size') >= 0).toBe(true);
     expect(textOf('FitAVerdict')).toBe('');
     expect(fitAssistant()).toBe('Tap True size to check the fit.');
+    expect(enabledInHierarchy('FitAGhost')).toBe(false);
 
     // True size: eases back (mid-way it is between), keeps rotation, rests on the desk
     const rot = obj('Shelf').getTransform().getWorldRotation();
@@ -44,5 +48,8 @@ export class LastPrintV4TrueSizeFitScenario extends Scenario {
     await steps.tap('FitBSpotEdgeRight');
     expect(textOf('FitBLength')).toBe('185.0 mm');
     expect(textOf('FitBVerdict')).toBe('Print is 174.3 mm here · fits, 10.7 mm spare');
+    expect(enabledInHierarchy('FitBGhost')).toBe(true);
+    expect(enabledInHierarchy('FitBGhostClearance0')).toBe(true);
+    expect(enabledInHierarchy('FitAGhost')).toBe(true);
   }
 }

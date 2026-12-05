@@ -2194,8 +2194,8 @@
       "transform": {
         "position": [
           -5,
-          -19,
-          -80
+          -20,
+          -60
         ],
         "rotation": [
           0,
@@ -2218,9 +2218,9 @@
       "parentId": "3489e2b1-e6e0-4fa5-9077-b6db8988c25a",
       "transform": {
         "position": [
-          -5,
-          -15,
-          -80
+          -6,
+          -16,
+          -60
         ],
         "rotation": [
           0,
@@ -2249,17 +2249,10 @@
             },
             "degPerCm": {
               "isScriptInput": true,
-              "value": 6,
+              "value": 9,
               "type": "float",
               "uiInfo": "{\"hint\":\"Ring: degrees of turn per cm the hand moves\", \"widget\":\"slider\", \"min\":1, \"max\":20, \"step\":0.5}",
-              "defaultValue": "6"
-            },
-            "ringPadCm": {
-              "isScriptInput": true,
-              "value": 2.200000047683716,
-              "type": "float",
-              "uiInfo": "{\"hint\":\"Space between the model and the ring (cm)\", \"widget\":\"slider\", \"min\":0.5, \"max\":6, \"step\":0.1}",
-              "defaultValue": "2.2"
+              "defaultValue": "9"
             },
             "desk": {
               "isScriptInput": true,
@@ -2274,36 +2267,45 @@
               "isScriptInput": true,
               "value": "{x: 0.7, y: 0.93, z: 1, w: 0.6}",
               "type": "vec4",
-              "uiInfo": "{\"hint\":\"Hologram colour of the model (slightly translucent)\", \"widget\":\"color\"}",
-              "defaultValue": "{0.7, 0.93, 1, 0.6}"
+              "uiInfo": "{\"hint\":\"Hologram body colour (translucent)\", \"widget\":\"color\"}",
+              "defaultValue": "{0.78, 0.97, 1, 0.62}"
             },
             "deskColor": {
               "isScriptInput": true,
               "value": "{x: 0.85, y: 0.93, z: 1, w: 0.32}",
               "type": "vec4",
               "uiInfo": "{\"hint\":\"Desk stand-in\", \"widget\":\"color\"}",
-              "defaultValue": "{0.85, 0.93, 1, 0.16}"
+              "defaultValue": "{0.85, 0.93, 1, 0.32}"
             },
-            "smoothing": {
+            "ringScale": {
               "isScriptInput": true,
-              "value": 12,
+              "value": 1.2999999523162842,
               "type": "float",
-              "uiInfo": "{\"hint\":\"Smoothing of ring / handle motion (higher = snappier)\", \"widget\":\"slider\", \"min\":2, \"max\":30, \"step\":1}",
-              "defaultValue": "12"
+              "uiInfo": "{\"hint\":\"Ring size relative to the model footprint\", \"widget\":\"slider\", \"min\":1.05, \"max\":2, \"step\":0.05}",
+              "defaultValue": "1.3"
             },
-            "deskSizeCm": {
+            "edgeColor": {
               "isScriptInput": true,
-              "value": "{x: 40, y: 0.6, z: 22}",
-              "type": "vec3",
-              "uiInfo": "{\"hint\":\"Desk stand-in size: width, thickness, depth (cm)\"}",
-              "defaultValue": "{40,0.6,22}"
+              "value": "{x: 0.9, y: 1, z: 1, w: 1}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Edge outline colour\", \"widget\":\"color\"}",
+              "defaultValue": "{0.9, 1, 1, 1}"
             },
             "handleColor": {
               "isScriptInput": true,
               "value": "{x: 0.3, y: 0.85, z: 1, w: 0.85}",
               "type": "vec4",
-              "uiInfo": "{\"hint\":\"Rotation ring and zoom handle\", \"widget\":\"color\"}",
-              "defaultValue": "{0.3, 0.85, 1, 0.85}"
+              "uiInfo": "{\"hint\":\"Turntable ring and zoom knob (hover makes them brighter)\", \"widget\":\"color\"}",
+              "defaultValue": "{0.3, 0.85, 1, 0.8}"
+            },
+            "shelfEdges": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "d32ae49d-9b4a-46d3-a97f-2cfcc23f7301",
+                "name": "PerfumeShelfEdges"
+              },
+              "type": "Asset.RenderMesh",
+              "uiInfo": "{\"hint\":\"Its sharp-edge outline (Assets/Prints/perfume-shelf-edges.glb, from tools/stlEdgesToGlb.mjs)\"}"
             },
             "shelfMesh": {
               "isScriptInput": true,
@@ -2313,6 +2315,13 @@
               },
               "type": "Asset.RenderMesh",
               "uiInfo": "{\"hint\":\"The model mesh (Assets/Prints/perfume-shelf.glb > PerfumeShelf)\"}"
+            },
+            "startYawDeg": {
+              "isScriptInput": true,
+              "value": 28,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Turn at the start (degrees about up) so the lip, floor and back panel read\", \"widget\":\"slider\", \"min\":-60, \"max\":60, \"step\":1}",
+              "defaultValue": "28"
             },
             "trueSizeMs": {
               "isScriptInput": true,
@@ -2325,7 +2334,7 @@
               "isScriptInput": true,
               "value": 0.15000000596046448,
               "type": "float",
-              "uiInfo": "{\"hint\":\"Zoom handle: zoom grows by e^(k x cm moved)\", \"widget\":\"slider\", \"min\":0.02, \"max\":0.3, \"step\":0.01}",
+              "uiInfo": "{\"hint\":\"Zoom knob: zoom grows by e^(k x cm moved)\", \"widget\":\"slider\", \"min\":0.02, \"max\":0.3, \"step\":0.01}",
               "defaultValue": "0.15"
             },
             "scriptAsset": "@asset:Scripts/LastPrintShelfController.ts",
@@ -2333,14 +2342,15 @@
             "inputNames.1": "degPerCm",
             "inputNames.2": "desk",
             "inputNames.3": "deskColor",
-            "inputNames.4": "deskSizeCm",
+            "inputNames.4": "edgeColor",
             "inputNames.5": "handleColor",
             "inputNames.6": "printColor",
-            "inputNames.7": "ringPadCm",
-            "inputNames.8": "shelfMesh",
-            "inputNames.9": "smoothing",
-            "inputNames.10": "trueSizeMs",
-            "inputNames.11": "zoomPerCm",
+            "inputNames.7": "ringScale",
+            "inputNames.8": "shelfEdges",
+            "inputNames.9": "shelfMesh",
+            "inputNames.10": "startYawDeg",
+            "inputNames.11": "trueSizeMs",
+            "inputNames.12": "zoomPerCm",
             "name": "LastPrintShelfController",
             "enabled": true,
             "sceneObject": "@sceneObject:Shelf",
@@ -2359,9 +2369,9 @@
       "parentId": "3489e2b1-e6e0-4fa5-9077-b6db8988c25a",
       "transform": {
         "position": [
-          -13,
-          6,
-          -115
+          -11.399999618530273,
+          -5,
+          -70
         ],
         "rotation": [
           0,
@@ -2431,7 +2441,7 @@
             },
             "panelHeightCm": {
               "isScriptInput": true,
-              "value": 16,
+              "value": 13,
               "type": "float",
               "uiInfo": "{\"hint\":\"Panel height (cm)\", \"widget\":\"slider\", \"min\":20, \"max\":60, \"step\":1}",
               "defaultValue": "40"
@@ -2445,7 +2455,7 @@
             },
             "panelWidthCm": {
               "isScriptInput": true,
-              "value": 23,
+              "value": 21,
               "type": "float",
               "uiInfo": "{\"hint\":\"Panel width (cm)\", \"widget\":\"slider\", \"min\":20, \"max\":80, \"step\":1}",
               "defaultValue": "50"
@@ -2532,7 +2542,7 @@
             },
             "labelWidthCm": {
               "isScriptInput": true,
-              "value": 22,
+              "value": 19,
               "type": "float",
               "uiInfo": "{\"hint\":\"Verdict label width (cm)\", \"widget\":\"slider\", \"min\":10, \"max\":40, \"step\":1}",
               "defaultValue": "24"
@@ -2560,9 +2570,9 @@
       "parentId": "3489e2b1-e6e0-4fa5-9077-b6db8988c25a",
       "transform": {
         "position": [
-          13,
-          6,
-          -115
+          9.399999618530273,
+          -5,
+          -70
         ],
         "rotation": [
           0,
@@ -2632,7 +2642,7 @@
             },
             "panelHeightCm": {
               "isScriptInput": true,
-              "value": 16,
+              "value": 13,
               "type": "float",
               "uiInfo": "{\"hint\":\"Panel height (cm)\", \"widget\":\"slider\", \"min\":20, \"max\":60, \"step\":1}",
               "defaultValue": "40"
@@ -2646,7 +2656,7 @@
             },
             "panelWidthCm": {
               "isScriptInput": true,
-              "value": 23,
+              "value": 21,
               "type": "float",
               "uiInfo": "{\"hint\":\"Panel width (cm)\", \"widget\":\"slider\", \"min\":20, \"max\":80, \"step\":1}",
               "defaultValue": "50"
@@ -2733,7 +2743,7 @@
             },
             "labelWidthCm": {
               "isScriptInput": true,
-              "value": 22,
+              "value": 19,
               "type": "float",
               "uiInfo": "{\"hint\":\"Verdict label width (cm)\", \"widget\":\"slider\", \"min\":10, \"max\":40, \"step\":1}",
               "defaultValue": "24"
@@ -2763,7 +2773,7 @@
         "position": [
           0,
           -14,
-          -80
+          -60
         ],
         "rotation": [
           0,
@@ -2784,47 +2794,55 @@
           "name": "LastPrintFitUI",
           "enabled": true,
           "properties": {
-            "buttonCm": {
-              "isScriptInput": true,
-              "value": "{x: 7.5, y: 2.6}",
-              "type": "vec2",
-              "uiInfo": "{\"hint\":\"Side-column button width x height (cm)\"}",
-              "defaultValue": "{7.5,2.6}"
-            },
             "assistantWidthCm": {
               "isScriptInput": true,
-              "value": 40,
+              "value": 28,
               "type": "float",
               "uiInfo": "{\"hint\":\"Assistant line width (cm)\", \"widget\":\"slider\", \"min\":16, \"max\":50, \"step\":1}",
-              "defaultValue": "30"
+              "defaultValue": "28"
             },
             "glassColor": {
               "isScriptInput": true,
               "value": "{x: 0.75, y: 0.92, z: 1, w: 0.12}",
               "type": "vec4",
-              "uiInfo": "{\"hint\":\"Badge glass fill (light, low opacity)\", \"widget\":\"color\"}",
+              "uiInfo": "{\"hint\":\"Glass fill (light, low opacity)\", \"widget\":\"color\"}",
               "defaultValue": "{0.75, 0.92, 1, 0.12}"
             },
             "assistantYCm": {
               "isScriptInput": true,
-              "value": -12,
+              "value": -13,
               "type": "float",
-              "uiInfo": "{\"hint\":\"Height of the assistant line above this object (cm)\", \"widget\":\"slider\", \"min\":2, \"max\":20, \"step\":0.5}",
-              "defaultValue": "10"
+              "uiInfo": "{\"hint\":\"Height of the assistant line relative to this object (cm)\", \"widget\":\"slider\", \"min\":-20, \"max\":20, \"step\":0.5}",
+              "defaultValue": "-13"
             },
             "columnOffsetCm": {
               "isScriptInput": true,
-              "value": "{x: 14.5, y: 1}",
+              "value": "{x: 12.5, y: -3}",
               "type": "vec2",
-              "uiInfo": "{\"hint\":\"Where the side column sits, relative to this object (cm)\"}",
-              "defaultValue": "{15,1}"
+              "uiInfo": "{\"hint\":\"Where the glass column sits, relative to this object (cm)\"}",
+              "defaultValue": "{12.5,2}"
+            },
+            "gapCm": {
+              "isScriptInput": true,
+              "value": 0.6000000238418579,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Gap between rows and the glass padding (cm)\", \"widget\":\"slider\", \"min\":0.2, \"max\":1.5, \"step\":0.05}",
+              "defaultValue": "0.6"
+            },
+            "rowCm": {
+              "isScriptInput": true,
+              "value": "{x: 8.6, y: 2.5}",
+              "type": "vec2",
+              "uiInfo": "{\"hint\":\"Width x height of every row in the column (cm)\"}",
+              "defaultValue": "{8.6,2.5}"
             },
             "scriptAsset": "@asset:Scripts/LastPrintFitUI.ts",
             "inputNames.0": "assistantWidthCm",
             "inputNames.1": "assistantYCm",
-            "inputNames.2": "buttonCm",
-            "inputNames.3": "columnOffsetCm",
+            "inputNames.2": "columnOffsetCm",
+            "inputNames.3": "gapCm",
             "inputNames.4": "glassColor",
+            "inputNames.5": "rowCm",
             "name": "LastPrintFitUI",
             "enabled": true,
             "sceneObject": "@sceneObject:FitUI",
@@ -12888,6 +12906,560 @@
         "name": "Hologram",
         "fileMeta.id": "5fb1374b-3b51-4614-bf69-fa0c1cb1e36f",
         "id": "860499e4-dce3-4747-aa1c-92abdd2a7ecd",
+        "type": "Material"
+      }
+    },
+    {
+      "id": "d9e7e91f-d1c2-4bf2-b9c5-0d0ea085334d",
+      "name": "perfume-shelf-edges",
+      "type": "ObjectPrefab",
+      "path": "Prints/perfume-shelf-edges.glb",
+      "properties": {
+        "prefabInstances.0": "@id:e5b22c31-a15c-4da5-9f26-7ceb923690fc (perfume-shelf-edges)",
+        "lazyLoading": false,
+        "retainAssets": true,
+        "sceneObjects.0": "@id:e5b22c31-a15c-4da5-9f26-7ceb923690fc (perfume-shelf-edges)",
+        "sceneObjects.1": "@id:e3b5e782-7035-4185-bbda-61c1bcd0d676 (Scenes)",
+        "sceneObjects.2": "@id:1bc66dcf-b790-4571-9c01-28ceb69e484b (Scene0)",
+        "sceneObjects.3": "@id:5bae8946-718c-4a13-a493-c7ad8f639136 (PerfumeShelfEdges)",
+        "rootSceneObjects.0": "@id:e5b22c31-a15c-4da5-9f26-7ceb923690fc (perfume-shelf-edges)",
+        "name": "perfume-shelf-edges",
+        "fileMeta.id": "10ad925f-ebf4-4c54-9743-ca08e358ca87",
+        "id": "d9e7e91f-d1c2-4bf2-b9c5-0d0ea085334d",
+        "type": "ObjectPrefab"
+      }
+    },
+    {
+      "id": "ec0409ed-0c76-4e60-bcf6-c0b8b8c322bd",
+      "name": "HologramEdge",
+      "type": "Material",
+      "path": "Prints/perfume-shelf-edges.glb",
+      "properties": {
+        "passInfos.0.ENABLE_VERTEX_COLOR_BASE": {
+          "value": true,
+          "isDefine": true,
+          "type": "define",
+          "label": "Enable Vertex Color"
+        },
+        "passInfos.0.ENABLE_GLTF_LIGHTING": {
+          "value": true,
+          "isDefine": true,
+          "type": "define",
+          "label": "Enable Lighting"
+        },
+        "passInfos.0.baseColorFactor.value": {
+          "x": 0.8500000238418579,
+          "y": 1,
+          "z": 1,
+          "w": 1
+        },
+        "passInfos.0.baseColorFactor.label": "Base Color",
+        "passInfos.0.ENABLE_BASE_TEX": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Base Texture"
+        },
+        "passInfos.0.baseColorTexture.value": null,
+        "passInfos.0.baseColorTexture.hidden": true,
+        "passInfos.0.baseColorTexture.enabledBy": "ENABLE_BASE_TEX",
+        "passInfos.0.baseColorTexture.label": "Texture",
+        "passInfos.0.Texture UV": {
+          "value": "Mesh UV 0",
+          "isDefine": true,
+          "type": "defineSelect",
+          "options": [
+            "Mesh UV 0",
+            "Mesh UV 1"
+          ],
+          "label": "Texture UV"
+        },
+        "passInfos.0.emissiveFactor.value": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "passInfos.0.emissiveFactor.label": "Emissive Factor",
+        "passInfos.0.ENABLE_EMISSIVE": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Emissive Texture"
+        },
+        "passInfos.0.emissiveTexture.value": null,
+        "passInfos.0.emissiveTexture.hidden": true,
+        "passInfos.0.emissiveTexture.enabledBy": "ENABLE_EMISSIVE",
+        "passInfos.0.emissiveTexture.label": "Texture",
+        "passInfos.0.ENABLE_NORMALMAP": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Normal Map"
+        },
+        "passInfos.0.normalTextureScale.value": null,
+        "passInfos.0.normalTextureScale.hidden": true,
+        "passInfos.0.normalTextureScale.enabledBy": "ENABLE_NORMALMAP",
+        "passInfos.0.normalTextureScale.label": "Scale",
+        "passInfos.0.normalTextureScale.min": 0,
+        "passInfos.0.normalTextureScale.max": 1,
+        "passInfos.0.normalTexture.value": null,
+        "passInfos.0.normalTexture.hidden": true,
+        "passInfos.0.normalTexture.enabledBy": "ENABLE_NORMALMAP",
+        "passInfos.0.normalTexture.label": "Texture",
+        "passInfos.0.metallicFactor.value": 0,
+        "passInfos.0.metallicFactor.label": "Metallic",
+        "passInfos.0.metallicFactor.min": 0,
+        "passInfos.0.metallicFactor.max": 1,
+        "passInfos.0.roughnessFactor.value": 0.6000000238418579,
+        "passInfos.0.roughnessFactor.label": "Roughness",
+        "passInfos.0.roughnessFactor.min": 0,
+        "passInfos.0.roughnessFactor.max": 1,
+        "passInfos.0.ENABLE_METALLIC_ROUGHNESS_TEX": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Metallic-Roughness Texture"
+        },
+        "passInfos.0.occlusionTextureStrength.value": null,
+        "passInfos.0.occlusionTextureStrength.hidden": true,
+        "passInfos.0.occlusionTextureStrength.enabledBy": "ENABLE_METALLIC_ROUGHNESS_TEX",
+        "passInfos.0.occlusionTextureStrength.label": "Occlusion Strength",
+        "passInfos.0.occlusionTextureStrength.min": 0,
+        "passInfos.0.occlusionTextureStrength.max": 1,
+        "passInfos.0.metallicRoughnessTexture.value": null,
+        "passInfos.0.metallicRoughnessTexture.hidden": true,
+        "passInfos.0.metallicRoughnessTexture.enabledBy": "ENABLE_METALLIC_ROUGHNESS_TEX",
+        "passInfos.0.metallicRoughnessTexture.label": "Texture",
+        "passInfos.0.METALLIC_ROUGHNESS_TEX_SWIZZLE_RB": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Metallic-Roughness Swizzle RB"
+        },
+        "passInfos.0.ENABLE_TRANSMISSION": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Transmission"
+        },
+        "passInfos.0.screenTexture.value": null,
+        "passInfos.0.screenTexture.hidden": true,
+        "passInfos.0.screenTexture.enabledBy": "ENABLE_TRANSMISSION",
+        "passInfos.0.screenTexture.label": "Screen Texture",
+        "passInfos.0.transmissionFactor.value": null,
+        "passInfos.0.transmissionFactor.hidden": true,
+        "passInfos.0.transmissionFactor.enabledBy": "ENABLE_TRANSMISSION",
+        "passInfos.0.transmissionFactor.label": "Factor",
+        "passInfos.0.transmissionFactor.min": 0,
+        "passInfos.0.transmissionFactor.max": 1,
+        "passInfos.0.ENABLE_TRANSMISSION_TEX": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Transmission Texture"
+        },
+        "passInfos.0.transmissionTexture.value": null,
+        "passInfos.0.transmissionTexture.hidden": true,
+        "passInfos.0.transmissionTexture.enabledBy": "ENABLE_TRANSMISSION_TEX",
+        "passInfos.0.transmissionTexture.label": "Texture",
+        "passInfos.0.ENABLE_SHEEN": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Sheen"
+        },
+        "passInfos.0.sheenColorFactor.value": null,
+        "passInfos.0.sheenColorFactor.hidden": true,
+        "passInfos.0.sheenColorFactor.enabledBy": "ENABLE_SHEEN",
+        "passInfos.0.sheenColorFactor.label": "Color",
+        "passInfos.0.ENABLE_SHEEN_COLOR_TEX": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Color Texture"
+        },
+        "passInfos.0.sheenColorTexture.value": null,
+        "passInfos.0.sheenColorTexture.hidden": true,
+        "passInfos.0.sheenColorTexture.enabledBy": "ENABLE_SHEEN_COLOR_TEX",
+        "passInfos.0.sheenColorTexture.label": "Texture",
+        "passInfos.0.sheenRoughnessFactor.value": null,
+        "passInfos.0.sheenRoughnessFactor.hidden": true,
+        "passInfos.0.sheenRoughnessFactor.enabledBy": "ENABLE_SHEEN_COLOR_TEX",
+        "passInfos.0.sheenRoughnessFactor.label": "Roughness Factor",
+        "passInfos.0.sheenRoughnessFactor.min": 0,
+        "passInfos.0.sheenRoughnessFactor.max": 1,
+        "passInfos.0.ENABLE_SHEEN_ROUGHNESS_TEX": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Roughness Texture"
+        },
+        "passInfos.0.sheenRoughnessTexture.value": null,
+        "passInfos.0.sheenRoughnessTexture.hidden": true,
+        "passInfos.0.sheenRoughnessTexture.enabledBy": "ENABLE_SHEEN_ROUGHNESS_TEX",
+        "passInfos.0.sheenRoughnessTexture.label": "Texture",
+        "passInfos.0.ENABLE_CLEARCOAT": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Clear Coat"
+        },
+        "passInfos.0.clearcoatFactor.value": null,
+        "passInfos.0.clearcoatFactor.hidden": true,
+        "passInfos.0.clearcoatFactor.enabledBy": "ENABLE_CLEARCOAT",
+        "passInfos.0.clearcoatFactor.label": "Factor",
+        "passInfos.0.clearcoatFactor.min": 0,
+        "passInfos.0.clearcoatFactor.max": 1,
+        "passInfos.0.ENABLE_CLEARCOAT_TEX": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Clear Coat Texture"
+        },
+        "passInfos.0.clearcoatTexture.value": null,
+        "passInfos.0.clearcoatTexture.hidden": true,
+        "passInfos.0.clearcoatTexture.enabledBy": "ENABLE_CLEARCOAT_TEX",
+        "passInfos.0.clearcoatTexture.label": "Texture",
+        "passInfos.0.clearcoatRoughnessFactor.value": null,
+        "passInfos.0.clearcoatRoughnessFactor.hidden": true,
+        "passInfos.0.clearcoatRoughnessFactor.enabledBy": "ENABLE_CLEARCOAT_TEX",
+        "passInfos.0.clearcoatRoughnessFactor.label": "Roughness Factor",
+        "passInfos.0.clearcoatRoughnessFactor.min": 0,
+        "passInfos.0.clearcoatRoughnessFactor.max": 1,
+        "passInfos.0.ENABLE_CLEARCOAT_ROUGHNESS_TEX": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Roughness Texture"
+        },
+        "passInfos.0.clearcoatRoughnessTexture.value": null,
+        "passInfos.0.clearcoatRoughnessTexture.hidden": true,
+        "passInfos.0.clearcoatRoughnessTexture.enabledBy": "ENABLE_CLEARCOAT_ROUGHNESS_TEX",
+        "passInfos.0.clearcoatRoughnessTexture.label": "Texture",
+        "passInfos.0.ENABLE_CLEARCOAT_NORMAL_TEX": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Normal"
+        },
+        "passInfos.0.clearcoatNormalTexture.value": null,
+        "passInfos.0.clearcoatNormalTexture.hidden": true,
+        "passInfos.0.clearcoatNormalTexture.enabledBy": "ENABLE_CLEARCOAT_NORMAL_TEX",
+        "passInfos.0.clearcoatNormalTexture.label": "Texture",
+        "passInfos.0.ENABLE_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Texture Transform"
+        },
+        "passInfos.0.ENABLE_BASE_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Base Texture"
+        },
+        "passInfos.0.baseColorTexture_offset.value": null,
+        "passInfos.0.baseColorTexture_offset.hidden": true,
+        "passInfos.0.baseColorTexture_offset.enabledBy": "ENABLE_BASE_TEXTURE_TRANSFORM",
+        "passInfos.0.baseColorTexture_offset.label": "Offset",
+        "passInfos.0.baseColorTexture_scale.value": null,
+        "passInfos.0.baseColorTexture_scale.hidden": true,
+        "passInfos.0.baseColorTexture_scale.enabledBy": "ENABLE_BASE_TEXTURE_TRANSFORM",
+        "passInfos.0.baseColorTexture_scale.label": "Scale",
+        "passInfos.0.baseColorTexture_rotation.value": null,
+        "passInfos.0.baseColorTexture_rotation.hidden": true,
+        "passInfos.0.baseColorTexture_rotation.enabledBy": "ENABLE_BASE_TEXTURE_TRANSFORM",
+        "passInfos.0.baseColorTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_EMISSIVE_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Emissive Texture"
+        },
+        "passInfos.0.emissiveTexture_offset.value": null,
+        "passInfos.0.emissiveTexture_offset.hidden": true,
+        "passInfos.0.emissiveTexture_offset.enabledBy": "ENABLE_EMISSIVE_TEXTURE_TRANSFORM",
+        "passInfos.0.emissiveTexture_offset.label": "Offset",
+        "passInfos.0.emissiveTexture_scale.value": null,
+        "passInfos.0.emissiveTexture_scale.hidden": true,
+        "passInfos.0.emissiveTexture_scale.enabledBy": "ENABLE_EMISSIVE_TEXTURE_TRANSFORM",
+        "passInfos.0.emissiveTexture_scale.label": "Scale",
+        "passInfos.0.emissiveTexture_rotation.value": null,
+        "passInfos.0.emissiveTexture_rotation.hidden": true,
+        "passInfos.0.emissiveTexture_rotation.enabledBy": "ENABLE_EMISSIVE_TEXTURE_TRANSFORM",
+        "passInfos.0.emissiveTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_NORMAL_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Normal Texture"
+        },
+        "passInfos.0.normalTexture_offset.value": null,
+        "passInfos.0.normalTexture_offset.hidden": true,
+        "passInfos.0.normalTexture_offset.enabledBy": "ENABLE_NORMAL_TEXTURE_TRANSFORM",
+        "passInfos.0.normalTexture_offset.label": "Offset",
+        "passInfos.0.normalTexture_scale.value": null,
+        "passInfos.0.normalTexture_scale.hidden": true,
+        "passInfos.0.normalTexture_scale.enabledBy": "ENABLE_NORMAL_TEXTURE_TRANSFORM",
+        "passInfos.0.normalTexture_scale.label": "Scale",
+        "passInfos.0.normalTexture_rotation.value": null,
+        "passInfos.0.normalTexture_rotation.hidden": true,
+        "passInfos.0.normalTexture_rotation.enabledBy": "ENABLE_NORMAL_TEXTURE_TRANSFORM",
+        "passInfos.0.normalTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_METALLIC_ROUGHNESS_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Metallic Roughness Texture"
+        },
+        "passInfos.0.metallicRoughnessTexture_offset.value": null,
+        "passInfos.0.metallicRoughnessTexture_offset.hidden": true,
+        "passInfos.0.metallicRoughnessTexture_offset.enabledBy": "ENABLE_METALLIC_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.metallicRoughnessTexture_offset.label": "Offset",
+        "passInfos.0.metallicRoughnessTexture_scale.value": null,
+        "passInfos.0.metallicRoughnessTexture_scale.hidden": true,
+        "passInfos.0.metallicRoughnessTexture_scale.enabledBy": "ENABLE_METALLIC_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.metallicRoughnessTexture_scale.label": "Scale",
+        "passInfos.0.metallicRoughnessTexture_rotation.value": null,
+        "passInfos.0.metallicRoughnessTexture_rotation.hidden": true,
+        "passInfos.0.metallicRoughnessTexture_rotation.enabledBy": "ENABLE_METALLIC_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.metallicRoughnessTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_TRANSMISSION_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Transmission Texture"
+        },
+        "passInfos.0.transmissionTexture_offset.value": null,
+        "passInfos.0.transmissionTexture_offset.hidden": true,
+        "passInfos.0.transmissionTexture_offset.enabledBy": "ENABLE_TRANSMISSION_TEXTURE_TRANSFORM",
+        "passInfos.0.transmissionTexture_offset.label": "Offset",
+        "passInfos.0.transmissionTexture_scale.value": null,
+        "passInfos.0.transmissionTexture_scale.hidden": true,
+        "passInfos.0.transmissionTexture_scale.enabledBy": "ENABLE_TRANSMISSION_TEXTURE_TRANSFORM",
+        "passInfos.0.transmissionTexture_scale.label": "Scale",
+        "passInfos.0.transmissionTexture_rotation.value": null,
+        "passInfos.0.transmissionTexture_rotation.hidden": true,
+        "passInfos.0.transmissionTexture_rotation.enabledBy": "ENABLE_TRANSMISSION_TEXTURE_TRANSFORM",
+        "passInfos.0.transmissionTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_SHEEN_COLOR_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Sheen Color Texture"
+        },
+        "passInfos.0.sheenColorTexture_offset.value": null,
+        "passInfos.0.sheenColorTexture_offset.hidden": true,
+        "passInfos.0.sheenColorTexture_offset.enabledBy": "ENABLE_SHEEN_COLOR_TEXTURE_TRANSFORM",
+        "passInfos.0.sheenColorTexture_offset.label": "Offset",
+        "passInfos.0.sheenColorTexture_scale.value": null,
+        "passInfos.0.sheenColorTexture_scale.hidden": true,
+        "passInfos.0.sheenColorTexture_scale.enabledBy": "ENABLE_SHEEN_COLOR_TEXTURE_TRANSFORM",
+        "passInfos.0.sheenColorTexture_scale.label": "Scale",
+        "passInfos.0.sheenColorTexture_rotation.value": null,
+        "passInfos.0.sheenColorTexture_rotation.hidden": true,
+        "passInfos.0.sheenColorTexture_rotation.enabledBy": "ENABLE_SHEEN_COLOR_TEXTURE_TRANSFORM",
+        "passInfos.0.sheenColorTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_SHEEN_ROUGHNESS_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Sheen Roughness Texture"
+        },
+        "passInfos.0.sheenRoughnessTexture_offset.value": null,
+        "passInfos.0.sheenRoughnessTexture_offset.hidden": true,
+        "passInfos.0.sheenRoughnessTexture_offset.enabledBy": "ENABLE_SHEEN_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.sheenRoughnessTexture_offset.label": "Offset",
+        "passInfos.0.sheenRoughnessTexture_scale.value": null,
+        "passInfos.0.sheenRoughnessTexture_scale.hidden": true,
+        "passInfos.0.sheenRoughnessTexture_scale.enabledBy": "ENABLE_SHEEN_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.sheenRoughnessTexture_scale.label": "Scale",
+        "passInfos.0.sheenRoughnessTexture_rotation.value": null,
+        "passInfos.0.sheenRoughnessTexture_rotation.hidden": true,
+        "passInfos.0.sheenRoughnessTexture_rotation.enabledBy": "ENABLE_SHEEN_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.sheenRoughnessTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_CLEARCOAT_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Clearcoat Texture"
+        },
+        "passInfos.0.clearcoatTexture_offset.value": null,
+        "passInfos.0.clearcoatTexture_offset.hidden": true,
+        "passInfos.0.clearcoatTexture_offset.enabledBy": "ENABLE_CLEARCOAT_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatTexture_offset.label": "Offset",
+        "passInfos.0.clearcoatTexture_scale.value": null,
+        "passInfos.0.clearcoatTexture_scale.hidden": true,
+        "passInfos.0.clearcoatTexture_scale.enabledBy": "ENABLE_CLEARCOAT_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatTexture_scale.label": "Scale",
+        "passInfos.0.clearcoatTexture_rotation.value": null,
+        "passInfos.0.clearcoatTexture_rotation.hidden": true,
+        "passInfos.0.clearcoatTexture_rotation.enabledBy": "ENABLE_CLEARCOAT_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_CLEARCOAT_NORMAL_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Clearcoat Normal Texture"
+        },
+        "passInfos.0.clearcoatNormalTexture_offset.value": null,
+        "passInfos.0.clearcoatNormalTexture_offset.hidden": true,
+        "passInfos.0.clearcoatNormalTexture_offset.enabledBy": "ENABLE_CLEARCOAT_NORMAL_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatNormalTexture_offset.label": "Offset",
+        "passInfos.0.clearcoatNormalTexture_scale.value": null,
+        "passInfos.0.clearcoatNormalTexture_scale.hidden": true,
+        "passInfos.0.clearcoatNormalTexture_scale.enabledBy": "ENABLE_CLEARCOAT_NORMAL_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatNormalTexture_scale.label": "Scale",
+        "passInfos.0.clearcoatNormalTexture_rotation.value": null,
+        "passInfos.0.clearcoatNormalTexture_rotation.hidden": true,
+        "passInfos.0.clearcoatNormalTexture_rotation.enabledBy": "ENABLE_CLEARCOAT_NORMAL_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatNormalTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_CLEARCOAT_ROUGHNESS_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Clearcoat Roughness Texture"
+        },
+        "passInfos.0.clearcoatRoughnessTexture_offset.value": null,
+        "passInfos.0.clearcoatRoughnessTexture_offset.hidden": true,
+        "passInfos.0.clearcoatRoughnessTexture_offset.enabledBy": "ENABLE_CLEARCOAT_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatRoughnessTexture_offset.label": "Offset",
+        "passInfos.0.clearcoatRoughnessTexture_scale.value": null,
+        "passInfos.0.clearcoatRoughnessTexture_scale.hidden": true,
+        "passInfos.0.clearcoatRoughnessTexture_scale.enabledBy": "ENABLE_CLEARCOAT_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatRoughnessTexture_scale.label": "Scale",
+        "passInfos.0.clearcoatRoughnessTexture_rotation.value": null,
+        "passInfos.0.clearcoatRoughnessTexture_rotation.hidden": true,
+        "passInfos.0.clearcoatRoughnessTexture_rotation.enabledBy": "ENABLE_CLEARCOAT_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatRoughnessTexture_rotation.label": "Rotation",
+        "passInfos.0.alphaTestThreshold.value": null,
+        "passInfos.0.alphaTestThreshold.hidden": true,
+        "passInfos.0.alphaTestThreshold.enabledBy": "ENABLE_CLEARCOAT_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.alphaTestThreshold.label": "Alpha Test Threshold",
+        "passInfos.0.alphaTestThreshold.min": 0,
+        "passInfos.0.alphaTestThreshold.max": 1,
+        "passInfos.0.Port_Albedo_N405": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "passInfos.0.Port_Emissive_N405": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "passInfos.0.Port_Metallic_N405": 0,
+        "passInfos.0.Port_Opacity_N405": 0,
+        "passInfos.0.Port_SpecularAO_N036": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "passInfos.0.Port_SpecularAO_N405": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "passInfos.0.PreviewEnabled": 0,
+        "passInfos.0.depthWrite": true,
+        "passInfos.0.depthTest": true,
+        "passInfos.0.depthFunction": {
+          "value": "LessEqual",
+          "type": "enum",
+          "enumType": "Editor.Assets.DepthFunction",
+          "options": [
+            "Never",
+            "Less",
+            "Equal",
+            "LessEqual",
+            "Greater",
+            "NotEqual",
+            "GreaterEqual",
+            "Always"
+          ]
+        },
+        "passInfos.0.twoSided": false,
+        "passInfos.0.cullMode": {
+          "value": "Back",
+          "type": "enum",
+          "enumType": "Editor.Assets.CullMode",
+          "options": [
+            "Front",
+            "Back",
+            "FrontAndBack"
+          ]
+        },
+        "passInfos.0.blendMode": {
+          "value": "Disabled",
+          "type": "enum",
+          "enumType": "Editor.Assets.BlendMode",
+          "options": [
+            "Disabled",
+            "Normal",
+            "Multiply",
+            "MultiplyLegacy",
+            "Add",
+            "AddLegacy",
+            "PremultipliedAlpha",
+            "Glass",
+            "ColoredGlass",
+            "AlphaTest",
+            "AlphaToCoverage",
+            "Screen",
+            "Min",
+            "Max",
+            "PremultipliedAlphaAuto",
+            "Custom",
+            "Darken",
+            "ColorBurn",
+            "Lighten",
+            "ColorDodge",
+            "Overlay",
+            "SoftLight",
+            "HardLight",
+            "VividLight",
+            "LinearLight",
+            "PinLight",
+            "HardMix",
+            "Diff",
+            "Exclusion",
+            "Subtract",
+            "Hue",
+            "Saturation",
+            "Color",
+            "Luminosity",
+            "Average",
+            "Negation",
+            "HardReflect",
+            "HardGlow",
+            "HardPhoenix",
+            "Realistic",
+            "Division",
+            "Bright",
+            "Forgray",
+            "NotBright",
+            "Intense"
+          ]
+        },
+        "passInfos.0.polygonOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "passInfos.0.frustumCulling": {
+          "value": "Auto",
+          "type": "enum",
+          "enumType": "Editor.Assets.FrustumCullMode",
+          "options": [
+            "Auto",
+            "Extend"
+          ]
+        },
+        "passInfos.0.instanceCount": 1,
+        "passInfos.0.id": "8a3c71dc-b49d-4d3d-a0ba-ce4af3182bba",
+        "passInfos.0.type": "PassInfo",
+        "name": "HologramEdge",
+        "fileMeta.id": "10ad925f-ebf4-4c54-9743-ca08e358ca87",
+        "id": "ec0409ed-0c76-4e60-bcf6-c0b8b8c322bd",
         "type": "Material"
       }
     }

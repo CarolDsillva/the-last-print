@@ -31,9 +31,10 @@
   ScriptInputsHidden:
     assistantWidthCm: false
     assistantYCm: false
-    buttonCm: false
     columnOffsetCm: false
+    gapCm: false
     glassColor: false
+    rowCm: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -46,18 +47,20 @@
     - columnOffsetCm: !<Vec2> {x: 15.000000, y: 1.000000}
       assistantYCm: !<float> 10.000000
       assistantWidthCm: !<float> 30.000000
-      buttonCm: !<Vec2> {x: 7.500000, y: 2.600000}
+      rowCm: !<Vec2> {x: 8.600000, y: 2.500000}
+      gapCm: 0.600000
       glassColor: !<Vec4> {x: 0.750000, y: 0.920000, z: 1.000000, w: 0.120000}
   ScriptTypes:
     -
       {}
   InputLines:
-    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">Fit UI – assistant line, size badge, True size, Home</span>"}'
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">Fit UI – assistant line, size badge, True size, Clear, Home</span>"}'
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"Settings"}'
-    - '// @input vec2 columnOffsetCm = {15,1} {"hint":"Where the side column sits, relative to this object (cm)"}'
-    - '// @input float assistantYCm = 10 {"hint":"Height of the assistant line above this object (cm)", "widget":"slider", "min":2, "max":20, "step":0.5}'
-    - '// @input float assistantWidthCm = 30 {"hint":"Assistant line width (cm)", "widget":"slider", "min":16, "max":50, "step":1}'
-    - '// @input vec2 buttonCm = {7.5,2.6} {"hint":"Side-column button width x height (cm)"}'
-    - '// @input vec4 glassColor = "{0.75, 0.92, 1, 0.12}" {"hint":"Badge glass fill (light, low opacity)", "widget":"color"}'
+    - '// @input vec2 columnOffsetCm = {12.5,2} {"hint":"Where the glass column sits, relative to this object (cm)"}'
+    - '// @input float assistantYCm = -13 {"hint":"Height of the assistant line relative to this object (cm)", "widget":"slider", "min":-20, "max":20, "step":0.5}'
+    - '// @input float assistantWidthCm = 28 {"hint":"Assistant line width (cm)", "widget":"slider", "min":16, "max":50, "step":1}'
+    - '// @input vec2 rowCm = {8.6,2.5} {"hint":"Width x height of every row in the column (cm)"}'
+    - '// @input float gapCm = 0.6 {"hint":"Gap between rows and the glass padding (cm)", "widget":"slider", "min":0.2, "max":1.5, "step":0.05}'
+    - '// @input vec4 glassColor = "{0.75, 0.92, 1, 0.12}" {"hint":"Glass fill (light, low opacity)", "widget":"color"}'
     - '// @ui {"widget":"group_end"}'

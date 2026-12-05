@@ -3,6 +3,7 @@
 //   glass cards side by side, each a UIKit Button (Rectangle) that glows softly on hover and press,
 //   with its model floating and slowly turning above it, a title and one line:
 //   Preview & Fit (the perfume shelf) and Support Removal Guide (the Support Test part + supports).
+//   Cards glow and lift slightly (1.03) on hover. A small footer says what is a stand-in.
 //   Everything eases and fades in over about 300 ms each time the screen opens.
 // Emits: onOpenFit, onOpenGuide.
 // Must not: switch modes itself (LastPrintApp does) or hold any state beyond its own animation.
@@ -19,7 +20,7 @@ const LOG = '[LastPrint] home:';
 const rgba = (c: vec4): RGBA => [c.r, c.g, c.b, 1];
 const pm = (c: vec4, a: number): vec4 => new vec4(c.r * a, c.g * a, c.b * a, a);
 
-type Card = { root: SceneObject; spin: SceneObject; title: Text; line: Text; fades: { set: (a: number) => void }[] };
+type Card = { root: SceneObject; spin: SceneObject; title: Text; line: Text; fades: { set: (a: number) => void }[]; lift: number; hover: boolean };
 
 @component
 export class LastPrintHomeUI extends BaseScriptComponent {
@@ -78,6 +79,7 @@ export class LastPrintHomeUI extends BaseScriptComponent {
   private title!: Text;
   private subtitle!: Text;
   private cards: Card[] = [];
+  private footer!: Text;
   private shelfMat: Material | null = null;
 
   onAwake(): void {
@@ -100,6 +102,10 @@ export class LastPrintHomeUI extends BaseScriptComponent {
     subObj.getTransform().setLocalPosition(new vec3(0, 10.9, 0));
     this.subtitle = makeLabel(subObj, 'HomeSubtitle', 30, 1.8, this.softTextColor, 'center', 48);
     this.subtitle.text = 'Your 3D printing assistant.';
+    const footObj = createChildSceneObjectWithParentLayer('HomeFooterLine', root);
+    footObj.getTransform().setLocalPosition(new vec3(0, -2 - this.cardSizeCm.y / 2 - 2.2, 0));
+    this.footer = makeLabel(footObj, 'HomeFooter', 34, 1.3, this.softTextColor, 'center', 30);
+    this.footer.text = 'Stand-ins in preview · the real version recognises your print with the camera.';
 
     const w = this.cardSizeCm.x;
     const dx = (w + this.cardGapCm) / 2;
@@ -123,9 +129,11 @@ export class LastPrintHomeUI extends BaseScriptComponent {
     b.size = new vec3(w, h, 1);
     b.initialize();
     const g = this.glassColor;
-    const tint: ButtonTint = { idle: pm(g, 0.13), hover: pm(g, 0.26), pressed: pm(g, 0.4), inactive: pm(g, 0.1) };
+    const tint: ButtonTint = { idle: pm(g, 0.13), hover: pm(g, 0.3), pressed: pm(g, 0.42), inactive: pm(g, 0.1) };
     tintButton(b, tint);
     b.onTriggerUp.add(() => { print(`${LOG} tap ${name}`); onTap(); });
+    b.onHoverEnter.add(() => { const c = this.cards.find(k => k.root === root); if (c) c.hover = true; });
+    b.onHoverExit.add(() => { const c = this.cards.find(k => k.root === root); if (c) c.hover = false; });
 
     const titleObj = createChildSceneObjectWithParentLayer(name + 'TitleLine', root);
     titleObj.getTransform().setLocalPosition(new vec3(0, 1.1, 0.6));
@@ -138,10 +146,10 @@ export class LastPrintHomeUI extends BaseScriptComponent {
 
     // the model floats just above the card and slowly turns
     const spin = createChildSceneObjectWithParentLayer(name + 'Model', root);
-    spin.getTransform().setLocalPosition(new vec3(0, h / 2 + 3, 1));
+    spin.getTransform().setLocalPosition(new vec3(0, h / 2 + 4.2, 1));
     spin.getTransform().setLocalRotation(quat.fromEulerAngles(0.15, 0, 0));
     const fades = model(spin);
-    return { root, spin, title, line, fades };
+    return { root, spin, title, line, fades, lift: 1, hover: false };
   }
 
   /** The perfume shelf, about 10 cm wide on the card. */
@@ -195,12 +203,12 @@ export class LastPrintHomeUI extends BaseScriptComponent {
       this.subtitle.textFill.color = new vec4(sc.r, sc.g, sc.b, a);
       this.cards.forEach((c, i) => {
         const kk = Math.max(0, Math.min(1, k * 1.25 - i * 0.12));
-        const s = lerp(0.88, 1, kk);
-        c.root.getTransform().setLocalScale(new vec3(s, s, s));
+        c.root.getTransform().setLocalScale(new vec3(1, 1, 1).uniformScale(lerp(0.88, 1, kk) * c.lift));
         c.title.textFill.color = new vec4(1, 1, 1, kk);
         c.line.textFill.color = new vec4(sc.r, sc.g, sc.b, kk);
         for (const f of c.fades) f.set(kk);
       });
+      this.footer.textFill.color = new vec4(sc.r, sc.g, sc.b, 0.8 * a);
     };
     this.tween.run('in', this.fadeMs, set);
   }
@@ -208,12 +216,19 @@ export class LastPrintHomeUI extends BaseScriptComponent {
   private update(): void {
     this.tween.update();
     const t = getTime();
+    const dt = Math.min(0.1, getDeltaTime());
     this.cards.forEach((c, i) => {
+      // hover lift: ease toward 1.03 (the glass glow itself comes from the button's hover tint)
+      const target = c.hover ? 1.03 : 1;
+      if (Math.abs(c.lift - target) > 1e-4) {
+        c.lift += (target - c.lift) * (1 - Math.exp(-14 * dt));
+        if (!this.tween.isRunning('in')) c.root.getTransform().setLocalScale(new vec3(c.lift, c.lift, c.lift));
+      }
       const yaw = (t * this.spinDegPerSec * Math.PI) / 180 + i * 1.3;
       const tilt = quat.fromEulerAngles(0.15, 0, 0);
       c.spin.getTransform().setLocalRotation(tilt.multiply(quat.angleAxis(yaw, vec3.up())));
       const h = this.cardSizeCm.y;
-      c.spin.getTransform().setLocalPosition(new vec3(0, h / 2 + 3 + 0.25 * Math.sin(t * 1.6 + i), 1));
+      c.spin.getTransform().setLocalPosition(new vec3(0, h / 2 + 4.2 + 0.25 * Math.sin(t * 1.6 + i), 1));
     });
   }
 }

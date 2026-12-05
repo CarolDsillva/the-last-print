@@ -71,3 +71,24 @@ export function drawMiniTrunks(): (g: Geo, c: RGBA) => void {
 export function drawMiniTips(): (g: Geo, c: RGBA) => void {
   return (g, c) => { for (const s of treeShapes()) drawTreeTips(s)(g, c); };
 }
+
+/** A thin elliptical ring lying flat (XZ plane), x radius rx, z radius rz: the turntable ring. */
+export function drawFlatRing(rx: number, rz: number, thicknessCm: number, seg = 72): (g: Geo, c: RGBA) => void {
+  return (g, c) => {
+    for (let k = 0; k < seg; k++) {
+      const a0 = (k / seg) * Math.PI * 2;
+      const a1 = ((k + 1) / seg) * Math.PI * 2;
+      g.cylinder([Math.cos(a0) * rx, 0, Math.sin(a0) * rz], [Math.cos(a1) * rx, 0, Math.sin(a1) * rz], thicknessCm / 2, 6, c);
+    }
+  };
+}
+
+/** A unit disc lying flat (radius 1, 1 mm thick); scale it per axis for an ellipse. */
+export function drawUnitDisc(): (g: Geo, c: RGBA) => void {
+  return (g, c) => g.cylinder([0, 0, 0], [0, 0.01, 0], 1, 48, c);
+}
+
+/** A box from min to max corner (cm). */
+export function drawBox(x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): (g: Geo, c: RGBA) => void {
+  return (g, c) => g.boxMinMax(x0, y0, z0, x1, y1, z1, c);
+}

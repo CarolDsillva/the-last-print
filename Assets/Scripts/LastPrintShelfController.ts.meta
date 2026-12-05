@@ -33,12 +33,13 @@
     degPerCm: false
     desk: false
     deskColor: false
-    deskSizeCm: false
+    edgeColor: false
     handleColor: false
     printColor: false
-    ringPadCm: false
+    ringScale: false
+    shelfEdges: false
     shelfMesh: false
-    smoothing: false
+    startYawDeg: false
     trueSizeMs: false
     zoomPerCm: false
   ScriptTypesHidden:
@@ -51,15 +52,16 @@
     []
   DefaultScriptInputs:
     - shelfMesh: !<reference.RenderMesh> 00000000-0000-0000-0000-000000000000
+      shelfEdges: !<reference.RenderMesh> 00000000-0000-0000-0000-000000000000
       desk: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       printColor: !<Vec4> {x: 0.700000, y: 0.930000, z: 1.000000, w: 0.600000}
+      edgeColor: !<Vec4> {x: 0.900000, y: 1.000000, z: 1.000000, w: 1.000000}
       handleColor: !<Vec4> {x: 0.300000, y: 0.850000, z: 1.000000, w: 0.850000}
       deskColor: !<Vec4> {x: 0.850000, y: 0.930000, z: 1.000000, w: 0.160000}
-      deskSizeCm: !<Vec3> {x: 40.000000, y: 0.600000, z: 22.000000}
-      ringPadCm: 2.200000
+      startYawDeg: !<float> 28.000000
+      ringScale: 1.300000
       degPerCm: !<float> 6.000000
       zoomPerCm: 0.090000
-      smoothing: !<float> 12.000000
       trueSizeMs: !<float> 450.000000
       debugColliders: false
   ScriptTypes:
@@ -70,21 +72,22 @@
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"References"}'
     - '// @input Asset.RenderMesh shelfMesh {"hint":"The model mesh (Assets/Prints/perfume-shelf.glb > PerfumeShelf)"}'
+    - '// @input Asset.RenderMesh shelfEdges {"hint":"Its sharp-edge outline (Assets/Prints/perfume-shelf-edges.glb, from tools/stlEdgesToGlb.mjs)"}'
     - '// @input SceneObject desk {"hint":"Desk stand-in: its position is the top of the surface the model settles on"}'
     - '// @ui {"widget":"group_end"}'
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"Look"}'
-    - '// @input vec4 printColor = "{0.7, 0.93, 1, 0.6}" {"hint":"Hologram colour of the model (slightly translucent)", "widget":"color"}'
-    - '// @input vec4 handleColor = "{0.3, 0.85, 1, 0.85}" {"hint":"Rotation ring and zoom handle", "widget":"color"}'
-    - '// @input vec4 deskColor = "{0.85, 0.93, 1, 0.16}" {"hint":"Desk stand-in", "widget":"color"}'
-    - '// @input vec3 deskSizeCm = {40,0.6,22} {"hint":"Desk stand-in size: width, thickness, depth (cm)"}'
-    - '// @input float ringPadCm = 2.2 {"hint":"Space between the model and the ring (cm)", "widget":"slider", "min":0.5, "max":6, "step":0.1}'
+    - '// @input vec4 printColor = "{0.78, 0.97, 1, 0.62}" {"hint":"Hologram body colour (translucent)", "widget":"color"}'
+    - '// @input vec4 edgeColor = "{0.9, 1, 1, 1}" {"hint":"Edge outline colour", "widget":"color"}'
+    - '// @input vec4 handleColor = "{0.3, 0.85, 1, 0.8}" {"hint":"Turntable ring and zoom knob (hover makes them brighter)", "widget":"color"}'
+    - '// @input vec4 deskColor = "{0.85, 0.93, 1, 0.32}" {"hint":"Desk stand-in", "widget":"color"}'
+    - '// @input float startYawDeg = 28 {"hint":"Turn at the start (degrees about up) so the lip, floor and back panel read", "widget":"slider", "min":-60, "max":60, "step":1}'
     - '// @ui {"widget":"group_end"}'
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"Handling"}'
-    - '// @input float degPerCm = 6 {"hint":"Ring: degrees of turn per cm the hand moves", "widget":"slider", "min":1, "max":20, "step":0.5}'
-    - '// @input float zoomPerCm = 0.15 {"hint":"Zoom handle: zoom grows by e^(k x cm moved)", "widget":"slider", "min":0.02, "max":0.3, "step":0.01}'
-    - '// @input float smoothing = 12 {"hint":"Smoothing of ring / handle motion (higher = snappier)", "widget":"slider", "min":2, "max":30, "step":1}'
+    - '// @input float ringScale = 1.3 {"hint":"Ring size relative to the model footprint", "widget":"slider", "min":1.05, "max":2, "step":0.05}'
+    - '// @input float degPerCm = 9 {"hint":"Ring: degrees of turn per cm the hand moves", "widget":"slider", "min":1, "max":20, "step":0.5}'
+    - '// @input float zoomPerCm = 0.15 {"hint":"Zoom knob: zoom grows by e^(k x cm moved)", "widget":"slider", "min":0.02, "max":0.3, "step":0.01}'
     - '// @input float trueSizeMs = 450 {"hint":"True size: ease-back duration (ms)", "widget":"slider", "min":150, "max":1500, "step":50}'
     - '// @ui {"widget":"group_end"}'
     - '// @ui {"widget":"separator"}'

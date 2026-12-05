@@ -139,6 +139,11 @@ export class LastPrintMeasureController extends BaseScriptComponent {
     return { left: t.multiplyPoint(new vec3(-half, y, z)), right: t.multiplyPoint(new vec3(half, y, z)) };
   }
 
+  /** World point on the spot's floor (top of the small shelf), centred, at the wall board's face. */
+  spotFloorWorld(): vec3 {
+    return this.getTransform().getWorldTransform().multiplyPoint(new vec3(0, this.layout.shelfTopY, 0));
+  }
+
   /** Places a measure point at a world position (what a pinch on the panel does). */
   placePoint(world: vec3): void {
     const p = this.snap(world, this.pending ? this.pending.pos : null);

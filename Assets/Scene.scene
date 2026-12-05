@@ -223,7 +223,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -5.000000, y: -19.000000, z: -80.000000}
+    Position: {x: -5.000000, y: -20.000000, z: -60.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -239,11 +239,10 @@
   ScriptAsset: !<reference> 8029d668-8cbe-463e-bb47-d7c18fa46ddd
   ScriptInputsDefault:
     printColor: true
+    edgeColor: true
     handleColor: true
-    deskSizeCm: true
-    ringPadCm: true
-    degPerCm: true
-    smoothing: true
+    startYawDeg: true
+    ringScale: true
     trueSizeMs: true
     debugColliders: true
   ScriptTypesDefault:
@@ -251,15 +250,16 @@
   ScriptInputs:
     "":
       shelfMesh: !<reference.RenderMesh> 0de06d99-b37c-4cc4-bea9-148e485f5d77
+      shelfEdges: !<reference.RenderMesh> d32ae49d-9b4a-46d3-a97f-2cfcc23f7301
       desk: !<reference.SceneObject> 06cb9dd6-8b14-469f-8831-edf1de783845
       printColor: !<Vec4> {x: 0.700000, y: 0.930000, z: 1.000000, w: 0.600000}
+      edgeColor: !<Vec4> {x: 0.900000, y: 1.000000, z: 1.000000, w: 1.000000}
       handleColor: !<Vec4> {x: 0.300000, y: 0.850000, z: 1.000000, w: 0.850000}
       deskColor: !<Vec4> {x: 0.850000, y: 0.930000, z: 1.000000, w: 0.320000}
-      deskSizeCm: !<Vec3> {x: 40.000000, y: 0.600000, z: 22.000000}
-      ringPadCm: 2.200000
-      degPerCm: !<float> 6.000000
+      startYawDeg: !<float> 28.000000
+      ringScale: 1.300000
+      degPerCm: !<float> 9.000000
       zoomPerCm: 0.150000
-      smoothing: !<float> 12.000000
       trueSizeMs: !<float> 450.000000
       debugColliders: false
   ScriptTypes:
@@ -272,7 +272,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -5.000000, y: -15.000000, z: -80.000000}
+    Position: {x: -6.000000, y: -16.000000, z: -60.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -336,16 +336,18 @@
   Enabled: true
   ScriptAsset: !<reference> 3f6577a9-485c-4cdb-b714-723c6dfc3910
   ScriptInputsDefault:
-    buttonCm: true
+    rowCm: true
+    gapCm: true
     glassColor: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      columnOffsetCm: !<Vec2> {x: 14.500000, y: 1.000000}
-      assistantYCm: !<float> -12.000000
-      assistantWidthCm: !<float> 40.000000
-      buttonCm: !<Vec2> {x: 7.500000, y: 2.600000}
+      columnOffsetCm: !<Vec2> {x: 12.500000, y: -3.000000}
+      assistantYCm: !<float> -13.000000
+      assistantWidthCm: !<float> 28.000000
+      rowCm: !<Vec2> {x: 8.600000, y: 2.500000}
+      gapCm: 0.600000
       glassColor: !<Vec4> {x: 0.750000, y: 0.920000, z: 1.000000, w: 0.120000}
   ScriptTypes:
     "":
@@ -379,7 +381,7 @@
     "":
       caption: Niche A · 170.0 mm
       labelOffsetCm: 2.200000
-      labelWidthCm: !<float> 22.000000
+      labelWidthCm: !<float> 19.000000
       namePrefix: FitA
   ScriptTypes:
     "":
@@ -753,8 +755,8 @@
   ScriptInputs:
     "":
       gapMm: !<float> 170.000000
-      panelWidthCm: !<float> 23.000000
-      panelHeightCm: !<float> 16.000000
+      panelWidthCm: !<float> 21.000000
+      panelHeightCm: !<float> 13.000000
       snapRadiusCm: 1.500000
       namePrefix: FitA
       panelColor: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.180000}
@@ -857,7 +859,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: -14.000000, z: -80.000000}
+    Position: {x: 0.000000, y: -14.000000, z: -60.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -1171,7 +1173,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: -13.000000, y: 6.000000, z: -115.000000}
+    Position: {x: -11.400000, y: -5.000000, z: -70.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
@@ -1208,7 +1210,7 @@
     "":
       caption: Niche B · 185.0 mm
       labelOffsetCm: 2.200000
-      labelWidthCm: !<float> 22.000000
+      labelWidthCm: !<float> 19.000000
       namePrefix: FitB
   ScriptTypes:
     "":
@@ -1257,8 +1259,8 @@
   ScriptInputs:
     "":
       gapMm: !<float> 185.000000
-      panelWidthCm: !<float> 23.000000
-      panelHeightCm: !<float> 16.000000
+      panelWidthCm: !<float> 21.000000
+      panelHeightCm: !<float> 13.000000
       snapRadiusCm: 1.500000
       namePrefix: FitB
       panelColor: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.180000}
@@ -1277,7 +1279,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 13.000000, y: 6.000000, z: -115.000000}
+    Position: {x: 9.400000, y: -5.000000, z: -70.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
