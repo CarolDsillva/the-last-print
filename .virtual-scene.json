@@ -1381,15 +1381,8 @@
               "isScriptInput": true,
               "value": 25,
               "type": "float",
-              "uiInfo": "{\"hint\":\"Width of the shelf gap between the two uprights, in mm (the spot being checked)\", \"widget\":\"slider\", \"min\":20, \"max\":150, \"step\":0.5}",
+              "uiInfo": "{\"hint\":\"Width of the shelf gap between the two uprights, in mm (the spot being checked)\", \"widget\":\"slider\", \"min\":20, \"max\":300, \"step\":0.5}",
               "defaultValue": "25"
-            },
-            "panelWidthCm": {
-              "isScriptInput": true,
-              "value": 24,
-              "type": "float",
-              "uiInfo": "{\"hint\":\"Panel width (cm)\", \"widget\":\"slider\", \"min\":20, \"max\":80, \"step\":1}",
-              "defaultValue": "50"
             },
             "maxPinned": {
               "isScriptInput": true,
@@ -1405,12 +1398,11 @@
               "uiInfo": "{\"hint\":\"Measure dots, line and spot-edge marks\", \"widget\":\"color\"}",
               "defaultValue": "{0.45, 0.9, 1, 1}"
             },
-            "panelColor": {
+            "namePrefix": {
               "isScriptInput": true,
-              "value": "{x: 1, y: 1, z: 1, w: 0.18}",
-              "type": "vec4",
-              "uiInfo": "{\"hint\":\"Panel board colour (light, low opacity on the additive display)\", \"widget\":\"color\"}",
-              "defaultValue": "{1, 1, 1, 0.18}"
+              "value": "",
+              "type": "string",
+              "uiInfo": "{\"hint\":\"Prefix for the pinch-target names (keeps them unique when there is more than one wall panel)\"}"
             },
             "panelHeightCm": {
               "isScriptInput": true,
@@ -1418,6 +1410,20 @@
               "type": "float",
               "uiInfo": "{\"hint\":\"Panel height (cm)\", \"widget\":\"slider\", \"min\":20, \"max\":60, \"step\":1}",
               "defaultValue": "40"
+            },
+            "panelColor": {
+              "isScriptInput": true,
+              "value": "{x: 1, y: 1, z: 1, w: 0.18}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Panel board colour (light, low opacity on the additive display)\", \"widget\":\"color\"}",
+              "defaultValue": "{1, 1, 1, 0.18}"
+            },
+            "panelWidthCm": {
+              "isScriptInput": true,
+              "value": 24,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Panel width (cm)\", \"widget\":\"slider\", \"min\":20, \"max\":80, \"step\":1}",
+              "defaultValue": "50"
             },
             "shelfColor": {
               "isScriptInput": true,
@@ -1432,11 +1438,12 @@
             "inputNames.2": "gapMm",
             "inputNames.3": "maxPinned",
             "inputNames.4": "measureColor",
-            "inputNames.5": "panelColor",
-            "inputNames.6": "panelHeightCm",
-            "inputNames.7": "panelWidthCm",
-            "inputNames.8": "shelfColor",
-            "inputNames.9": "snapRadiusCm",
+            "inputNames.5": "namePrefix",
+            "inputNames.6": "panelColor",
+            "inputNames.7": "panelHeightCm",
+            "inputNames.8": "panelWidthCm",
+            "inputNames.9": "shelfColor",
+            "inputNames.10": "snapRadiusCm",
             "name": "LastPrintMeasureController",
             "enabled": true,
             "sceneObject": "@sceneObject:WallPanel",
@@ -1485,6 +1492,12 @@
               "uiInfo": "{\"hint\":\"Caption under the wall panel\"}",
               "defaultValue": "Stand-in for your wall spot · gap 25.0 mm"
             },
+            "namePrefix": {
+              "isScriptInput": true,
+              "value": "",
+              "type": "string",
+              "uiInfo": "{\"hint\":\"Prefix for the label names (keeps them unique when there is more than one wall panel)\"}"
+            },
             "labelOffsetCm": {
               "isScriptInput": true,
               "value": 2.200000047683716,
@@ -1503,6 +1516,7 @@
             "inputNames.0": "caption",
             "inputNames.1": "labelOffsetCm",
             "inputNames.2": "labelWidthCm",
+            "inputNames.3": "namePrefix",
             "name": "LastPrintMeasureUI",
             "enabled": true,
             "sceneObject": "@sceneObject:MeasureLabels",
@@ -1941,6 +1955,972 @@
             "isPrefabInstanceRoot": false,
             "hasPrefabChanges": false,
             "id": "f0b51808-08c2-4950-81a1-3eba3e314529",
+            "type": "ScriptComponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "3e20d6ac-2d8c-4a56-b6dd-951fe7970ad8",
+      "name": "Home",
+      "enabled": true,
+      "parentId": null,
+      "transform": {
+        "position": [
+          0,
+          -12,
+          -60
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "layers": 1,
+      "components": [
+        {
+          "id": "89d92cae-3cc5-4440-9a2f-63a786519f6e",
+          "type": "ScriptComponent",
+          "name": "LastPrintHomeUI",
+          "enabled": true,
+          "properties": {
+            "softTextColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.88, y: 0.96, z: 1, w: 1}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Subtitle and card line colour\", \"widget\":\"color\"}",
+              "defaultValue": "{0.88, 0.96, 1, 1}"
+            },
+            "cardGapCm": {
+              "isScriptInput": true,
+              "value": 3,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Gap between the two cards (cm)\", \"widget\":\"slider\", \"min\":1, \"max\":10, \"step\":0.5}",
+              "defaultValue": "3"
+            },
+            "shelfMesh": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "0de06d99-b37c-4cc4-bea9-148e485f5d77",
+                "name": "PerfumeShelf"
+              },
+              "type": "Asset.RenderMesh",
+              "uiInfo": "{\"hint\":\"The perfume-shelf mesh for the Preview & Fit card\"}"
+            },
+            "cardSizeCm": {
+              "isScriptInput": true,
+              "value": "{x: 14, y: 8.5}",
+              "type": "vec2",
+              "uiInfo": "{\"hint\":\"Card width x height (cm)\"}",
+              "defaultValue": "{14,7}"
+            },
+            "spinDegPerSec": {
+              "isScriptInput": true,
+              "value": 22,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Model turn speed (degrees per second)\", \"widget\":\"slider\", \"min\":0, \"max\":90, \"step\":1}",
+              "defaultValue": "22"
+            },
+            "fadeMs": {
+              "isScriptInput": true,
+              "value": 300,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Fade-in duration (ms)\", \"widget\":\"slider\", \"min\":100, \"max\":1000, \"step\":50}",
+              "defaultValue": "300"
+            },
+            "glassColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.75, y: 0.92, z: 1, w: 1}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Glass tint of the cards (premultiplied by the opacities below)\", \"widget\":\"color\"}",
+              "defaultValue": "{0.75, 0.92, 1, 1}"
+            },
+            "modelColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.7, y: 0.93, z: 1, w: 0.6}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Hologram colour of the models\", \"widget\":\"color\"}",
+              "defaultValue": "{0.7, 0.93, 1, 0.6}"
+            },
+            "scriptAsset": "@asset:Scripts/LastPrintHomeUI.ts",
+            "inputNames.0": "cardGapCm",
+            "inputNames.1": "cardSizeCm",
+            "inputNames.2": "fadeMs",
+            "inputNames.3": "glassColor",
+            "inputNames.4": "modelColor",
+            "inputNames.5": "shelfMesh",
+            "inputNames.6": "softTextColor",
+            "inputNames.7": "spinDegPerSec",
+            "name": "LastPrintHomeUI",
+            "enabled": true,
+            "sceneObject": "@sceneObject:Home",
+            "isPrefabInstanceRoot": false,
+            "hasPrefabChanges": false,
+            "id": "89d92cae-3cc5-4440-9a2f-63a786519f6e",
+            "type": "ScriptComponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "3489e2b1-e6e0-4fa5-9077-b6db8988c25a",
+      "name": "PreviewFit",
+      "enabled": true,
+      "parentId": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "layers": 1,
+      "components": [
+        {
+          "id": "974ac986-4912-4eff-af25-611c0918f593",
+          "type": "ScriptComponent",
+          "name": "LastPrintFitMain",
+          "enabled": true,
+          "properties": {
+            "sfxVolume": {
+              "isScriptInput": true,
+              "value": 0.699999988079071,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Sound cue volume (0 = silent)\", \"widget\":\"slider\", \"min\":0, \"max\":1, \"step\":0.05}",
+              "defaultValue": "0.7"
+            },
+            "nicheALabels": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "331baa82-6567-4a71-abaf-8b50fb8bd67a",
+                "name": "LastPrintMeasureUI"
+              },
+              "type": "AssignableType_4",
+              "uiInfo": "{\"hint\":\"Labels for niche A\"}"
+            },
+            "fitUI": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "1f6c5c0b-3b1a-4505-a065-1496dd3a85d2",
+                "name": "LastPrintFitUI"
+              },
+              "type": "AssignableType_2",
+              "uiInfo": "{\"hint\":\"Badge, True size, Home\"}"
+            },
+            "nicheA": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "84c1b6ab-379e-41bd-9857-ac5de36e1201",
+                "name": "LastPrintMeasureController"
+              },
+              "type": "AssignableType_3",
+              "uiInfo": "{\"hint\":\"Wall niche A (a little too narrow)\"}"
+            },
+            "nicheB": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "e80a4e9e-fc93-46ac-b93f-0a8be70cd47a",
+                "name": "LastPrintMeasureController"
+              },
+              "type": "AssignableType_5",
+              "uiInfo": "{\"hint\":\"Wall niche B (fits)\"}"
+            },
+            "nicheBLabels": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "e1bcc50b-aced-44e7-ba42-c4a9ac8e80d6",
+                "name": "LastPrintMeasureUI"
+              },
+              "type": "AssignableType_6",
+              "uiInfo": "{\"hint\":\"Labels for niche B\"}"
+            },
+            "pressSettleSecs": {
+              "isScriptInput": true,
+              "value": 0.6000000238418579,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Ignore a second press this soon after the last one (s)\", \"widget\":\"slider\", \"min\":0, \"max\":1.5, \"step\":0.05}",
+              "defaultValue": "0.6"
+            },
+            "shelf": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "0fdd1420-ad19-4a68-ba6e-5a1c562ffd15",
+                "name": "LastPrintShelfController"
+              },
+              "type": "AssignableType_1",
+              "uiInfo": "{\"hint\":\"The model and its handles\"}"
+            },
+            "scriptAsset": "@asset:Scripts/LastPrintFitMain.ts",
+            "inputNames.0": "fitUI",
+            "inputNames.1": "nicheA",
+            "inputNames.2": "nicheALabels",
+            "inputNames.3": "nicheB",
+            "inputNames.4": "nicheBLabels",
+            "inputNames.5": "pressSettleSecs",
+            "inputNames.6": "sfxVolume",
+            "inputNames.7": "shelf",
+            "name": "LastPrintFitMain",
+            "enabled": true,
+            "sceneObject": "@sceneObject:PreviewFit",
+            "isPrefabInstanceRoot": false,
+            "hasPrefabChanges": false,
+            "id": "974ac986-4912-4eff-af25-611c0918f593",
+            "type": "ScriptComponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "06cb9dd6-8b14-469f-8831-edf1de783845",
+      "name": "Desk",
+      "enabled": true,
+      "parentId": "3489e2b1-e6e0-4fa5-9077-b6db8988c25a",
+      "transform": {
+        "position": [
+          -5,
+          -19,
+          -80
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "layers": 1,
+      "components": []
+    },
+    {
+      "id": "111cd905-4d90-4ecc-9544-22c3ca74b2db",
+      "name": "Shelf",
+      "enabled": true,
+      "parentId": "3489e2b1-e6e0-4fa5-9077-b6db8988c25a",
+      "transform": {
+        "position": [
+          -5,
+          -15,
+          -80
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "layers": 1,
+      "components": [
+        {
+          "id": "0fdd1420-ad19-4a68-ba6e-5a1c562ffd15",
+          "type": "ScriptComponent",
+          "name": "LastPrintShelfController",
+          "enabled": true,
+          "properties": {
+            "debugColliders": {
+              "isScriptInput": true,
+              "value": false,
+              "type": "bool",
+              "uiInfo": "{\"hint\":\"Draw the pinch-target colliders\"}"
+            },
+            "degPerCm": {
+              "isScriptInput": true,
+              "value": 6,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Ring: degrees of turn per cm the hand moves\", \"widget\":\"slider\", \"min\":1, \"max\":20, \"step\":0.5}",
+              "defaultValue": "6"
+            },
+            "ringPadCm": {
+              "isScriptInput": true,
+              "value": 2.200000047683716,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Space between the model and the ring (cm)\", \"widget\":\"slider\", \"min\":0.5, \"max\":6, \"step\":0.1}",
+              "defaultValue": "2.2"
+            },
+            "desk": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "06cb9dd6-8b14-469f-8831-edf1de783845",
+                "name": "Desk"
+              },
+              "type": "SceneObject",
+              "uiInfo": "{\"hint\":\"Desk stand-in: its position is the top of the surface the model settles on\"}"
+            },
+            "printColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.7, y: 0.93, z: 1, w: 0.6}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Hologram colour of the model (slightly translucent)\", \"widget\":\"color\"}",
+              "defaultValue": "{0.7, 0.93, 1, 0.6}"
+            },
+            "deskColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.85, y: 0.93, z: 1, w: 0.32}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Desk stand-in\", \"widget\":\"color\"}",
+              "defaultValue": "{0.85, 0.93, 1, 0.16}"
+            },
+            "smoothing": {
+              "isScriptInput": true,
+              "value": 12,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Smoothing of ring / handle motion (higher = snappier)\", \"widget\":\"slider\", \"min\":2, \"max\":30, \"step\":1}",
+              "defaultValue": "12"
+            },
+            "deskSizeCm": {
+              "isScriptInput": true,
+              "value": "{x: 40, y: 0.6, z: 22}",
+              "type": "vec3",
+              "uiInfo": "{\"hint\":\"Desk stand-in size: width, thickness, depth (cm)\"}",
+              "defaultValue": "{40,0.6,22}"
+            },
+            "handleColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.3, y: 0.85, z: 1, w: 0.85}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Rotation ring and zoom handle\", \"widget\":\"color\"}",
+              "defaultValue": "{0.3, 0.85, 1, 0.85}"
+            },
+            "shelfMesh": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "0de06d99-b37c-4cc4-bea9-148e485f5d77",
+                "name": "PerfumeShelf"
+              },
+              "type": "Asset.RenderMesh",
+              "uiInfo": "{\"hint\":\"The model mesh (Assets/Prints/perfume-shelf.glb > PerfumeShelf)\"}"
+            },
+            "trueSizeMs": {
+              "isScriptInput": true,
+              "value": 450,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"True size: ease-back duration (ms)\", \"widget\":\"slider\", \"min\":150, \"max\":1500, \"step\":50}",
+              "defaultValue": "450"
+            },
+            "zoomPerCm": {
+              "isScriptInput": true,
+              "value": 0.09000000357627869,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Zoom handle: zoom grows by e^(k x cm moved)\", \"widget\":\"slider\", \"min\":0.02, \"max\":0.3, \"step\":0.01}",
+              "defaultValue": "0.09"
+            },
+            "scriptAsset": "@asset:Scripts/LastPrintShelfController.ts",
+            "inputNames.0": "debugColliders",
+            "inputNames.1": "degPerCm",
+            "inputNames.2": "desk",
+            "inputNames.3": "deskColor",
+            "inputNames.4": "deskSizeCm",
+            "inputNames.5": "handleColor",
+            "inputNames.6": "printColor",
+            "inputNames.7": "ringPadCm",
+            "inputNames.8": "shelfMesh",
+            "inputNames.9": "smoothing",
+            "inputNames.10": "trueSizeMs",
+            "inputNames.11": "zoomPerCm",
+            "name": "LastPrintShelfController",
+            "enabled": true,
+            "sceneObject": "@sceneObject:Shelf",
+            "isPrefabInstanceRoot": false,
+            "hasPrefabChanges": false,
+            "id": "0fdd1420-ad19-4a68-ba6e-5a1c562ffd15",
+            "type": "ScriptComponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e15c28d1-b3eb-4149-99c3-d0a242c28915",
+      "name": "FitNicheA",
+      "enabled": true,
+      "parentId": "3489e2b1-e6e0-4fa5-9077-b6db8988c25a",
+      "transform": {
+        "position": [
+          -13,
+          6,
+          -115
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "layers": 1,
+      "components": [
+        {
+          "id": "84c1b6ab-379e-41bd-9857-ac5de36e1201",
+          "type": "ScriptComponent",
+          "name": "LastPrintMeasureController",
+          "enabled": true,
+          "properties": {
+            "debugCollider": {
+              "isScriptInput": true,
+              "value": false,
+              "type": "bool",
+              "uiInfo": "{\"hint\":\"Draw the pinch-target collider\"}"
+            },
+            "snapRadiusCm": {
+              "isScriptInput": true,
+              "value": 1.5,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Snap a pinch onto a spot edge when it lands within this distance (cm). 0 = off\", \"widget\":\"slider\", \"min\":0, \"max\":4, \"step\":0.1}",
+              "defaultValue": "1.5"
+            },
+            "dotDiameterCm": {
+              "isScriptInput": true,
+              "value": 1.5,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Measure dot diameter (cm)\", \"widget\":\"slider\", \"min\":0.5, \"max\":3, \"step\":0.1}",
+              "defaultValue": "1.5"
+            },
+            "gapMm": {
+              "isScriptInput": true,
+              "value": 170,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Width of the shelf gap between the two uprights, in mm (the spot being checked)\", \"widget\":\"slider\", \"min\":20, \"max\":300, \"step\":0.5}",
+              "defaultValue": "25"
+            },
+            "maxPinned": {
+              "isScriptInput": true,
+              "value": 6,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Most measurements kept pinned at once\", \"widget\":\"slider\", \"min\":1, \"max\":10, \"step\":1}",
+              "defaultValue": "6"
+            },
+            "measureColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.45, y: 0.9, z: 1, w: 1}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Measure dots, line and spot-edge marks\", \"widget\":\"color\"}",
+              "defaultValue": "{0.45, 0.9, 1, 1}"
+            },
+            "namePrefix": {
+              "isScriptInput": true,
+              "value": "FitA",
+              "type": "string",
+              "uiInfo": "{\"hint\":\"Prefix for the pinch-target names (keeps them unique when there is more than one wall panel)\"}"
+            },
+            "panelHeightCm": {
+              "isScriptInput": true,
+              "value": 16,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Panel height (cm)\", \"widget\":\"slider\", \"min\":20, \"max\":60, \"step\":1}",
+              "defaultValue": "40"
+            },
+            "panelColor": {
+              "isScriptInput": true,
+              "value": "{x: 1, y: 1, z: 1, w: 0.18}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Panel board colour (light, low opacity on the additive display)\", \"widget\":\"color\"}",
+              "defaultValue": "{1, 1, 1, 0.18}"
+            },
+            "panelWidthCm": {
+              "isScriptInput": true,
+              "value": 23,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Panel width (cm)\", \"widget\":\"slider\", \"min\":20, \"max\":80, \"step\":1}",
+              "defaultValue": "50"
+            },
+            "shelfColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.92, y: 0.93, z: 0.95, w: 0.55}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Shelf and uprights colour\", \"widget\":\"color\"}",
+              "defaultValue": "{0.92, 0.93, 0.95, 0.55}"
+            },
+            "scriptAsset": "@asset:Scripts/LastPrintMeasureController.ts",
+            "inputNames.0": "debugCollider",
+            "inputNames.1": "dotDiameterCm",
+            "inputNames.2": "gapMm",
+            "inputNames.3": "maxPinned",
+            "inputNames.4": "measureColor",
+            "inputNames.5": "namePrefix",
+            "inputNames.6": "panelColor",
+            "inputNames.7": "panelHeightCm",
+            "inputNames.8": "panelWidthCm",
+            "inputNames.9": "shelfColor",
+            "inputNames.10": "snapRadiusCm",
+            "name": "LastPrintMeasureController",
+            "enabled": true,
+            "sceneObject": "@sceneObject:FitNicheA",
+            "isPrefabInstanceRoot": false,
+            "hasPrefabChanges": false,
+            "id": "84c1b6ab-379e-41bd-9857-ac5de36e1201",
+            "type": "ScriptComponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dec1ab0a-fe31-4c62-a34c-a20aeac7c3b1",
+      "name": "FitNicheALabels",
+      "enabled": true,
+      "parentId": "e15c28d1-b3eb-4149-99c3-d0a242c28915",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "layers": 1,
+      "components": [
+        {
+          "id": "331baa82-6567-4a71-abaf-8b50fb8bd67a",
+          "type": "ScriptComponent",
+          "name": "LastPrintMeasureUI",
+          "enabled": true,
+          "properties": {
+            "caption": {
+              "isScriptInput": true,
+              "value": "Niche A · 170.0 mm",
+              "type": "string",
+              "uiInfo": "{\"hint\":\"Caption under the wall panel\"}",
+              "defaultValue": "Stand-in for your wall spot · gap 25.0 mm"
+            },
+            "namePrefix": {
+              "isScriptInput": true,
+              "value": "FitA",
+              "type": "string",
+              "uiInfo": "{\"hint\":\"Prefix for the label names (keeps them unique when there is more than one wall panel)\"}"
+            },
+            "labelOffsetCm": {
+              "isScriptInput": true,
+              "value": 2.200000047683716,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Height of the verdict above the measure line (cm)\", \"widget\":\"slider\", \"min\":0.5, \"max\":6, \"step\":0.1}",
+              "defaultValue": "2.2"
+            },
+            "labelWidthCm": {
+              "isScriptInput": true,
+              "value": 22,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Verdict label width (cm)\", \"widget\":\"slider\", \"min\":10, \"max\":40, \"step\":1}",
+              "defaultValue": "24"
+            },
+            "scriptAsset": "@asset:Scripts/LastPrintMeasureUI.ts",
+            "inputNames.0": "caption",
+            "inputNames.1": "labelOffsetCm",
+            "inputNames.2": "labelWidthCm",
+            "inputNames.3": "namePrefix",
+            "name": "LastPrintMeasureUI",
+            "enabled": true,
+            "sceneObject": "@sceneObject:FitNicheALabels",
+            "isPrefabInstanceRoot": false,
+            "hasPrefabChanges": false,
+            "id": "331baa82-6567-4a71-abaf-8b50fb8bd67a",
+            "type": "ScriptComponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ec566475-78e9-4418-aa80-9e45a68f952d",
+      "name": "FitNicheB",
+      "enabled": true,
+      "parentId": "3489e2b1-e6e0-4fa5-9077-b6db8988c25a",
+      "transform": {
+        "position": [
+          13,
+          6,
+          -115
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "layers": 1,
+      "components": [
+        {
+          "id": "e80a4e9e-fc93-46ac-b93f-0a8be70cd47a",
+          "type": "ScriptComponent",
+          "name": "LastPrintMeasureController",
+          "enabled": true,
+          "properties": {
+            "debugCollider": {
+              "isScriptInput": true,
+              "value": false,
+              "type": "bool",
+              "uiInfo": "{\"hint\":\"Draw the pinch-target collider\"}"
+            },
+            "snapRadiusCm": {
+              "isScriptInput": true,
+              "value": 1.5,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Snap a pinch onto a spot edge when it lands within this distance (cm). 0 = off\", \"widget\":\"slider\", \"min\":0, \"max\":4, \"step\":0.1}",
+              "defaultValue": "1.5"
+            },
+            "dotDiameterCm": {
+              "isScriptInput": true,
+              "value": 1.5,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Measure dot diameter (cm)\", \"widget\":\"slider\", \"min\":0.5, \"max\":3, \"step\":0.1}",
+              "defaultValue": "1.5"
+            },
+            "gapMm": {
+              "isScriptInput": true,
+              "value": 185,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Width of the shelf gap between the two uprights, in mm (the spot being checked)\", \"widget\":\"slider\", \"min\":20, \"max\":300, \"step\":0.5}",
+              "defaultValue": "25"
+            },
+            "maxPinned": {
+              "isScriptInput": true,
+              "value": 6,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Most measurements kept pinned at once\", \"widget\":\"slider\", \"min\":1, \"max\":10, \"step\":1}",
+              "defaultValue": "6"
+            },
+            "measureColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.45, y: 0.9, z: 1, w: 1}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Measure dots, line and spot-edge marks\", \"widget\":\"color\"}",
+              "defaultValue": "{0.45, 0.9, 1, 1}"
+            },
+            "namePrefix": {
+              "isScriptInput": true,
+              "value": "FitB",
+              "type": "string",
+              "uiInfo": "{\"hint\":\"Prefix for the pinch-target names (keeps them unique when there is more than one wall panel)\"}"
+            },
+            "panelHeightCm": {
+              "isScriptInput": true,
+              "value": 16,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Panel height (cm)\", \"widget\":\"slider\", \"min\":20, \"max\":60, \"step\":1}",
+              "defaultValue": "40"
+            },
+            "panelColor": {
+              "isScriptInput": true,
+              "value": "{x: 1, y: 1, z: 1, w: 0.18}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Panel board colour (light, low opacity on the additive display)\", \"widget\":\"color\"}",
+              "defaultValue": "{1, 1, 1, 0.18}"
+            },
+            "panelWidthCm": {
+              "isScriptInput": true,
+              "value": 23,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Panel width (cm)\", \"widget\":\"slider\", \"min\":20, \"max\":80, \"step\":1}",
+              "defaultValue": "50"
+            },
+            "shelfColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.92, y: 0.93, z: 0.95, w: 0.55}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Shelf and uprights colour\", \"widget\":\"color\"}",
+              "defaultValue": "{0.92, 0.93, 0.95, 0.55}"
+            },
+            "scriptAsset": "@asset:Scripts/LastPrintMeasureController.ts",
+            "inputNames.0": "debugCollider",
+            "inputNames.1": "dotDiameterCm",
+            "inputNames.2": "gapMm",
+            "inputNames.3": "maxPinned",
+            "inputNames.4": "measureColor",
+            "inputNames.5": "namePrefix",
+            "inputNames.6": "panelColor",
+            "inputNames.7": "panelHeightCm",
+            "inputNames.8": "panelWidthCm",
+            "inputNames.9": "shelfColor",
+            "inputNames.10": "snapRadiusCm",
+            "name": "LastPrintMeasureController",
+            "enabled": true,
+            "sceneObject": "@sceneObject:FitNicheB",
+            "isPrefabInstanceRoot": false,
+            "hasPrefabChanges": false,
+            "id": "e80a4e9e-fc93-46ac-b93f-0a8be70cd47a",
+            "type": "ScriptComponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "51a01226-6876-4c49-86a7-ed7ba1f8ff54",
+      "name": "FitNicheBLabels",
+      "enabled": true,
+      "parentId": "ec566475-78e9-4418-aa80-9e45a68f952d",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "layers": 1,
+      "components": [
+        {
+          "id": "e1bcc50b-aced-44e7-ba42-c4a9ac8e80d6",
+          "type": "ScriptComponent",
+          "name": "LastPrintMeasureUI",
+          "enabled": true,
+          "properties": {
+            "caption": {
+              "isScriptInput": true,
+              "value": "Niche B · 185.0 mm",
+              "type": "string",
+              "uiInfo": "{\"hint\":\"Caption under the wall panel\"}",
+              "defaultValue": "Stand-in for your wall spot · gap 25.0 mm"
+            },
+            "namePrefix": {
+              "isScriptInput": true,
+              "value": "FitB",
+              "type": "string",
+              "uiInfo": "{\"hint\":\"Prefix for the label names (keeps them unique when there is more than one wall panel)\"}"
+            },
+            "labelOffsetCm": {
+              "isScriptInput": true,
+              "value": 2.200000047683716,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Height of the verdict above the measure line (cm)\", \"widget\":\"slider\", \"min\":0.5, \"max\":6, \"step\":0.1}",
+              "defaultValue": "2.2"
+            },
+            "labelWidthCm": {
+              "isScriptInput": true,
+              "value": 22,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Verdict label width (cm)\", \"widget\":\"slider\", \"min\":10, \"max\":40, \"step\":1}",
+              "defaultValue": "24"
+            },
+            "scriptAsset": "@asset:Scripts/LastPrintMeasureUI.ts",
+            "inputNames.0": "caption",
+            "inputNames.1": "labelOffsetCm",
+            "inputNames.2": "labelWidthCm",
+            "inputNames.3": "namePrefix",
+            "name": "LastPrintMeasureUI",
+            "enabled": true,
+            "sceneObject": "@sceneObject:FitNicheBLabels",
+            "isPrefabInstanceRoot": false,
+            "hasPrefabChanges": false,
+            "id": "e1bcc50b-aced-44e7-ba42-c4a9ac8e80d6",
+            "type": "ScriptComponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "9d03b738-8d19-4a2a-9d3b-e06ec90d120b",
+      "name": "FitUI",
+      "enabled": true,
+      "parentId": "3489e2b1-e6e0-4fa5-9077-b6db8988c25a",
+      "transform": {
+        "position": [
+          0,
+          -14,
+          -80
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "layers": 1,
+      "components": [
+        {
+          "id": "1f6c5c0b-3b1a-4505-a065-1496dd3a85d2",
+          "type": "ScriptComponent",
+          "name": "LastPrintFitUI",
+          "enabled": true,
+          "properties": {
+            "buttonCm": {
+              "isScriptInput": true,
+              "value": "{x: 7.5, y: 2.6}",
+              "type": "vec2",
+              "uiInfo": "{\"hint\":\"Side-column button width x height (cm)\"}",
+              "defaultValue": "{7.5,2.6}"
+            },
+            "assistantWidthCm": {
+              "isScriptInput": true,
+              "value": 40,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Assistant line width (cm)\", \"widget\":\"slider\", \"min\":16, \"max\":50, \"step\":1}",
+              "defaultValue": "30"
+            },
+            "glassColor": {
+              "isScriptInput": true,
+              "value": "{x: 0.75, y: 0.92, z: 1, w: 0.12}",
+              "type": "vec4",
+              "uiInfo": "{\"hint\":\"Badge glass fill (light, low opacity)\", \"widget\":\"color\"}",
+              "defaultValue": "{0.75, 0.92, 1, 0.12}"
+            },
+            "assistantYCm": {
+              "isScriptInput": true,
+              "value": -12,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Height of the assistant line above this object (cm)\", \"widget\":\"slider\", \"min\":2, \"max\":20, \"step\":0.5}",
+              "defaultValue": "10"
+            },
+            "columnOffsetCm": {
+              "isScriptInput": true,
+              "value": "{x: 14.5, y: 1}",
+              "type": "vec2",
+              "uiInfo": "{\"hint\":\"Where the side column sits, relative to this object (cm)\"}",
+              "defaultValue": "{15,1}"
+            },
+            "scriptAsset": "@asset:Scripts/LastPrintFitUI.ts",
+            "inputNames.0": "assistantWidthCm",
+            "inputNames.1": "assistantYCm",
+            "inputNames.2": "buttonCm",
+            "inputNames.3": "columnOffsetCm",
+            "inputNames.4": "glassColor",
+            "name": "LastPrintFitUI",
+            "enabled": true,
+            "sceneObject": "@sceneObject:FitUI",
+            "isPrefabInstanceRoot": false,
+            "hasPrefabChanges": false,
+            "id": "1f6c5c0b-3b1a-4505-a065-1496dd3a85d2",
+            "type": "ScriptComponent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a1dc0903-64f8-4131-b156-57ea33a63cd4",
+      "name": "App",
+      "enabled": true,
+      "parentId": null,
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "layers": 1,
+      "components": [
+        {
+          "id": "64bcd285-948a-4448-94df-0fb0c424155a",
+          "type": "ScriptComponent",
+          "name": "LastPrintApp",
+          "enabled": true,
+          "properties": {
+            "fit": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "974ac986-4912-4eff-af25-611c0918f593",
+                "name": "LastPrintFitMain"
+              },
+              "type": "AssignableType_2",
+              "uiInfo": "{\"hint\":\"Preview & Fit root (LastPrintFitMain)\"}"
+            },
+            "guideRoot": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "77f010ec-3fdf-40c5-847a-0ecccc893840",
+                "name": "LastPrint"
+              },
+              "type": "SceneObject",
+              "uiInfo": "{\"hint\":\"Support Removal Guide root (the LastPrint object)\"}"
+            },
+            "guideUI": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "d1d507dd-2ee2-4208-8017-c375bbe14a43",
+                "name": "LastPrintPrintUI"
+              },
+              "type": "AssignableType_3",
+              "uiInfo": "{\"hint\":\"The guide UI (its Home button)\"}"
+            },
+            "home": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "89d92cae-3cc5-4440-9a2f-63a786519f6e",
+                "name": "LastPrintHomeUI"
+              },
+              "type": "AssignableType_1",
+              "uiInfo": "{\"hint\":\"Home screen\"}"
+            },
+            "pressSettleSecs": {
+              "isScriptInput": true,
+              "value": 0.6000000238418579,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Ignore a second press this soon after the last one (s)\", \"widget\":\"slider\", \"min\":0, \"max\":1.5, \"step\":0.05}",
+              "defaultValue": "0.6"
+            },
+            "scriptAsset": "@asset:Scripts/LastPrintApp.ts",
+            "inputNames.0": "fit",
+            "inputNames.1": "guideRoot",
+            "inputNames.2": "guideUI",
+            "inputNames.3": "home",
+            "inputNames.4": "pressSettleSecs",
+            "name": "LastPrintApp",
+            "enabled": true,
+            "sceneObject": "@sceneObject:App",
+            "isPrefabInstanceRoot": false,
+            "hasPrefabChanges": false,
+            "id": "64bcd285-948a-4448-94df-0fb0c424155a",
             "type": "ScriptComponent"
           }
         }
@@ -10623,6 +11603,26 @@
       }
     },
     {
+      "id": "745eee31-66f3-4964-83d7-e1d69614a1f7",
+      "name": "perfume-shelf",
+      "type": "ObjectPrefab",
+      "path": "Prints/perfume-shelf.glb",
+      "properties": {
+        "prefabInstances.0": "@id:3a484893-efc7-4212-b6f8-c39870675c02 (perfume-shelf)",
+        "lazyLoading": false,
+        "retainAssets": true,
+        "sceneObjects.0": "@id:3a484893-efc7-4212-b6f8-c39870675c02 (perfume-shelf)",
+        "sceneObjects.1": "@id:f6ae1193-b36d-4e32-9afe-fd48792ca053 (Scenes)",
+        "sceneObjects.2": "@id:62499d7b-d7ba-42c4-aef3-8a2a2d8cc55f (Scene0)",
+        "sceneObjects.3": "@id:5f6b6116-61e2-425f-bf14-d93deacbd9b5 (PerfumeShelf)",
+        "rootSceneObjects.0": "@id:3a484893-efc7-4212-b6f8-c39870675c02 (perfume-shelf)",
+        "name": "perfume-shelf",
+        "fileMeta.id": "5fb1374b-3b51-4614-bf69-fa0c1cb1e36f",
+        "id": "745eee31-66f3-4964-83d7-e1d69614a1f7",
+        "type": "ObjectPrefab"
+      }
+    },
+    {
       "id": "2fa285ff-4ba1-4d77-91c3-89bc8b6bd5a9",
       "name": "SolidColor",
       "type": "Material",
@@ -11354,6 +12354,540 @@
         "name": "BitmojiMaterial",
         "fileMeta.id": "00e9f4a2-ddd9-6281-df38-dff7676102ef",
         "id": "0b963e22-299f-479f-8d12-5a6687e2731a",
+        "type": "Material"
+      }
+    },
+    {
+      "id": "860499e4-dce3-4747-aa1c-92abdd2a7ecd",
+      "name": "Hologram",
+      "type": "Material",
+      "path": "Prints/perfume-shelf.glb",
+      "properties": {
+        "passInfos.0.ENABLE_VERTEX_COLOR_BASE": {
+          "value": true,
+          "isDefine": true,
+          "type": "define",
+          "label": "Enable Vertex Color"
+        },
+        "passInfos.0.ENABLE_GLTF_LIGHTING": {
+          "value": true,
+          "isDefine": true,
+          "type": "define",
+          "label": "Enable Lighting"
+        },
+        "passInfos.0.baseColorFactor.value": {
+          "x": 0.699999988079071,
+          "y": 0.9300000071525574,
+          "z": 1,
+          "w": 1
+        },
+        "passInfos.0.baseColorFactor.label": "Base Color",
+        "passInfos.0.ENABLE_BASE_TEX": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Base Texture"
+        },
+        "passInfos.0.baseColorTexture.value": null,
+        "passInfos.0.baseColorTexture.hidden": true,
+        "passInfos.0.baseColorTexture.enabledBy": "ENABLE_BASE_TEX",
+        "passInfos.0.baseColorTexture.label": "Texture",
+        "passInfos.0.Texture UV": {
+          "value": "Mesh UV 0",
+          "isDefine": true,
+          "type": "defineSelect",
+          "options": [
+            "Mesh UV 0",
+            "Mesh UV 1"
+          ],
+          "label": "Texture UV"
+        },
+        "passInfos.0.emissiveFactor.value": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "passInfos.0.emissiveFactor.label": "Emissive Factor",
+        "passInfos.0.ENABLE_EMISSIVE": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Emissive Texture"
+        },
+        "passInfos.0.emissiveTexture.value": null,
+        "passInfos.0.emissiveTexture.hidden": true,
+        "passInfos.0.emissiveTexture.enabledBy": "ENABLE_EMISSIVE",
+        "passInfos.0.emissiveTexture.label": "Texture",
+        "passInfos.0.ENABLE_NORMALMAP": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Normal Map"
+        },
+        "passInfos.0.normalTextureScale.value": null,
+        "passInfos.0.normalTextureScale.hidden": true,
+        "passInfos.0.normalTextureScale.enabledBy": "ENABLE_NORMALMAP",
+        "passInfos.0.normalTextureScale.label": "Scale",
+        "passInfos.0.normalTextureScale.min": 0,
+        "passInfos.0.normalTextureScale.max": 1,
+        "passInfos.0.normalTexture.value": null,
+        "passInfos.0.normalTexture.hidden": true,
+        "passInfos.0.normalTexture.enabledBy": "ENABLE_NORMALMAP",
+        "passInfos.0.normalTexture.label": "Texture",
+        "passInfos.0.metallicFactor.value": 0,
+        "passInfos.0.metallicFactor.label": "Metallic",
+        "passInfos.0.metallicFactor.min": 0,
+        "passInfos.0.metallicFactor.max": 1,
+        "passInfos.0.roughnessFactor.value": 0.6000000238418579,
+        "passInfos.0.roughnessFactor.label": "Roughness",
+        "passInfos.0.roughnessFactor.min": 0,
+        "passInfos.0.roughnessFactor.max": 1,
+        "passInfos.0.ENABLE_METALLIC_ROUGHNESS_TEX": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Metallic-Roughness Texture"
+        },
+        "passInfos.0.occlusionTextureStrength.value": null,
+        "passInfos.0.occlusionTextureStrength.hidden": true,
+        "passInfos.0.occlusionTextureStrength.enabledBy": "ENABLE_METALLIC_ROUGHNESS_TEX",
+        "passInfos.0.occlusionTextureStrength.label": "Occlusion Strength",
+        "passInfos.0.occlusionTextureStrength.min": 0,
+        "passInfos.0.occlusionTextureStrength.max": 1,
+        "passInfos.0.metallicRoughnessTexture.value": null,
+        "passInfos.0.metallicRoughnessTexture.hidden": true,
+        "passInfos.0.metallicRoughnessTexture.enabledBy": "ENABLE_METALLIC_ROUGHNESS_TEX",
+        "passInfos.0.metallicRoughnessTexture.label": "Texture",
+        "passInfos.0.METALLIC_ROUGHNESS_TEX_SWIZZLE_RB": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Metallic-Roughness Swizzle RB"
+        },
+        "passInfos.0.ENABLE_TRANSMISSION": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Transmission"
+        },
+        "passInfos.0.screenTexture.value": null,
+        "passInfos.0.screenTexture.hidden": true,
+        "passInfos.0.screenTexture.enabledBy": "ENABLE_TRANSMISSION",
+        "passInfos.0.screenTexture.label": "Screen Texture",
+        "passInfos.0.transmissionFactor.value": null,
+        "passInfos.0.transmissionFactor.hidden": true,
+        "passInfos.0.transmissionFactor.enabledBy": "ENABLE_TRANSMISSION",
+        "passInfos.0.transmissionFactor.label": "Factor",
+        "passInfos.0.transmissionFactor.min": 0,
+        "passInfos.0.transmissionFactor.max": 1,
+        "passInfos.0.ENABLE_TRANSMISSION_TEX": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Transmission Texture"
+        },
+        "passInfos.0.transmissionTexture.value": null,
+        "passInfos.0.transmissionTexture.hidden": true,
+        "passInfos.0.transmissionTexture.enabledBy": "ENABLE_TRANSMISSION_TEX",
+        "passInfos.0.transmissionTexture.label": "Texture",
+        "passInfos.0.ENABLE_SHEEN": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Sheen"
+        },
+        "passInfos.0.sheenColorFactor.value": null,
+        "passInfos.0.sheenColorFactor.hidden": true,
+        "passInfos.0.sheenColorFactor.enabledBy": "ENABLE_SHEEN",
+        "passInfos.0.sheenColorFactor.label": "Color",
+        "passInfos.0.ENABLE_SHEEN_COLOR_TEX": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Color Texture"
+        },
+        "passInfos.0.sheenColorTexture.value": null,
+        "passInfos.0.sheenColorTexture.hidden": true,
+        "passInfos.0.sheenColorTexture.enabledBy": "ENABLE_SHEEN_COLOR_TEX",
+        "passInfos.0.sheenColorTexture.label": "Texture",
+        "passInfos.0.sheenRoughnessFactor.value": null,
+        "passInfos.0.sheenRoughnessFactor.hidden": true,
+        "passInfos.0.sheenRoughnessFactor.enabledBy": "ENABLE_SHEEN_COLOR_TEX",
+        "passInfos.0.sheenRoughnessFactor.label": "Roughness Factor",
+        "passInfos.0.sheenRoughnessFactor.min": 0,
+        "passInfos.0.sheenRoughnessFactor.max": 1,
+        "passInfos.0.ENABLE_SHEEN_ROUGHNESS_TEX": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Roughness Texture"
+        },
+        "passInfos.0.sheenRoughnessTexture.value": null,
+        "passInfos.0.sheenRoughnessTexture.hidden": true,
+        "passInfos.0.sheenRoughnessTexture.enabledBy": "ENABLE_SHEEN_ROUGHNESS_TEX",
+        "passInfos.0.sheenRoughnessTexture.label": "Texture",
+        "passInfos.0.ENABLE_CLEARCOAT": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Clear Coat"
+        },
+        "passInfos.0.clearcoatFactor.value": null,
+        "passInfos.0.clearcoatFactor.hidden": true,
+        "passInfos.0.clearcoatFactor.enabledBy": "ENABLE_CLEARCOAT",
+        "passInfos.0.clearcoatFactor.label": "Factor",
+        "passInfos.0.clearcoatFactor.min": 0,
+        "passInfos.0.clearcoatFactor.max": 1,
+        "passInfos.0.ENABLE_CLEARCOAT_TEX": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Clear Coat Texture"
+        },
+        "passInfos.0.clearcoatTexture.value": null,
+        "passInfos.0.clearcoatTexture.hidden": true,
+        "passInfos.0.clearcoatTexture.enabledBy": "ENABLE_CLEARCOAT_TEX",
+        "passInfos.0.clearcoatTexture.label": "Texture",
+        "passInfos.0.clearcoatRoughnessFactor.value": null,
+        "passInfos.0.clearcoatRoughnessFactor.hidden": true,
+        "passInfos.0.clearcoatRoughnessFactor.enabledBy": "ENABLE_CLEARCOAT_TEX",
+        "passInfos.0.clearcoatRoughnessFactor.label": "Roughness Factor",
+        "passInfos.0.clearcoatRoughnessFactor.min": 0,
+        "passInfos.0.clearcoatRoughnessFactor.max": 1,
+        "passInfos.0.ENABLE_CLEARCOAT_ROUGHNESS_TEX": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Roughness Texture"
+        },
+        "passInfos.0.clearcoatRoughnessTexture.value": null,
+        "passInfos.0.clearcoatRoughnessTexture.hidden": true,
+        "passInfos.0.clearcoatRoughnessTexture.enabledBy": "ENABLE_CLEARCOAT_ROUGHNESS_TEX",
+        "passInfos.0.clearcoatRoughnessTexture.label": "Texture",
+        "passInfos.0.ENABLE_CLEARCOAT_NORMAL_TEX": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Normal"
+        },
+        "passInfos.0.clearcoatNormalTexture.value": null,
+        "passInfos.0.clearcoatNormalTexture.hidden": true,
+        "passInfos.0.clearcoatNormalTexture.enabledBy": "ENABLE_CLEARCOAT_NORMAL_TEX",
+        "passInfos.0.clearcoatNormalTexture.label": "Texture",
+        "passInfos.0.ENABLE_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Texture Transform"
+        },
+        "passInfos.0.ENABLE_BASE_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Base Texture"
+        },
+        "passInfos.0.baseColorTexture_offset.value": null,
+        "passInfos.0.baseColorTexture_offset.hidden": true,
+        "passInfos.0.baseColorTexture_offset.enabledBy": "ENABLE_BASE_TEXTURE_TRANSFORM",
+        "passInfos.0.baseColorTexture_offset.label": "Offset",
+        "passInfos.0.baseColorTexture_scale.value": null,
+        "passInfos.0.baseColorTexture_scale.hidden": true,
+        "passInfos.0.baseColorTexture_scale.enabledBy": "ENABLE_BASE_TEXTURE_TRANSFORM",
+        "passInfos.0.baseColorTexture_scale.label": "Scale",
+        "passInfos.0.baseColorTexture_rotation.value": null,
+        "passInfos.0.baseColorTexture_rotation.hidden": true,
+        "passInfos.0.baseColorTexture_rotation.enabledBy": "ENABLE_BASE_TEXTURE_TRANSFORM",
+        "passInfos.0.baseColorTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_EMISSIVE_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Emissive Texture"
+        },
+        "passInfos.0.emissiveTexture_offset.value": null,
+        "passInfos.0.emissiveTexture_offset.hidden": true,
+        "passInfos.0.emissiveTexture_offset.enabledBy": "ENABLE_EMISSIVE_TEXTURE_TRANSFORM",
+        "passInfos.0.emissiveTexture_offset.label": "Offset",
+        "passInfos.0.emissiveTexture_scale.value": null,
+        "passInfos.0.emissiveTexture_scale.hidden": true,
+        "passInfos.0.emissiveTexture_scale.enabledBy": "ENABLE_EMISSIVE_TEXTURE_TRANSFORM",
+        "passInfos.0.emissiveTexture_scale.label": "Scale",
+        "passInfos.0.emissiveTexture_rotation.value": null,
+        "passInfos.0.emissiveTexture_rotation.hidden": true,
+        "passInfos.0.emissiveTexture_rotation.enabledBy": "ENABLE_EMISSIVE_TEXTURE_TRANSFORM",
+        "passInfos.0.emissiveTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_NORMAL_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Normal Texture"
+        },
+        "passInfos.0.normalTexture_offset.value": null,
+        "passInfos.0.normalTexture_offset.hidden": true,
+        "passInfos.0.normalTexture_offset.enabledBy": "ENABLE_NORMAL_TEXTURE_TRANSFORM",
+        "passInfos.0.normalTexture_offset.label": "Offset",
+        "passInfos.0.normalTexture_scale.value": null,
+        "passInfos.0.normalTexture_scale.hidden": true,
+        "passInfos.0.normalTexture_scale.enabledBy": "ENABLE_NORMAL_TEXTURE_TRANSFORM",
+        "passInfos.0.normalTexture_scale.label": "Scale",
+        "passInfos.0.normalTexture_rotation.value": null,
+        "passInfos.0.normalTexture_rotation.hidden": true,
+        "passInfos.0.normalTexture_rotation.enabledBy": "ENABLE_NORMAL_TEXTURE_TRANSFORM",
+        "passInfos.0.normalTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_METALLIC_ROUGHNESS_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Metallic Roughness Texture"
+        },
+        "passInfos.0.metallicRoughnessTexture_offset.value": null,
+        "passInfos.0.metallicRoughnessTexture_offset.hidden": true,
+        "passInfos.0.metallicRoughnessTexture_offset.enabledBy": "ENABLE_METALLIC_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.metallicRoughnessTexture_offset.label": "Offset",
+        "passInfos.0.metallicRoughnessTexture_scale.value": null,
+        "passInfos.0.metallicRoughnessTexture_scale.hidden": true,
+        "passInfos.0.metallicRoughnessTexture_scale.enabledBy": "ENABLE_METALLIC_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.metallicRoughnessTexture_scale.label": "Scale",
+        "passInfos.0.metallicRoughnessTexture_rotation.value": null,
+        "passInfos.0.metallicRoughnessTexture_rotation.hidden": true,
+        "passInfos.0.metallicRoughnessTexture_rotation.enabledBy": "ENABLE_METALLIC_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.metallicRoughnessTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_TRANSMISSION_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Transmission Texture"
+        },
+        "passInfos.0.transmissionTexture_offset.value": null,
+        "passInfos.0.transmissionTexture_offset.hidden": true,
+        "passInfos.0.transmissionTexture_offset.enabledBy": "ENABLE_TRANSMISSION_TEXTURE_TRANSFORM",
+        "passInfos.0.transmissionTexture_offset.label": "Offset",
+        "passInfos.0.transmissionTexture_scale.value": null,
+        "passInfos.0.transmissionTexture_scale.hidden": true,
+        "passInfos.0.transmissionTexture_scale.enabledBy": "ENABLE_TRANSMISSION_TEXTURE_TRANSFORM",
+        "passInfos.0.transmissionTexture_scale.label": "Scale",
+        "passInfos.0.transmissionTexture_rotation.value": null,
+        "passInfos.0.transmissionTexture_rotation.hidden": true,
+        "passInfos.0.transmissionTexture_rotation.enabledBy": "ENABLE_TRANSMISSION_TEXTURE_TRANSFORM",
+        "passInfos.0.transmissionTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_SHEEN_COLOR_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Sheen Color Texture"
+        },
+        "passInfos.0.sheenColorTexture_offset.value": null,
+        "passInfos.0.sheenColorTexture_offset.hidden": true,
+        "passInfos.0.sheenColorTexture_offset.enabledBy": "ENABLE_SHEEN_COLOR_TEXTURE_TRANSFORM",
+        "passInfos.0.sheenColorTexture_offset.label": "Offset",
+        "passInfos.0.sheenColorTexture_scale.value": null,
+        "passInfos.0.sheenColorTexture_scale.hidden": true,
+        "passInfos.0.sheenColorTexture_scale.enabledBy": "ENABLE_SHEEN_COLOR_TEXTURE_TRANSFORM",
+        "passInfos.0.sheenColorTexture_scale.label": "Scale",
+        "passInfos.0.sheenColorTexture_rotation.value": null,
+        "passInfos.0.sheenColorTexture_rotation.hidden": true,
+        "passInfos.0.sheenColorTexture_rotation.enabledBy": "ENABLE_SHEEN_COLOR_TEXTURE_TRANSFORM",
+        "passInfos.0.sheenColorTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_SHEEN_ROUGHNESS_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Sheen Roughness Texture"
+        },
+        "passInfos.0.sheenRoughnessTexture_offset.value": null,
+        "passInfos.0.sheenRoughnessTexture_offset.hidden": true,
+        "passInfos.0.sheenRoughnessTexture_offset.enabledBy": "ENABLE_SHEEN_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.sheenRoughnessTexture_offset.label": "Offset",
+        "passInfos.0.sheenRoughnessTexture_scale.value": null,
+        "passInfos.0.sheenRoughnessTexture_scale.hidden": true,
+        "passInfos.0.sheenRoughnessTexture_scale.enabledBy": "ENABLE_SHEEN_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.sheenRoughnessTexture_scale.label": "Scale",
+        "passInfos.0.sheenRoughnessTexture_rotation.value": null,
+        "passInfos.0.sheenRoughnessTexture_rotation.hidden": true,
+        "passInfos.0.sheenRoughnessTexture_rotation.enabledBy": "ENABLE_SHEEN_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.sheenRoughnessTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_CLEARCOAT_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Clearcoat Texture"
+        },
+        "passInfos.0.clearcoatTexture_offset.value": null,
+        "passInfos.0.clearcoatTexture_offset.hidden": true,
+        "passInfos.0.clearcoatTexture_offset.enabledBy": "ENABLE_CLEARCOAT_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatTexture_offset.label": "Offset",
+        "passInfos.0.clearcoatTexture_scale.value": null,
+        "passInfos.0.clearcoatTexture_scale.hidden": true,
+        "passInfos.0.clearcoatTexture_scale.enabledBy": "ENABLE_CLEARCOAT_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatTexture_scale.label": "Scale",
+        "passInfos.0.clearcoatTexture_rotation.value": null,
+        "passInfos.0.clearcoatTexture_rotation.hidden": true,
+        "passInfos.0.clearcoatTexture_rotation.enabledBy": "ENABLE_CLEARCOAT_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_CLEARCOAT_NORMAL_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Clearcoat Normal Texture"
+        },
+        "passInfos.0.clearcoatNormalTexture_offset.value": null,
+        "passInfos.0.clearcoatNormalTexture_offset.hidden": true,
+        "passInfos.0.clearcoatNormalTexture_offset.enabledBy": "ENABLE_CLEARCOAT_NORMAL_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatNormalTexture_offset.label": "Offset",
+        "passInfos.0.clearcoatNormalTexture_scale.value": null,
+        "passInfos.0.clearcoatNormalTexture_scale.hidden": true,
+        "passInfos.0.clearcoatNormalTexture_scale.enabledBy": "ENABLE_CLEARCOAT_NORMAL_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatNormalTexture_scale.label": "Scale",
+        "passInfos.0.clearcoatNormalTexture_rotation.value": null,
+        "passInfos.0.clearcoatNormalTexture_rotation.hidden": true,
+        "passInfos.0.clearcoatNormalTexture_rotation.enabledBy": "ENABLE_CLEARCOAT_NORMAL_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatNormalTexture_rotation.label": "Rotation",
+        "passInfos.0.ENABLE_CLEARCOAT_ROUGHNESS_TEXTURE_TRANSFORM": {
+          "value": false,
+          "isDefine": true,
+          "type": "define",
+          "label": "Clearcoat Roughness Texture"
+        },
+        "passInfos.0.clearcoatRoughnessTexture_offset.value": null,
+        "passInfos.0.clearcoatRoughnessTexture_offset.hidden": true,
+        "passInfos.0.clearcoatRoughnessTexture_offset.enabledBy": "ENABLE_CLEARCOAT_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatRoughnessTexture_offset.label": "Offset",
+        "passInfos.0.clearcoatRoughnessTexture_scale.value": null,
+        "passInfos.0.clearcoatRoughnessTexture_scale.hidden": true,
+        "passInfos.0.clearcoatRoughnessTexture_scale.enabledBy": "ENABLE_CLEARCOAT_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatRoughnessTexture_scale.label": "Scale",
+        "passInfos.0.clearcoatRoughnessTexture_rotation.value": null,
+        "passInfos.0.clearcoatRoughnessTexture_rotation.hidden": true,
+        "passInfos.0.clearcoatRoughnessTexture_rotation.enabledBy": "ENABLE_CLEARCOAT_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.clearcoatRoughnessTexture_rotation.label": "Rotation",
+        "passInfos.0.alphaTestThreshold.value": null,
+        "passInfos.0.alphaTestThreshold.hidden": true,
+        "passInfos.0.alphaTestThreshold.enabledBy": "ENABLE_CLEARCOAT_ROUGHNESS_TEXTURE_TRANSFORM",
+        "passInfos.0.alphaTestThreshold.label": "Alpha Test Threshold",
+        "passInfos.0.alphaTestThreshold.min": 0,
+        "passInfos.0.alphaTestThreshold.max": 1,
+        "passInfos.0.Port_Albedo_N405": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "passInfos.0.Port_Emissive_N405": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "passInfos.0.Port_Metallic_N405": 0,
+        "passInfos.0.Port_Opacity_N405": 0,
+        "passInfos.0.Port_SpecularAO_N036": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "passInfos.0.Port_SpecularAO_N405": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "passInfos.0.PreviewEnabled": 0,
+        "passInfos.0.depthWrite": true,
+        "passInfos.0.depthTest": true,
+        "passInfos.0.depthFunction": {
+          "value": "LessEqual",
+          "type": "enum",
+          "enumType": "Editor.Assets.DepthFunction",
+          "options": [
+            "Never",
+            "Less",
+            "Equal",
+            "LessEqual",
+            "Greater",
+            "NotEqual",
+            "GreaterEqual",
+            "Always"
+          ]
+        },
+        "passInfos.0.twoSided": false,
+        "passInfos.0.cullMode": {
+          "value": "Back",
+          "type": "enum",
+          "enumType": "Editor.Assets.CullMode",
+          "options": [
+            "Front",
+            "Back",
+            "FrontAndBack"
+          ]
+        },
+        "passInfos.0.blendMode": {
+          "value": "Disabled",
+          "type": "enum",
+          "enumType": "Editor.Assets.BlendMode",
+          "options": [
+            "Disabled",
+            "Normal",
+            "Multiply",
+            "MultiplyLegacy",
+            "Add",
+            "AddLegacy",
+            "PremultipliedAlpha",
+            "Glass",
+            "ColoredGlass",
+            "AlphaTest",
+            "AlphaToCoverage",
+            "Screen",
+            "Min",
+            "Max",
+            "PremultipliedAlphaAuto",
+            "Custom",
+            "Darken",
+            "ColorBurn",
+            "Lighten",
+            "ColorDodge",
+            "Overlay",
+            "SoftLight",
+            "HardLight",
+            "VividLight",
+            "LinearLight",
+            "PinLight",
+            "HardMix",
+            "Diff",
+            "Exclusion",
+            "Subtract",
+            "Hue",
+            "Saturation",
+            "Color",
+            "Luminosity",
+            "Average",
+            "Negation",
+            "HardReflect",
+            "HardGlow",
+            "HardPhoenix",
+            "Realistic",
+            "Division",
+            "Bright",
+            "Forgray",
+            "NotBright",
+            "Intense"
+          ]
+        },
+        "passInfos.0.polygonOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "passInfos.0.frustumCulling": {
+          "value": "Auto",
+          "type": "enum",
+          "enumType": "Editor.Assets.FrustumCullMode",
+          "options": [
+            "Auto",
+            "Extend"
+          ]
+        },
+        "passInfos.0.instanceCount": 1,
+        "passInfos.0.id": "9e5ade7a-0231-4fee-8857-04f5972169cd",
+        "passInfos.0.type": "PassInfo",
+        "name": "Hologram",
+        "fileMeta.id": "5fb1374b-3b51-4614-bf69-fa0c1cb1e36f",
+        "id": "860499e4-dce3-4747-aa1c-92abdd2a7ecd",
         "type": "Material"
       }
     }

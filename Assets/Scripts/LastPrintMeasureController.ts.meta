@@ -34,6 +34,7 @@
     gapMm: false
     maxPinned: false
     measureColor: false
+    namePrefix: false
     panelColor: false
     panelHeightCm: false
     panelWidthCm: false
@@ -52,6 +53,7 @@
       panelWidthCm: !<float> 50.000000
       panelHeightCm: !<float> 40.000000
       snapRadiusCm: 1.500000
+      namePrefix: ""
       panelColor: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.180000}
       shelfColor: !<Vec4> {x: 0.920000, y: 0.930000, z: 0.950000, w: 0.550000}
       measureColor: !<Vec4> {x: 0.450000, y: 0.900000, z: 1.000000, w: 1.000000}
@@ -65,10 +67,11 @@
     - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">Wall panel – stand-in for the real spot</span>"}'
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"Spot"}'
-    - '// @input float gapMm = 25 {"hint":"Width of the shelf gap between the two uprights, in mm (the spot being checked)", "widget":"slider", "min":20, "max":150, "step":0.5}'
+    - '// @input float gapMm = 25 {"hint":"Width of the shelf gap between the two uprights, in mm (the spot being checked)", "widget":"slider", "min":20, "max":300, "step":0.5}'
     - '// @input float panelWidthCm = 50 {"hint":"Panel width (cm)", "widget":"slider", "min":20, "max":80, "step":1}'
     - '// @input float panelHeightCm = 40 {"hint":"Panel height (cm)", "widget":"slider", "min":20, "max":60, "step":1}'
     - '// @input float snapRadiusCm = 1.5 {"hint":"Snap a pinch onto a spot edge when it lands within this distance (cm). 0 = off", "widget":"slider", "min":0, "max":4, "step":0.1}'
+    - '// @input string namePrefix {"hint":"Prefix for the pinch-target names (keeps them unique when there is more than one wall panel)"}'
     - '// @ui {"widget":"group_end"}'
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"Look"}'

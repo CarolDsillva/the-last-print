@@ -1,0 +1,75 @@
+- !<AssetImportMetadata/b5443660-50f3-43ea-a493-cdf2978f863b>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 27feb793-554b-4530-b53d-dbf8bb93e1a8
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 27feb793-554b-4530-b53d-dbf8bb93e1a8
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> a260a268-ffd7-49ea-bcc7-86b73060a666
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/a260a268-ffd7-49ea-bcc7-86b73060a666>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 50ffc2c9-3302-45a7-8d0f-3da94394208f
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    fitUI: false
+    nicheA: false
+    nicheALabels: false
+    nicheB: false
+    nicheBLabels: false
+    pressSettleSecs: false
+    sfxVolume: false
+    shelf: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - shelf: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      fitUI: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      nicheA: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      nicheALabels: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      nicheB: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      nicheBLabels: !<MappingBased.AssignableType_6> 00000000-0000-0000-0000-000000000000
+      sfxVolume: 0.700000
+      pressSettleSecs: 0.600000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">Preview & Fit – your model at real size, and does it fit?</span>"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"References"}'
+    - '// @input AssignableType_1 shelf {"hint":"The model and its handles"}'
+    - '// @input AssignableType_2 fitUI {"hint":"Badge, True size, Home"}'
+    - '// @input AssignableType_3 nicheA {"hint":"Wall niche A (a little too narrow)"}'
+    - '// @input AssignableType_4 nicheALabels {"hint":"Labels for niche A"}'
+    - '// @input AssignableType_5 nicheB {"hint":"Wall niche B (fits)"}'
+    - '// @input AssignableType_6 nicheBLabels {"hint":"Labels for niche B"}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Settings"}'
+    - '// @input float sfxVolume = 0.7 {"hint":"Sound cue volume (0 = silent)", "widget":"slider", "min":0, "max":1, "step":0.05}'
+    - '// @input float pressSettleSecs = 0.6 {"hint":"Ignore a second press this soon after the last one (s)", "widget":"slider", "min":0, "max":1.5, "step":0.05}'
+    - '// @ui {"widget":"group_end"}'

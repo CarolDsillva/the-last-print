@@ -30,7 +30,7 @@ export class LastPrintMeasureController extends BaseScriptComponent {
   @ui.group_start('Spot')
   @input
   @hint('Width of the shelf gap between the two uprights, in mm (the spot being checked)')
-  @widget(new SliderWidget(20, 150, 0.5))
+  @widget(new SliderWidget(20, 300, 0.5))
   gapMm: number = 25.0;
 
   @input
@@ -47,6 +47,10 @@ export class LastPrintMeasureController extends BaseScriptComponent {
   @hint('Snap a pinch onto a spot edge when it lands within this distance (cm). 0 = off')
   @widget(new SliderWidget(0, 4, 0.1))
   snapRadiusCm: number = 1.5;
+
+  @input
+  @hint('Prefix for the pinch-target names (keeps them unique when there is more than one wall panel)')
+  namePrefix: string = '';
   @ui.group_end
 
   @ui.separator
@@ -195,13 +199,13 @@ export class LastPrintMeasureController extends BaseScriptComponent {
     const ey = L.shelfTopY + L.uprightHeightCm / 2;
     // The whole panel is the pinch target. Each spot edge (inner face of an upright) is also its
     // own, slightly raised target so a pinch aimed at an edge lands on it.
-    this.target = this.makeTarget('WallPanelTarget', new vec3(0, 0, (L.depthCm - 0.4) / 2),
+    this.target = this.makeTarget(this.namePrefix + 'WallPanelTarget', new vec3(0, 0, (L.depthCm - 0.4) / 2),
       new vec3(L.widthCm, L.heightCm, L.depthCm + 0.4));
     this.edgeTargets = [
       // in front of the panel collider (no overlap), so IK targets the edge itself
-      this.makeTarget('SpotEdgeLeft', new vec3(-half - 0.3, ey, L.depthCm + 0.9),
+      this.makeTarget(this.namePrefix + 'SpotEdgeLeft', new vec3(-half - 0.3, ey, L.depthCm + 0.9),
         new vec3(1.8, L.uprightHeightCm, 1.6)),
-      this.makeTarget('SpotEdgeRight', new vec3(half + 0.3, ey, L.depthCm + 0.9),
+      this.makeTarget(this.namePrefix + 'SpotEdgeRight', new vec3(half + 0.3, ey, L.depthCm + 0.9),
         new vec3(1.8, L.uprightHeightCm, 1.6)),
     ];
     print(`${LOG} panel target ready ${L.widthCm}x${L.heightCm} cm, gap ${this.gapMm.toFixed(1)} mm, ` +
@@ -226,7 +230,7 @@ export class LastPrintMeasureController extends BaseScriptComponent {
     col.debugDrawEnabled = this.debugCollider;
     const it = so.createComponent(Interactable.getTypeName()) as Interactable;
     it.onTriggerStart.add((e: InteractorEvent) => this.onPinch(e));
-    if (name === 'WallPanelTarget') this.interactable = it;
+    if (name === this.namePrefix + 'WallPanelTarget') this.interactable = it;
     return so;
   }
 

@@ -9,6 +9,9 @@
     - !<own> 77f010ec-3fdf-40c5-847a-0ecccc893840
     - !<own> e399ed97-33f5-4676-891b-119fe82a7b73
     - !<own> cdefcf24-cb5a-43b9-8aed-406cdb4f403c
+    - !<own> 3e20d6ac-2d8c-4a56-b6dd-951fe7970ad8
+    - !<own> 3489e2b1-e6e0-4fa5-9077-b6db8988c25a
+    - !<own> a1dc0903-64f8-4131-b156-57ea33a63cd4
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - id: 1
@@ -213,6 +216,71 @@
     - !<own> e1b7c693-3bd3-44b4-b13f-9f02d7819a54
   Components:
     []
+- !<SceneObject/06cb9dd6-8b14-469f-8831-edf1de783845>
+  PrefabRemaps:
+    []
+  Name: Desk
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -5.000000, y: -19.000000, z: -80.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<ScriptComponent/0fdd1420-ad19-4a68-ba6e-5a1c562ffd15>
+  PrefabRemaps:
+    []
+  Name: LastPrintShelfController
+  Enabled: true
+  ScriptAsset: !<reference> 8029d668-8cbe-463e-bb47-d7c18fa46ddd
+  ScriptInputsDefault:
+    printColor: true
+    handleColor: true
+    deskSizeCm: true
+    ringPadCm: true
+    degPerCm: true
+    zoomPerCm: true
+    smoothing: true
+    trueSizeMs: true
+    debugColliders: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      shelfMesh: !<reference.RenderMesh> 0de06d99-b37c-4cc4-bea9-148e485f5d77
+      desk: !<reference.SceneObject> 06cb9dd6-8b14-469f-8831-edf1de783845
+      printColor: !<Vec4> {x: 0.700000, y: 0.930000, z: 1.000000, w: 0.600000}
+      handleColor: !<Vec4> {x: 0.300000, y: 0.850000, z: 1.000000, w: 0.850000}
+      deskColor: !<Vec4> {x: 0.850000, y: 0.930000, z: 1.000000, w: 0.320000}
+      deskSizeCm: !<Vec3> {x: 40.000000, y: 0.600000, z: 22.000000}
+      ringPadCm: 2.200000
+      degPerCm: !<float> 6.000000
+      zoomPerCm: 0.090000
+      smoothing: !<float> 12.000000
+      trueSizeMs: !<float> 450.000000
+      debugColliders: false
+  ScriptTypes:
+    "":
+      {}
+- !<SceneObject/111cd905-4d90-4ecc-9544-22c3ca74b2db>
+  PrefabRemaps:
+    []
+  Name: Shelf
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -5.000000, y: -15.000000, z: -80.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 0fdd1420-ad19-4a68-ba6e-5a1c562ffd15
 - !<SceneObject/17e187ed-0332-4b79-833e-e43eb40f5522>
   PrefabRemaps:
     []
@@ -262,6 +330,27 @@
   ScriptTypes:
     "":
       {}
+- !<ScriptComponent/1f6c5c0b-3b1a-4505-a065-1496dd3a85d2>
+  PrefabRemaps:
+    []
+  Name: LastPrintFitUI
+  Enabled: true
+  ScriptAsset: !<reference> 3f6577a9-485c-4cdb-b714-723c6dfc3910
+  ScriptInputsDefault:
+    buttonCm: true
+    glassColor: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      columnOffsetCm: !<Vec2> {x: 14.500000, y: 1.000000}
+      assistantYCm: !<float> -12.000000
+      assistantWidthCm: !<float> 40.000000
+      buttonCm: !<Vec2> {x: 7.500000, y: 2.600000}
+      glassColor: !<Vec4> {x: 0.750000, y: 0.920000, z: 1.000000, w: 0.120000}
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/2073413d-8334-4536-8eb6-29f1d3144bfa>
   PrefabRemaps:
     []
@@ -277,6 +366,44 @@
     []
   Components:
     - !<own> d7fa5d34-1112-47e4-999e-6baa81648a53
+- !<ScriptComponent/331baa82-6567-4a71-abaf-8b50fb8bd67a>
+  PrefabRemaps:
+    []
+  Name: LastPrintMeasureUI
+  Enabled: true
+  ScriptAsset: !<reference> 3a1af77b-feb1-4047-ab47-6d7c1d7474af
+  ScriptInputsDefault:
+    labelOffsetCm: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      caption: Niche A · 170.0 mm
+      labelOffsetCm: 2.200000
+      labelWidthCm: !<float> 22.000000
+      namePrefix: FitA
+  ScriptTypes:
+    "":
+      {}
+- !<SceneObject/3489e2b1-e6e0-4fa5-9077-b6db8988c25a>
+  PrefabRemaps:
+    []
+  Name: PreviewFit
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 06cb9dd6-8b14-469f-8831-edf1de783845
+    - !<own> 111cd905-4d90-4ecc-9544-22c3ca74b2db
+    - !<own> e15c28d1-b3eb-4149-99c3-d0a242c28915
+    - !<own> ec566475-78e9-4418-aa80-9e45a68f952d
+    - !<own> 9d03b738-8d19-4a2a-9d3b-e06ec90d120b
+  Components:
+    - !<own> 974ac986-4912-4eff-af25-611c0918f593
 - !<ScriptComponent/354d8229-e498-4388-a257-756b974251aa>
   PrefabRemaps:
     []
@@ -308,6 +435,21 @@
     []
   Components:
     - !<own> 7324e01f-4e1c-422f-b942-b0f8b5187339
+- !<SceneObject/3e20d6ac-2d8c-4a56-b6dd-951fe7970ad8>
+  PrefabRemaps:
+    []
+  Name: Home
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -12.000000, z: -60.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 89d92cae-3cc5-4440-9a2f-63a786519f6e
 - !<SceneObject/45532422-6333-4417-87f1-aa620519eb86>
   PrefabRemaps:
     []
@@ -331,6 +473,7 @@
   ScriptAsset: !<reference> 6c5e3cd3-a09d-4f54-a5d2-10f4e46c2391
   ScriptInputsDefault:
     snapRadiusCm: true
+    namePrefix: true
     panelColor: true
     shelfColor: true
     measureColor: true
@@ -345,6 +488,7 @@
       panelWidthCm: !<float> 24.000000
       panelHeightCm: !<float> 20.000000
       snapRadiusCm: 1.500000
+      namePrefix: ""
       panelColor: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.180000}
       shelfColor: !<Vec4> {x: 0.920000, y: 0.930000, z: 0.950000, w: 0.550000}
       measureColor: !<Vec4> {x: 0.450000, y: 0.900000, z: 1.000000, w: 1.000000}
@@ -388,6 +532,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/51a01226-6876-4c49-86a7-ed7ba1f8ff54>
+  PrefabRemaps:
+    []
+  Name: FitNicheBLabels
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> e1bcc50b-aced-44e7-ba42-c4a9ac8e80d6
 - !<ScriptComponent/5504400f-757e-4a37-9bee-45cab43b44d8>
   PrefabRemaps:
     []
@@ -409,6 +568,26 @@
       mouseTargetingMode: !<float> 2.000000
       moveInDepth: false
       moveInDepthAmount: !<float> 5.000000
+  ScriptTypes:
+    "":
+      {}
+- !<ScriptComponent/64bcd285-948a-4448-94df-0fb0c424155a>
+  PrefabRemaps:
+    []
+  Name: LastPrintApp
+  Enabled: true
+  ScriptAsset: !<reference> 55e7dca3-0737-4790-8053-2ed4c7a2fa99
+  ScriptInputsDefault:
+    pressSettleSecs: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      home: !<MappingBased.AssignableType_1> 89d92cae-3cc5-4440-9a2f-63a786519f6e
+      fit: !<MappingBased.AssignableType_2> 974ac986-4912-4eff-af25-611c0918f593
+      guideRoot: !<reference.SceneObject> 77f010ec-3fdf-40c5-847a-0ecccc893840
+      guideUI: !<MappingBased.AssignableType_3> d1d507dd-2ee2-4208-8017-c375bbe14a43
+      pressSettleSecs: 0.600000
   ScriptTypes:
     "":
       {}
@@ -451,6 +630,7 @@
   ScriptInputsDefault:
     labelOffsetCm: true
     labelWidthCm: true
+    namePrefix: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -458,6 +638,7 @@
       caption: Stand-in for your wall spot · gap 25.0 mm
       labelOffsetCm: 2.200000
       labelWidthCm: !<float> 24.000000
+      namePrefix: ""
   ScriptTypes:
     "":
       {}
@@ -554,6 +735,38 @@
     []
   Components:
     - !<own> 6fc1749a-20e9-4ea0-9da9-2865bda19f0a
+- !<ScriptComponent/84c1b6ab-379e-41bd-9857-ac5de36e1201>
+  PrefabRemaps:
+    []
+  Name: LastPrintMeasureController
+  Enabled: true
+  ScriptAsset: !<reference> 6c5e3cd3-a09d-4f54-a5d2-10f4e46c2391
+  ScriptInputsDefault:
+    snapRadiusCm: true
+    panelColor: true
+    shelfColor: true
+    measureColor: true
+    dotDiameterCm: true
+    maxPinned: true
+    debugCollider: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      gapMm: !<float> 170.000000
+      panelWidthCm: !<float> 23.000000
+      panelHeightCm: !<float> 16.000000
+      snapRadiusCm: 1.500000
+      namePrefix: FitA
+      panelColor: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.180000}
+      shelfColor: !<Vec4> {x: 0.920000, y: 0.930000, z: 0.950000, w: 0.550000}
+      measureColor: !<Vec4> {x: 0.450000, y: 0.900000, z: 1.000000, w: 1.000000}
+      dotDiameterCm: 1.500000
+      maxPinned: !<float> 6.000000
+      debugCollider: false
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/88aeaedf-ebc6-44db-b4d8-d0e5284ca2e4>
   PrefabRemaps:
     []
@@ -585,6 +798,74 @@
     []
   Components:
     - !<own> 5504400f-757e-4a37-9bee-45cab43b44d8
+- !<ScriptComponent/89d92cae-3cc5-4440-9a2f-63a786519f6e>
+  PrefabRemaps:
+    []
+  Name: LastPrintHomeUI
+  Enabled: true
+  ScriptAsset: !<reference> 897f143f-ebaa-4f5a-86fb-fee2352e4baa
+  ScriptInputsDefault:
+    cardSizeCm: true
+    cardGapCm: true
+    spinDegPerSec: true
+    fadeMs: true
+    glassColor: true
+    modelColor: true
+    softTextColor: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      shelfMesh: !<reference.RenderMesh> 0de06d99-b37c-4cc4-bea9-148e485f5d77
+      cardSizeCm: !<Vec2> {x: 14.000000, y: 8.500000}
+      cardGapCm: !<float> 3.000000
+      spinDegPerSec: !<float> 22.000000
+      fadeMs: !<float> 300.000000
+      glassColor: !<Vec4> {x: 0.750000, y: 0.920000, z: 1.000000, w: 1.000000}
+      modelColor: !<Vec4> {x: 0.700000, y: 0.930000, z: 1.000000, w: 0.600000}
+      softTextColor: !<Vec4> {x: 0.880000, y: 0.960000, z: 1.000000, w: 1.000000}
+  ScriptTypes:
+    "":
+      {}
+- !<ScriptComponent/974ac986-4912-4eff-af25-611c0918f593>
+  PrefabRemaps:
+    []
+  Name: LastPrintFitMain
+  Enabled: true
+  ScriptAsset: !<reference> 27feb793-554b-4530-b53d-dbf8bb93e1a8
+  ScriptInputsDefault:
+    sfxVolume: true
+    pressSettleSecs: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      shelf: !<MappingBased.AssignableType_1> 0fdd1420-ad19-4a68-ba6e-5a1c562ffd15
+      fitUI: !<MappingBased.AssignableType_2> 1f6c5c0b-3b1a-4505-a065-1496dd3a85d2
+      nicheA: !<MappingBased.AssignableType_3> 84c1b6ab-379e-41bd-9857-ac5de36e1201
+      nicheALabels: !<MappingBased.AssignableType_4> 331baa82-6567-4a71-abaf-8b50fb8bd67a
+      nicheB: !<MappingBased.AssignableType_5> e80a4e9e-fc93-46ac-b93f-0a8be70cd47a
+      nicheBLabels: !<MappingBased.AssignableType_6> e1bcc50b-aced-44e7-ba42-c4a9ac8e80d6
+      sfxVolume: 0.700000
+      pressSettleSecs: 0.600000
+  ScriptTypes:
+    "":
+      {}
+- !<SceneObject/9d03b738-8d19-4a2a-9d3b-e06ec90d120b>
+  PrefabRemaps:
+    []
+  Name: FitUI
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -14.000000, z: -80.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 1f6c5c0b-3b1a-4505-a065-1496dd3a85d2
 - !<ScriptComponent/9f4e30ef-0a51-4284-9603-fe65dfcf940e>
   PrefabRemaps:
     []
@@ -609,6 +890,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/a1dc0903-64f8-4131-b156-57ea33a63cd4>
+  PrefabRemaps:
+    []
+  Name: App
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 64bcd285-948a-4448-94df-0fb0c424155a
 - !<SceneObject/a4b29652-e815-44df-9fef-50d5d3dfc4de>
   PrefabRemaps:
     []
@@ -835,6 +1131,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/dec1ab0a-fe31-4c62-a34c-a20aeac7c3b1>
+  PrefabRemaps:
+    []
+  Name: FitNicheALabels
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 331baa82-6567-4a71-abaf-8b50fb8bd67a
 - !<ScriptComponent/e09022d1-e2ae-46e2-b028-bc09d584b38f>
   PrefabRemaps:
     []
@@ -854,6 +1165,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/e15c28d1-b3eb-4149-99c3-d0a242c28915>
+  PrefabRemaps:
+    []
+  Name: FitNicheA
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -13.000000, y: 6.000000, z: -115.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> dec1ab0a-fe31-4c62-a34c-a20aeac7c3b1
+  Components:
+    - !<own> 84c1b6ab-379e-41bd-9857-ac5de36e1201
 - !<SceneObject/e1b7c693-3bd3-44b4-b13f-9f02d7819a54>
   PrefabRemaps:
     []
@@ -869,6 +1195,25 @@
     []
   Components:
     - !<own> e09022d1-e2ae-46e2-b028-bc09d584b38f
+- !<ScriptComponent/e1bcc50b-aced-44e7-ba42-c4a9ac8e80d6>
+  PrefabRemaps:
+    []
+  Name: LastPrintMeasureUI
+  Enabled: true
+  ScriptAsset: !<reference> 3a1af77b-feb1-4047-ab47-6d7c1d7474af
+  ScriptInputsDefault:
+    labelOffsetCm: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      caption: Niche B · 185.0 mm
+      labelOffsetCm: 2.200000
+      labelWidthCm: !<float> 22.000000
+      namePrefix: FitB
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/e399ed97-33f5-4676-891b-119fe82a7b73>
   PrefabRemaps:
     []
@@ -894,6 +1239,53 @@
     InvertRotation: false
   SurfaceOptions: !<SurfaceOptions>
     EnhanceWithNativeAR: false
+- !<ScriptComponent/e80a4e9e-fc93-46ac-b93f-0a8be70cd47a>
+  PrefabRemaps:
+    []
+  Name: LastPrintMeasureController
+  Enabled: true
+  ScriptAsset: !<reference> 6c5e3cd3-a09d-4f54-a5d2-10f4e46c2391
+  ScriptInputsDefault:
+    snapRadiusCm: true
+    panelColor: true
+    shelfColor: true
+    measureColor: true
+    dotDiameterCm: true
+    maxPinned: true
+    debugCollider: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      gapMm: !<float> 185.000000
+      panelWidthCm: !<float> 23.000000
+      panelHeightCm: !<float> 16.000000
+      snapRadiusCm: 1.500000
+      namePrefix: FitB
+      panelColor: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.180000}
+      shelfColor: !<Vec4> {x: 0.920000, y: 0.930000, z: 0.950000, w: 0.550000}
+      measureColor: !<Vec4> {x: 0.450000, y: 0.900000, z: 1.000000, w: 1.000000}
+      dotDiameterCm: 1.500000
+      maxPinned: !<float> 6.000000
+      debugCollider: false
+  ScriptTypes:
+    "":
+      {}
+- !<SceneObject/ec566475-78e9-4418-aa80-9e45a68f952d>
+  PrefabRemaps:
+    []
+  Name: FitNicheB
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 13.000000, y: 6.000000, z: -115.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 51a01226-6876-4c49-86a7-ed7ba1f8ff54
+  Components:
+    - !<own> e80a4e9e-fc93-46ac-b93f-0a8be70cd47a
 - !<ScriptComponent/ef88ffd2-dccf-45ab-a5ba-d9e9270b3c92>
   PrefabRemaps:
     []

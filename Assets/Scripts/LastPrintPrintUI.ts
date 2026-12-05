@@ -3,7 +3,7 @@
 //   switch (Print · Supports · Contact points) in a column on the left and the one-hand fallbacks
 //   (Turn 90°, Zoom 3x, Clear for the fit check) in a row under it. Groups fade in, never pop.
 //   Built from UIKit Button / FlexLayout.
-// Emits: onLayer(layer), onTurn, onZoom, onClear.
+// Emits: onLayer(layer), onTurn, onZoom, onClear, onHome (small Home button under the controls).
 // Must not: hold domain state or decide anything; LastPrintMain pushes everything it shows.
 import Event, { PublicApi } from 'InteractionKit.lspkg/Utils/Event';
 import { Button } from 'UIKit.lspkg/Scripts/Components/Button/Button';
@@ -69,6 +69,9 @@ export class LastPrintPrintUI extends BaseScriptComponent {
   readonly onZoom: PublicApi<void> = this.zoomEvent.publicApi();
   private readonly clearEvent = new Event<void>();
   readonly onClear: PublicApi<void> = this.clearEvent.publicApi();
+  private readonly homeEvent = new Event<void>();
+  /** The small Home button (LastPrintApp goes back to the home screen). */
+  readonly onHome: PublicApi<void> = this.homeEvent.publicApi();
 
   private tween = new Tweener();
   private assistantText!: Text;
@@ -76,6 +79,7 @@ export class LastPrintPrintUI extends BaseScriptComponent {
   private layerColumn!: SceneObject;
   private toolRow!: SceneObject;
   private clearRoot!: SceneObject;
+  private homeRoot!: SceneObject;
   private zoomButton!: Button;
   private zoomLabel: any = null;
   private layerButtons: Record<string, Button> = {};
@@ -172,6 +176,10 @@ export class LastPrintPrintUI extends BaseScriptComponent {
     this.makeButton(this.clearRoot, 'Clear', TINT_SECONDARY, tool, () => this.clearEvent.invoke());
     row.refreshChildren();
 
+    // Home: a small button of its own (always there, even before the pull), under the controls
+    this.homeRoot = createChildSceneObjectWithParentLayer('HomeButton', root);
+    this.makeButton(this.homeRoot, 'Home', TINT_SECONDARY, new vec2(4.6, 2.2), () => this.homeEvent.invoke());
+
     this.zoomLabel = this.findText(zoomObj);
     this.layerColumn.enabled = false;
     this.toolRow.enabled = false;
@@ -235,7 +243,12 @@ export class LastPrintPrintUI extends BaseScriptComponent {
     this.assistantRoot.getTransform().setLocalPosition(this.following ? new vec3(midX, h.y + 2.4, 0.5) : new vec3(midX, 8, 0.5));
     const layerY = -(h.y + this.gapCm + this.layerButtonHeightCm / 2);
     this.layerColumn.getTransform().setLocalPosition(new vec3(-h.x + this.layerRowW / 2, layerY, 0.5));
-    this.toolRow.getTransform().setLocalPosition(new vec3(-h.x + this.toolRowW / 2, layerY - this.layerButtonHeightCm - 0.7, 0.5));
+    const toolY = layerY - this.layerButtonHeightCm - 0.7;
+    this.toolRow.getTransform().setLocalPosition(new vec3(-h.x + this.toolRowW / 2, toolY, 0.5));
+    // under the tool row once placed; under the centre ring before the pull
+    this.homeRoot.getTransform().setLocalPosition(this.following
+      ? new vec3(-h.x + 2.3, toolY - this.layerButtonHeightCm - 0.6, 0.5)
+      : new vec3(0, -9, 0.5));
   }
 
   private track(): void {

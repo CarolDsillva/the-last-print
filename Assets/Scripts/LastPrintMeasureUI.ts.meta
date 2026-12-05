@@ -32,6 +32,7 @@
     caption: false
     labelOffsetCm: false
     labelWidthCm: false
+    namePrefix: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -44,6 +45,7 @@
     - caption: Stand-in for your wall spot · shelf gap 62.0 mm
       labelOffsetCm: 2.200000
       labelWidthCm: !<float> 24.000000
+      namePrefix: ""
   ScriptTypes:
     -
       {}
@@ -54,4 +56,5 @@
     - '// @input string caption = "Stand-in for your wall spot · gap 25.0 mm" {"hint":"Caption under the wall panel"}'
     - '// @input float labelOffsetCm = 2.2 {"hint":"Height of the verdict above the measure line (cm)", "widget":"slider", "min":0.5, "max":6, "step":0.1}'
     - '// @input float labelWidthCm = 24 {"hint":"Verdict label width (cm)", "widget":"slider", "min":10, "max":40, "step":1}'
+    - '// @input string namePrefix {"hint":"Prefix for the label names (keeps them unique when there is more than one wall panel)"}'
     - '// @ui {"widget":"group_end"}'

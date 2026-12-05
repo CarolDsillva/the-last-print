@@ -24,13 +24,17 @@ export class LastPrintMeasureUI extends BaseScriptComponent {
   @hint('Verdict label width (cm)')
   @widget(new SliderWidget(10, 40, 1))
   labelWidthCm: number = 24;
+
+  @input
+  @hint('Prefix for the label names (keeps them unique when there is more than one wall panel)')
+  namePrefix: string = '';
   @ui.group_end
 
   private labels: Label[] = [];
   private captionText: Text | null = null;
 
   onAwake(): void {
-    this.captionText = makeLabel(this.getSceneObject(), 'Caption', 30, 1.3, new vec4(0.85, 0.9, 0.97, 1));
+    this.captionText = makeLabel(this.getSceneObject(), this.namePrefix + 'Caption', 30, 1.3, new vec4(0.85, 0.9, 0.97, 1));
     this.captionText.text = this.caption;
     this.captionText.getSceneObject().getTransform().setLocalPosition(new vec3(0, 3.6, 2)); // just above the spot uprights, clear of the measure labels
   }
@@ -54,11 +58,11 @@ export class LastPrintMeasureUI extends BaseScriptComponent {
   }
 
   private makeOne(i: number): Label {
-    const root = global.scene.createSceneObject('MeasureLabel' + (i + 1));
+    const root = global.scene.createSceneObject(this.namePrefix + 'MeasureLabel' + (i + 1));
     root.setParent(this.getSceneObject());
-    const length = makeLabel(root, 'Length', 8, 1.2, LIGHT_TEXT);
+    const length = makeLabel(root, this.namePrefix + 'Length', 8, 1.2, LIGHT_TEXT);
     length.getSceneObject().getTransform().setLocalPosition(new vec3(0, 1.4, 0));
-    const verdict = makeLabel(root, 'Verdict', this.labelWidthCm, 1.4, LIGHT_TEXT);
+    const verdict = makeLabel(root, this.namePrefix + 'Verdict', this.labelWidthCm, 1.4, LIGHT_TEXT);
     return { root, length, verdict };
   }
 }
