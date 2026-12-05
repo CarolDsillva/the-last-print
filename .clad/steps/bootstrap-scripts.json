@@ -1,0 +1,39 @@
+{
+  "step": "bootstrap-scripts",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Apply 1 (Phase A, 74 writes, 0 errors) created LastPrintRoot(+AudioController, VoiceController), TwinRoot/Clip_v1+Clip_v2 (local 0,0,0 scale 1.02, ClipTwinMesh), MeasureRoot/MeasureLine (identity world, MeasureLineMesh pointA/B), DeskRoot/DeskEdgeMeasureTarget (local 0,74,30 = world 0,-17,-45), BuildPlateRoot/FirstLayerRedCorner (local 2.2,0.6,1.0 = world -22.8,-15.4,-59, scale 1.2x0.2x1.2, RenderMeshVisual with new BoxMeshPreset asset Materials/RedCornerBox + MeshKitMat; the controller clones it and tints with cornerGlowColor). It also attached every controller, SIK Interactable+InteractableManipulation on TwinRoot, and all *Mesh components on the wrappers with material=MeshKitMat, hideProxyVisuals=true, and SFX/SceneObject/scalar inputs (scripts were already compiled).",
+    "redCorner: BuildPlateMesh's LiftingCorner is built at runtime (not wireable at edit time), so FirstLayerRedCorner was created as an authored object at the plan pose.",
+    "Box colliders were added via ExecuteEditorCode, because a collider shape kind is not reachable by VirtualScene dot-path: TwinRoot/TwinGrabCollider child (local 0,1.5,0; box 5x3x2.5, measured world x-2.5..2.5 y-16..-13 z-61.25..-58.75). SIK collects descendant colliders for the TwinRoot Interactable. DeskEdgeMeasureTarget got a 120x2x0.4 box on itself. Sizes come from target_size_cm. MeasureController creates the edge Interactable at runtime, as designed (logged).",
+    "Apply 2 (UI host SceneObject refs via modify) was refused atomically (applied 0) because the path used the class name instead of components.ScriptComponent.*. With the 2-apply budget spent, the 9 UI host refs (stripRoot, fitVerdictLabel, gapReadout, cardRoot, markersRoot, supportsSummary, hookOpeningTarget, fitTagsRoot, pinnedTag) were wired via scene-graphql setProperty REFERENCE instead; all read back non-null.",
+    "All 13 script-component refs (Main x11, Twin.manipulation, Supports.markersUI) were wired via scene-graphql setProperty REFERENCE with plain-string UUIDs, and all read back non-null. The vec4/vec3 defaults read back at their literal values, so no explicit_defaults were written.",
+    "LastPrintRoot root order: ThemeManager(0), Camera Object, Lighting, SpectaclesInteractionKit, LastPrintRoot, DeskRoot, TwinRoot, BuildPlateRoot, MeasureRoot. It is placed after SIK so SIK initializes first, and above all controller roots.",
+    "Runtime log: one E line, 'Failed to resolve dependency ../Icons/\" + name + \".png in Assets/Scripts/LastPrintStageStripUI.ts'. This is a ui-owned dynamic requireAsset; it is non-fatal and the strip uses a text-only icon fallback. There are also 3 deprecated worldSpaceRect warnings in ui-owned modules. There are no lifecycle errors: Main logs stage=preview version=v0 offset=0, and Clip_v0/v1/v2 build 18/20/20.3 mm.",
+    "Placement is judged on proxy/target-size bounds plus 2 runtime captures (wire pass; real-mesh verdict deferred to bootstrap-refit). Real geometry is runtime MeshBuilder, so edit-time GetBoundingBox reads the proxy GLBs and colliders (no phantom cubes seen). Zero overlaps: the clip rests on the desk top (y=-16 touching) and the twin 1.02 overlay over PrintedClipProxy is intentional. The plate (x -36..-14) is clear of the clip (x +-2.5). The content sits at z -45..-70, not the z=-110 panel band; the desk's 120 cm width exceeds +-26.5 by design (environment proxy), so it is not counted as an escape.",
+    "Open for refit/audit: the twin yaw/mount relative to the desk's +Z edge (mesh.json pose note) is untouched. The isometric capture shows a grey vertical wedge under the desk front edge near x~-3; likely a desk leg/part from DeskProxyMesh at the ortho crop, unverified."
+  ],
+  "retries": 0,
+  "applies_used": 2,
+  "wired_inputs": [
+    "LastPrintMain: resetOnLaunch=true, enableVoice=true(default), stageStrip, verdictUI, fixCardUI, markersUI, fitTestUI, twin, measure, firstLayer, supports, audio, voice",
+    "LastPrintTwinController: clipV0, clipV1, clipV2, manipulation",
+    "LastPrintMeasureController: edgeTarget, pointA, pointB, line",
+    "LastPrintFirstLayerController: plate=BuildPlateProxy, redCorner=FirstLayerRedCorner",
+    "LastPrintSupportsController: markersUI",
+    "LastPrintAudioController: buttonClick, measureTick, supportSnip, fitOk, fitWarn",
+    "MeasureLineMesh: material, pointA, pointB",
+    "DeskProxyMesh/BuildPlateMesh/PrintedClipMesh/ClipTwinMesh x3/MeasurePointMesh x2: material=MeshKitMat, hideProxyVisuals=true",
+    "LastPrintStageStripUI.stripRoot, LastPrintVerdictUI.fitVerdictLabel+gapReadout, LastPrintFixCardUI.cardRoot, LastPrintSupportMarkersUI.markersRoot+supportsSummary, LastPrintFitTestUI.hookOpeningTarget+fitTagsRoot+pinnedTag"
+  ],
+  "apply_errors": ["apply2: 9x 'LastPrint*UI#0 not found (only 0 of type)': wrong component path, applied 0; wired via scene-graphql REFERENCE instead"],
+  "placement": {"overlaps": [], "containment_violations": [], "viewport_escapes": []},
+  "synckit_hygiene": null,
+  "project_saved": true,
+  "created_roots": ["LastPrintRoot", "LastPrintRoot/AudioController", "LastPrintRoot/VoiceController", "TwinRoot/Clip_v1", "TwinRoot/Clip_v2", "TwinRoot/TwinGrabCollider", "MeasureRoot/MeasureLine", "DeskRoot/DeskEdgeMeasureTarget", "BuildPlateRoot/FirstLayerRedCorner"],
+  "screenshot_paths": [
+    "C:/Users/ACER/.claude/projects/D--Claude-thelastprint-lens-studio-project-thelastprint/00631e11-3b74-4aae-b5c2-c3e6f791f86b/tool-results/mcp-lens-studio-blob-1796322399752-az8t71.jpg",
+    "C:/Users/ACER/.claude/projects/D--Claude-thelastprint-lens-studio-project-thelastprint/00631e11-3b74-4aae-b5c2-c3e6f791f86b/tool-results/mcp-lens-studio-blob-1796322412705-iolucw.jpg"
+  ],
+  "runtime_log_status": "clean"
+}

@@ -2,5 +2,7 @@
   "name": "the-last-print-core",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --import ./tests/resolve-ts.mjs --test \"tests/core/*.test.ts\"" }
+  "scripts": {
+    "test": "node --import ./tests/resolve-ts.mjs --test \"tests/core/*.test.ts\""
+  }
 }

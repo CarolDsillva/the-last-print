@@ -1,74 +1,114 @@
 ---
-status: approved
+status: draft
 ---
 
 # Design brief: The Last Print
 
-<!-- Filled in by plan-lens from the learner's design doc (docs/2026-12-03-thelastprint-design.md). Values the learner did not choose are marked (default). -->
+<!-- Filled in by plan-lens from the learner's refocus (2026-12-04, v3). Values the learner did not choose are marked (default). Replaces the shelf/bracket version (kept at commit 7374181) and the four-stage version (commit a90cc1f). -->
+
+## Two modes (v4, Dec 5)
+The Lens now opens on a **home screen**: "The Last Print" in clean light type, "Your 3D printing assistant." under it, and two large glass cards side by side, each with its model floating and slowly turning above it. Cards glow softly on hover and press; everything fades and eases in over about 300 ms. Each mode has a small **Home** button that returns here (a mode keeps its state while you are away).
+
+1. **Preview & Fit**: "See it at real size and check it fits." The learner's own model, a perfume shelf (`exports/perfume_shelf.stl`, converted by `tools/stlToGlb.mjs` to `Assets/Prints/perfume-shelf.glb`), appears as the same glowing translucent hologram at true size, **upright in its real use position**: floor plate down so bottles would stand on it, back panel toward the wall stand-in, the 174 mm length along the wall. True size is 17.4 × 5.95 × 6.4 cm (W × H × D). It rests on a desk stand-in in front of a wall stand-in with two niches: **Niche A, 170 mm** (red: "4.3 mm too wide · scale to 97%") and **Niche B, 185 mm** (green: "fits, 10.7 mm spare").
+   - Hands (IK InteractableManipulation): grab to move, free one-hand rotation, two-hand pinch-apart scaling, all smoothed.
+   - One-hand controls that also work with the mouse in the preview: a **rotation ring** around the model (drag sideways to turn about up, up/down to tilt) and a **zoom handle** (drag up-right to grow, down-left to shrink). No Turn 90° button in this mode.
+   - A clearly labelled **True size** button eases back to 100 %, keeps position and rotation, and settles the model onto the desk. A badge says "True size · 100%" (green) or "Zoomed 240% · not true size" (amber).
+   - The pinch-measure verdict appears only at true size; when zoomed the assistant says "Tap True size to check the fit."
+2. **Support Removal Guide**: "Step by step, without breaking your print." Unchanged from v3 (below): the Support Test part, its 11 tree supports, 5 steps, the pliers animation and the 3x guide zoom.
+
+In both modes the real version would recognise the print with the glasses' camera; the preview uses stand-ins and says so.
 
 ## The one spatial moment
-Standing at the desk with a freshly printed cable clip, flush cutters in hand, the user sees the twin laid over the print: supports in orange, the thin hook in red, and numbered markers showing what to cut next. They say "next" (or pinch the marker), the cut support fades, and the next marker pulses. Around that moment sits a full loop: Preview → First layer → Supports → Fit test, and the Fit test result produces a v2 twin back in Preview.
+The user has just printed a curved tube on their FDM printer in PLA, covered in tree supports. A small glowing hologram of the print floats at the side of their workspace. They grab it and pull it to the centre; it snaps there and grows to true size, supports and all. Then, like a training scenario, it walks them through taking the supports off: the trees for this step glow and pulse, a pliers animation shows exactly how to grip, twist and lift, and a thin glass card says "Step 2 of 6" with one how-to line, while their hands do it on the real print. After the last, careful step under the low end: "All supports off."
 
 ## Why it belongs on glasses
-- Uses: draws in the world (the twin sits on the desk and the print at 1:1 scale) and leaves your body free (hands hold the print and the cutters; eyes stay on the part).
-- Why it's better than the phone or laptop version: support removal and fit checks happen with both hands busy and eyes on a 5 cm part. A laptop makes you look away and put the cutters down at every step.
+- Uses: draws in the world (the print and its supports at true size, next to the real part) and leaves your body free (both hands hold the print and the pliers while the step stays in view).
+- Why it's better than the phone or laptop version: support removal needs both hands and eyes on a 10 cm part; a screen makes you put the pliers down and look away at every step, and can't show which tree on *your* part is next at real size.
 
 ## Product or overlay
-- Type: overlay. The guidance responds to a real print, a real bed and a real desk edge.
-- What the real version would sense: the printed part, the build plate and the first-layer defect, plus support positions on the real print.
-- Stand-in for the preview: all of it is authored data for one demo print (a desk-edge cable clip, versions v0 18.0 mm, v1 20.0 mm, v2 20.3 mm hook opening). The "real print", "build plate" and "desk" are 3D proxies placed in the room. The fit-test result is a tag the user picks. The Lens shows a small "Simulated detection" note on the stage strip in every stage. Only the desk-edge gap is measured live, by pinching two points.
+- Type: overlay. It guides work on a real printed part (guide) and places the model at true size where it will live (Preview & Fit).
+- What the real version would sense: the real printed tube and where its supports are, recognised by the glasses' camera.
+- Stand-in for the preview: the print is a 3D stand-in with procedurally built tree supports from a data list (first guess, later updated from the learner's slicer screenshot). The fit check measures a virtual wall spot stand-in. The Lens and the demo video say plainly that the real version would recognise the print with the camera.
+
+## The print
+- **Update (learner, Dec 4 late): the print is the learner's own STL, `obj_1_Support Test.stl` (copied to `exports/support_test.stl`): an overhang test, 29 × 20 × 20 mm, a 9 mm pillar with a 20 mm arm cantilevered sideways whose 20 × 20 mm underside (14.9 mm above the plate) carries the tree supports. It replaces the curved tube below. The guide has 5 steps (default): outer free-edge trees first, then toward the pillar, then the middle of the underside, and last the dense, careful group at the pillar junction.**
+- One object only: a curved tube / arch. A thick tube that starts low on one side and curves up and over to the other end, about 9 cm long (default), tube diameter about 1.4 cm (default).
+- Printed on FDM in PLA with tree (organic) supports. STL exported to `exports/` for printing.
+
+## The supports
+- PLA tree / organic supports in the style and colours of `docs/reference-supports.png` (a resin example; adapt it to PLA trees). The reference files are not in the repo yet; until they arrive, follow the description here.
+- Each tree starts from a small round footprint on the build plate (no resin pads or raft). Light grey trunks rise and split into thinner branches; each branch ends in a small magenta contact tip under the print.
+- A denser group of short branches under the low end of the tube.
+- Built procedurally from a data list: footprint position, branch path, tip positions, step number. Updatable later.
 
 ## Where things live
-- Where the user is looking during the main task: down and forward at the desk, about 60 cm away, roughly 30° below eye level. (default)
-- Desk proxy: 120 × 60 cm top, 75 cm high, near edge 45 cm in front of the user, with a 2.0 cm thick front edge to measure. (default)
-- Twin: translucent white (35 % opacity), 1:1 scale (about 5 × 3 cm), placed on the desk about 60 cm in front of the user, grab-able. (default placement)
-- Measure points: two small spheres (1.5 cm) that drop where the user pinches on the desk edge, joined by a thin line with the gap in mm. (default)
-- Fit verdict label: 3 cm above the twin, facing the user, text height about 1.2 cm, e.g. "Opening 18.0 mm · edge 20.0 mm · 2.0 mm too tight". The hook faces turn red (too tight) or green (fits). (default sizes)
-- Build-plate proxy (First layer): 22 × 22 cm plate on the desk, 25 cm to the left of the twin, with the clip's first-layer outline drawn on it. The flagged corner glows red, and a fix card (about 10 × 5 cm) is anchored at that corner: "Corner lifting → Raise bed temp +5 °C, then continue", with *Continue* / *Stop print* buttons. (default)
-- Printed-clip proxy (Supports): a solid clip with support geometry, on the desk where the twin was. The twin overlays it. Each support is orange; the hook is red. (default)
-- Support markers: numbered discs 3 cm across, fanned out 5–6 cm from their support on thin leader lines so they don't overlap on a 5 cm part. The current marker pulses and shows its reason underneath (e.g. "under the hook: cut last, fragile"). (default)
-- Fit-test tags: three 4 cm buttons (*too tight* / *too loose* / *misaligned*) in a small arc beside the hook opening. The chosen tag stays pinned to the hook, with the suggestion next to it, e.g. "Hook opening +0.3 mm (learned for this printer)". (default)
-- Stage strip: a small strip 8 cm below the twin (Preview · First layer · Supports · Fit), with the current stage lit. It follows the twin, never the head. The stage's main action button (*Adjust to fit*, *Print it*, *Continue*, *Done*, *Make v2*, *Reset loop*) sits on the strip. (default)
+- Where the user is looking: forward and slightly down, at the print about 55–65 cm away, a little below eye level, as if it sat on their bench. (default)
+- Start position: the print floats small (about 35% size) at the side of the workspace, about 25 cm to the right of centre. (default)
+- Centre snap zone: a soft glowing ring at the centre of the workspace, about 60 cm ahead. Pulling the print into it snaps it there and grows it to true size over about 0.6 s. (default)
+- Layer switch: three small glass buttons (Print · Supports · Contact points) in a column beside the print on the left, attached to the print. (default)
+- Step card: one thin glass card beside the print on the right, attached to the print: "Step N of 6", a progress bar, one how-to line, and Done · Replay · Back buttons. (default)
+- Assistant line: one short line of light text above the print, always following it. (default)
+- Fit check: a wall-spot stand-in panel with a gap, to the side; pinch its two marked edges to measure. (default; carried over from the previous version)
+- Everything is attached to the print, never to the head. At most one card plus the layer switch is shown at once.
 
 ## Hands and input
-- Move the twin: grab (pinch and drag).
-- Measure the gap: pinch two points on the desk edge.
-- Stage actions: pinch the buttons on the stage strip and the fix card.
-- Advance supports: pinch the pulsing marker. Go back: pinch a *Back* button on the strip.
-- Fit test: pinch the hook opening, then pinch one of the three tags.
-- Targets are big and highlight when aimed at.
-- Voice and the buttons that do the same jobs: "next" = pinch marker; "back" = *Back*; "too tight" / "too loose" / "misaligned" = the three tag buttons. Pinch alone must complete every stage.
+- Start: grab the small print and pull it to the centre.
+- Move: grab and drag.
+- Rotate and zoom: two hands, as asked. Zoom is only for a closer look and eases back to true size when released. Because two-hand gestures can't be shown with a mouse in the preview, small one-hand fallbacks sit beside the print: Turn (90°) and a Zoom toggle (2×, then back to true size). (default)
+- Fit check: pinch the two edges of the wall-spot gap; verdict green fits / amber tight / red too big, using the print's rotation and true size.
+- Layers: pinch Print, Supports or Contact points.
+- Removal guide: pinch Done (next step), Replay (repeat the animation), Back (restore the previous step).
+- Targets are big and glow when aimed at. Voice: none.
 
 ## When things show
-- Fit verdict: shows after the second measure point, hides when leaving Preview.
-- Measure points and line: show while measuring, then stay until the next measure or leaving Preview.
-- Build plate and fix card: only in First layer.
-- Support markers: only in Supports. Only the current marker pulses and shows its reason; the others are small and dim. A removed support fades out in under 300 ms. After the sixth: "6 supports removed · hook untouched" on the twin.
-- Tag buttons: show after pinching the hook opening in Fit test, hide once a tag is chosen. The pinned tag and suggestion stay until *Make v2*.
-- Stage strip: always with the twin.
-- If something needs attention out of view: nothing is out of view by design. Everything sits on the desk within about 40 cm of the twin. (default)
+- Before the pull: only the small print and a hint: "Grab the print and pull it to the centre."
+- After the snap: the assistant greets with the next step, and the layer switch and step card fade in.
+- Before step 1: "Let the print cool fully first: PLA supports come off cleaner cold."
+- Each step: that step's trees glow and pulse, others dim; a ~1.5 s animation plays (a pliers icon grips the trunk near the plate, twists a quarter turn and lifts the tree away, the tree fades out, small marks glow briefly where its tips touched); then the Lens waits for Done.
+- Safe order (6 steps, default count):
+  1. Outer trees on the high end (easy to reach; frees up access).
+  2–4. The remaining trees, working from the high end toward the low end.
+  5. Branches under the underside of the curve.
+  6. The dense group under the low end. It touches a visible surface, so it is marked "careful".
+- How-to lines: normal steps "Grip the trunk low with pliers and twist. Don't pull straight up." or "Snip stubborn tips with flush cutters, close to the print."; careful step "Go slowly here. Support the print with your other hand."
+- Finish: "All supports off. Clean the marks with a deburring tool or 220-grit sandpaper. A quick pass with a heat gun removes white stress marks."
+- Contact points layer: only glowing dots where branch tips touch the print.
+- Motion eases in and out (about 300 ms); nothing pops; layers fade. A soft glow pulse marks what to act on next. Small sound cues on Done and at the finish.
+
+## Look and feel
+- Holographic, clean, futuristic. The print glows, is slightly translucent and has a thin light outline.
+- Thin glass cards, light text, cyan and white accents. The display is additive: light, glowing colours, never dark panels.
+- Flow and look follow the learner's references: `docs/ref-1.mp4` (a hand-controlled 3D map: zoom, rotate, switch layers by hand) and `docs/ref-2.mp4` (pull a device to the centre of the workspace to start a step-by-step training scenario).
 
 ## Done criteria
-Each one can be checked in Lens Studio's preview.
-1. Pinch-grab moves the twin. Pinching two points on the desk edge with v0 shows "Opening 18.0 mm · edge 20.0 mm · 2.0 mm too tight" on the twin, with the hook faces red. *Adjust to fit* switches to v1 and shows a green "fits".
-2. *Print it* opens First layer: the bed shows the first-layer outline with a red corner and the fix card anchored there; *Continue* goes to Supports.
-3. In Supports, supports are orange and the hook is red. Marker 1 pulses with its reason. Pinching the marker (or saying "next") fades that support and pulses the next. After 6 steps, "6 supports removed · hook untouched" appears. *Back* restores the last support.
-4. In Fit test, pinching the hook opening offers the three tags. *too tight* pins the tag and shows "Hook opening +0.3 mm (learned for this printer)". *Make v2* returns to Preview with the v2 twin, and the verdict uses the learned +0.3 mm offset.
-5. *Reset loop* returns to v0 in Preview with no learned offset.
+Each one can be checked in Lens Studio's preview, with a screenshot.
+1. The print starts small at the side; pulling it to the centre grows it to true size.
+2. Supports look like PLA tree supports in the reference colours: footprints, grey trunks and branches, magenta tips, and a denser group under the low end.
+3. The layer switch shows Print / Supports / Contact points.
+4. Every removal step plays its animation; Done, Replay and Back work; the finish message shows after the last step.
+5. Move, rotate, zoom and the fit check work on the print.
+
+### v4 done criteria
+1. The home screen is polished, with two cards and turning models.
+2. Preview & Fit shows the shelf upright at true size.
+3. Free rotation (ring) and smooth zoom (handle) work.
+4. True size animates back to 100 %, the badge updates, and the fit check works again.
+5. The guide is unchanged and works end to end (v3 criteria 1–5, entered from the home screen).
+6. Home works from both modes.
 
 ## Out of scope
-- Recognizing a real print, bed or defect from the camera.
-- Slicer integration, G-code, printer control.
-- Loading other models. Only the clip, in v0, v1 and v2.
-- A real support-ordering algorithm. The order is authored, and the reasons are shown.
-- Fit against a mating part. Fit is only against a measured gap.
+- Recognising the real print or its supports from the camera (stand-in only).
+- Slicing, G-code, printer control, loading your own models.
+- A real support-ordering algorithm: the order is authored.
+- Everything from earlier versions: shelf, vase, phone stand, wall bracket, stage strip, first layer, fit-test tags, v2 versions, voice.
 
 ## Risks and open questions
-- Simulated detection: the whole overlay runs on authored data. The video and write-up must say so plainly.
-- Voice may not work in the preview. Every voice command has a pinch path, and the video can use pinch.
-- Persistence: the learned offset is saved to persistent storage, but surviving a close-and-reopen can't be shown in the preview. Within one run it's a done criterion; across sessions it's a risk.
-- At 1:1, the clip is about 5 cm wide. Fanned-out markers keep targets pinchable, but reading the hook colours from 60 cm is "feel unproven".
-- Pinch-to-measure precision with a mouse: a gap under 2 mm or over 200 mm shows "Measure again" instead of a verdict.
+- Simulated detection: the print and supports are stand-ins. The video and write-up must say the real version would recognise the print with the camera.
+- The reference files (`docs/reference-supports.png`, `docs/ref-1.mp4`, `docs/ref-2.mp4`) are not in the repo yet; the look follows the written description until they arrive.
+- Support layout is a first guess until the learner's slicer screenshot arrives; it is data in `Assets/Scripts/core/`.
+- Two-hand rotate and zoom can't be tried with a mouse in the preview; the Turn and Zoom buttons carry the demo. Two-hand feel is "feel unproven".
+- Pinch targets: in the preview, the simulated hand only reliably hits large, non-overlapping targets aimed at directly. Keep targets big and separate.
+- Amber (tight) fit was only proven by unit tests last time; the simulated slider is too coarse to hit the band.
 
 ## Build notes for CLAD
 - Build for SPECS so it runs and can be demonstrated in Lens Studio's preview. No SPECS device is available.
@@ -79,6 +119,8 @@ Each one can be checked in Lens Studio's preview.
 - Get the basic flow working first, then add detail.
 - Write LEAF scenarios for each done criterion, run them in preview, and report which pass. Say which criteria have no test.
 - Don't record, identify, or follow people.
+- The project is on the 4.0 package line: InteractionKit 4.0 and UIKit 4.0 are SIK and UI Kit under their new names (`import {IK} from "InteractionKit.lspkg/IK"`). Don't install the legacy SpectaclesInteractionKit / SpectaclesUIKit packages.
+- Adapt `SupportSequence` and the fit verdict in `Assets/Scripts/core/`, with tests for the step order and step logic; keep `npm test` passing. Commit after each working step with no Claude author or co-author lines.
 
 ## After the build: judge it
 This part is for you, after CLAD finishes.

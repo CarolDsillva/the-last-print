@@ -1,0 +1,96 @@
+- !<AssetImportMetadata/34c5c474-6eef-48b4-bab9-5a2d24bf56cd>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 8029d668-8cbe-463e-bb47-d7c18fa46ddd
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 8029d668-8cbe-463e-bb47-d7c18fa46ddd
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 6a87dc00-c3db-4514-aac3-643eef4ebae2
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/6a87dc00-c3db-4514-aac3-643eef4ebae2>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 206e036b-436c-4084-a57c-0c7749865e1a
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    debugColliders: false
+    degPerCm: false
+    desk: false
+    deskColor: false
+    edgeColor: false
+    handleColor: false
+    printColor: false
+    ringScale: false
+    shelfEdges: false
+    shelfMesh: false
+    startYawDeg: false
+    trueSizeMs: false
+    zoomPerCm: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - shelfMesh: !<reference.RenderMesh> 00000000-0000-0000-0000-000000000000
+      shelfEdges: !<reference.RenderMesh> 00000000-0000-0000-0000-000000000000
+      desk: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      printColor: !<Vec4> {x: 0.700000, y: 0.930000, z: 1.000000, w: 0.600000}
+      edgeColor: !<Vec4> {x: 0.900000, y: 1.000000, z: 1.000000, w: 1.000000}
+      handleColor: !<Vec4> {x: 0.300000, y: 0.850000, z: 1.000000, w: 0.850000}
+      deskColor: !<Vec4> {x: 0.850000, y: 0.930000, z: 1.000000, w: 0.160000}
+      startYawDeg: !<float> 28.000000
+      ringScale: 1.300000
+      degPerCm: !<float> 6.000000
+      zoomPerCm: 0.090000
+      trueSizeMs: !<float> 450.000000
+      debugColliders: false
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">Shelf – your model: grab, turn, zoom, True size</span>"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"References"}'
+    - '// @input Asset.RenderMesh shelfMesh {"hint":"The model mesh (Assets/Prints/perfume-shelf.glb > PerfumeShelf)"}'
+    - '// @input Asset.RenderMesh shelfEdges {"hint":"Its sharp-edge outline (Assets/Prints/perfume-shelf-edges.glb, from tools/stlEdgesToGlb.mjs)"}'
+    - '// @input SceneObject desk {"hint":"Desk stand-in: its position is the top of the surface the model settles on"}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Look"}'
+    - '// @input vec4 printColor = "{0.78, 0.97, 1, 0.62}" {"hint":"Hologram body colour (translucent)", "widget":"color"}'
+    - '// @input vec4 edgeColor = "{0.9, 1, 1, 1}" {"hint":"Edge outline colour", "widget":"color"}'
+    - '// @input vec4 handleColor = "{0.3, 0.85, 1, 0.8}" {"hint":"Turntable ring and zoom knob (hover makes them brighter)", "widget":"color"}'
+    - '// @input vec4 deskColor = "{0.85, 0.93, 1, 0.32}" {"hint":"Desk stand-in", "widget":"color"}'
+    - '// @input float startYawDeg = 28 {"hint":"Turn at the start (degrees about up) so the lip, floor and back panel read", "widget":"slider", "min":-60, "max":60, "step":1}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Handling"}'
+    - '// @input float ringScale = 1.3 {"hint":"Ring size relative to the model footprint", "widget":"slider", "min":1.05, "max":2, "step":0.05}'
+    - '// @input float degPerCm = 9 {"hint":"Ring: degrees of turn per cm the hand moves", "widget":"slider", "min":1, "max":20, "step":0.5}'
+    - '// @input float zoomPerCm = 0.15 {"hint":"Zoom knob: zoom grows by e^(k x cm moved)", "widget":"slider", "min":0.02, "max":0.3, "step":0.01}'
+    - '// @input float trueSizeMs = 450 {"hint":"True size: ease-back duration (ms)", "widget":"slider", "min":150, "max":1500, "step":50}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Debug"}'
+    - '// @input bool debugColliders {"hint":"Draw the pinch-target colliders"}'
+    - '// @ui {"widget":"group_end"}'

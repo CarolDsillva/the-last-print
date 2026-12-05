@@ -1,0 +1,69 @@
+- !<AssetImportMetadata/21c4a71f-8e85-46a7-a702-a02dc4a60424>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 3f6577a9-485c-4cdb-b714-723c6dfc3910
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 3f6577a9-485c-4cdb-b714-723c6dfc3910
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 17359670-1aef-4f62-a0fe-2b758622b7d4
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/17359670-1aef-4f62-a0fe-2b758622b7d4>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 7b914b1a-5328-455c-8af1-081f64782f3a
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    assistantWidthCm: false
+    assistantYCm: false
+    columnOffsetCm: false
+    gapCm: false
+    glassColor: false
+    printItSizeCm: false
+    rowCm: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - columnOffsetCm: !<Vec2> {x: 15.000000, y: 1.000000}
+      assistantYCm: !<float> 10.000000
+      assistantWidthCm: !<float> 30.000000
+      rowCm: !<Vec2> {x: 8.600000, y: 2.500000}
+      gapCm: 0.600000
+      glassColor: !<Vec4> {x: 0.750000, y: 0.920000, z: 1.000000, w: 0.120000}
+      printItSizeCm: !<Vec2> {x: 10.400000, y: 2.300000}
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">Fit UI – assistant line, size badge, True size, Clear, Home</span>"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Settings"}'
+    - '// @input vec2 columnOffsetCm = {12.5,2} {"hint":"Where the glass column sits, relative to this object (cm)"}'
+    - '// @input float assistantYCm = -13 {"hint":"Height of the assistant line relative to this object (cm)", "widget":"slider", "min":-20, "max":20, "step":0.5}'
+    - '// @input float assistantWidthCm = 28 {"hint":"Assistant line width (cm)", "widget":"slider", "min":16, "max":50, "step":1}'
+    - '// @input vec2 rowCm = {8.6,2.5} {"hint":"Width x height of every row in the column (cm)"}'
+    - '// @input float gapCm = 0.6 {"hint":"Gap between rows and the glass padding (cm)", "widget":"slider", "min":0.2, "max":1.5, "step":0.05}'
+    - '// @input vec4 glassColor = "{0.75, 0.92, 1, 0.12}" {"hint":"Glass fill (light, low opacity)", "widget":"color"}'
+    - '// @input vec2 printItSizeCm = {10.4,2.3} {"hint":"The \"Print it → Support guide\" link under the column (cm)"}'
+    - '// @ui {"widget":"group_end"}'

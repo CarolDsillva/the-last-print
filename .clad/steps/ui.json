@@ -1,0 +1,39 @@
+{
+  "step": "ui",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Project is on the LEGACY package line (SpectaclesUIKit 2.0.0 / SpectaclesInteractionKit 2.0.0). Imports use SpectaclesUIKit.lspkg/ and SpectaclesInteractionKit.lspkg/, and the theme is 'SnapOS3', not 4.0 'System3'. Checked-in UIKitHelpers.ts failed the version gate (stamped 4.0.0), so it was not copied; each module is self-contained.",
+    "Surfaces the plan marks container 'frame' (StageStrip, FixCard, PinnedTag) use a RoundedRectangle backing, not UIKit Frame. On this line Frame adds its own drag/manipulation, billboard and a 4 cm margin, which would detach the strip and cards from the twin.",
+    "Host roots (StageStrip, FitVerdictLabel, GapReadout, FixCard, MarkersRoot, SupportsSummary, HookOpeningTarget, FitTagsRoot, PinnedTag) are expected to be scene-authored by bootstrap-ui; each is an @input @allowUndefined with a fallback name search, and the module fails closed (logs, no-op) if one is missing. Named leaf children (PrimaryActionButton, SecondaryActionButton, BackButton, StageChip_*, SimulatedDetectionNote, FixContinueButton, FixStopButton, Marker1..6, MarkerReason, TagTooTight/TooLoose/Misaligned, PinnedTagSuggestion) are created at runtime as UIKit controls on those hosts, using the exact leaf names.",
+    "HookOpeningTarget: the pinchable UIKit Button (and its collider) is on the runtime child HookOpeningTarget/HookOpeningButton, not on the root. A LEAF pinch must target HookOpeningButton or hit the child collider.",
+    "The MarkerReason label and the PinnedTag/FitTags plates are not billboarded; only FitVerdictLabel and GapReadout yaw-billboard to the camera.",
+    "LastPrintSupportMarkersUI: the script toggles a runtime child MarkersRoot/MarkersContainer for setVisible, so the script's own SceneObject stays enabled.",
+    "Runtime not verified in this step: the scene roots and ScriptComponents are not attached yet (bootstrap-ui owns that). Text legibility, layout and depth separation were applied by construction (backing at z 0, content at +0.1 cm) and not checked visually."
+  ],
+  "retries": 0,
+  "modules": [
+    {"path": "Assets/Scripts/LastPrintStageStripUI.ts", "class_name": "LastPrintStageStripUI", "root": "TwinRoot/StageStrip",
+     "public_methods": ["setStage(stage: 'preview'|'firstLayer'|'supports'|'fitTest'): void", "setPrimaryAction(action: 'adjustToFit'|'printIt'|'continue'|'done'|'makeV2'|'resetLoop'|null, enabled: boolean): void", "setSecondaryAction(action: 'adjustToFit'|'printIt'|'continue'|'done'|'makeV2'|'resetLoop'|null): void", "setBackVisible(visible: boolean): void", "setNote(text: string): void"],
+     "events": ["onAction: PublicApi<{ action: 'adjustToFit'|'printIt'|'continue'|'done'|'makeV2'|'resetLoop' }>", "onBack: PublicApi<void>"],
+     "exports": ["StripStage", "StripAction"], "inputs": ["stripRoot (SceneObject, optional)", "stripWidthCm", "stripHeightCm", "backingColor", "backingBorderColor", "litUnderlineColor", "noteColor"]},
+    {"path": "Assets/Scripts/LastPrintVerdictUI.ts", "class_name": "LastPrintVerdictUI", "root": "TwinRoot/FitVerdictLabel + MeasureRoot/GapReadout",
+     "public_methods": ["showVerdict(text: string, kind: 'tight'|'fits'|'loose'|'remeasure'): void", "hideVerdict(): void", "showGapReadout(text: string, worldPos: vec3): void", "hideGapReadout(): void"],
+     "events": [], "exports": ["VerdictKind"], "inputs": ["FitVerdictLabel/GapReadout SceneObjects (optional)", "textHeightCm", "tightColor", "fitsColor", "looseColor", "remeasureColor", "gapReadoutColor", "showBacking"]},
+    {"path": "Assets/Scripts/LastPrintFixCardUI.ts", "class_name": "LastPrintFixCardUI", "root": "BuildPlateRoot/FixCard",
+     "public_methods": ["showFixCard(issue: string, fix: string, anchorWorldPos: vec3): void", "hideFixCard(): void", "setStatus(text: string | null): void"],
+     "events": ["onContinue: PublicApi<void>", "onStopPrint: PublicApi<void>"], "inputs": ["cardRoot (SceneObject, optional)"]},
+    {"path": "Assets/Scripts/LastPrintSupportMarkersUI.ts", "class_name": "LastPrintSupportMarkersUI", "root": "TwinRoot/MarkersRoot + TwinRoot/SupportsSummary",
+     "public_methods": ["setMarkers(markers: { id: string; number: number; reason: string; supportLocal: vec3 }[]): void", "setCurrent(id: string | null): void", "setRemoved(ids: string[]): void", "showSummary(text: string): void", "hideSummary(): void", "setVisible(visible: boolean): void"],
+     "events": ["onMarkerPinched: PublicApi<{ id: string }>"], "exports": ["MarkerSpec"], "inputs": ["markersRoot (optional)", "supportsSummary (optional)", "fanRadiusCm", "pulseHz", "dimScale", "dimAlpha"]},
+    {"path": "Assets/Scripts/LastPrintFitTestUI.ts", "class_name": "LastPrintFitTestUI", "root": "TwinRoot/HookOpeningTarget + TwinRoot/FitTagsRoot + TwinRoot/PinnedTag",
+     "public_methods": ["showHookTarget(): void", "hideHookTarget(): void", "showTags(): void", "hideTags(): void", "showPinnedTag(tagLabel: string, suggestion: string): void", "hidePinnedTag(): void", "resetView(): void"],
+     "events": ["onHookPinched: PublicApi<void>", "onTagChosen: PublicApi<{ tag: 'tooTight'|'tooLoose'|'misaligned' }>"], "exports": ["FitTag"], "inputs": ["HookOpeningTarget/FitTagsRoot/PinnedTag SceneObjects (optional)", "sizes", "colors", "leaderTargetTwinLocal"]}
+  ],
+  "icons_used": ["Assets/Icons/arrow_back.png", "Assets/Icons/straighten.png", "Assets/Icons/print.png", "Assets/Icons/play_arrow.png", "Assets/Icons/check_circle.png", "Assets/Icons/upgrade.png", "Assets/Icons/restart_alt.png", "Assets/Icons/stop_circle.png", "Assets/Icons/compress.png", "Assets/Icons/expand.png", "Assets/Icons/swap_horiz.png"],
+  "text_only_fallbacks": ["stage chips (text by design)", "verdict label and gap readout (raw colored Text)", "fix card issue line (warning icon not used)", "support markers (number only; content_cut not used)", "HookOpeningButton ('+' glyph)", "pinned tag (info icon omitted)", "any button whose icon requireAsset throws drops to text only (logged once)"],
+  "ui_packages": {
+    "UIKit": {"installed_version": "2.0.0 (SpectaclesUIKit, legacy name)", "contract": "references/uikit-4.0.md", "imports_verified": true},
+    "InteractionKit": {"installed_version": "2.0.0 (SpectaclesInteractionKit, legacy name)"}
+  }
+}

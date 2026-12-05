@@ -1,0 +1,87 @@
+- !<AssetImportMetadata/4a39a73d-d89c-4279-bc09-0be6128ccac3>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 6c5e3cd3-a09d-4f54-a5d2-10f4e46c2391
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 6c5e3cd3-a09d-4f54-a5d2-10f4e46c2391
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> cb86a59f-c8a7-41d4-9958-a348ce81b346
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/cb86a59f-c8a7-41d4-9958-a348ce81b346>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: e5f95eb9-42c3-46de-aec0-1d6f650d6634
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    debugCollider: false
+    dotDiameterCm: false
+    gapMm: false
+    maxPinned: false
+    measureColor: false
+    namePrefix: false
+    panelColor: false
+    panelHeightCm: false
+    panelWidthCm: false
+    shelfColor: false
+    snapRadiusCm: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - gapMm: !<float> 62.000000
+      panelWidthCm: !<float> 50.000000
+      panelHeightCm: !<float> 40.000000
+      snapRadiusCm: 1.500000
+      namePrefix: ""
+      panelColor: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 0.180000}
+      shelfColor: !<Vec4> {x: 0.920000, y: 0.930000, z: 0.950000, w: 0.550000}
+      measureColor: !<Vec4> {x: 0.450000, y: 0.900000, z: 1.000000, w: 1.000000}
+      dotDiameterCm: 1.500000
+      maxPinned: !<float> 6.000000
+      debugCollider: false
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">Wall panel – stand-in for the real spot</span>"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Spot"}'
+    - '// @input float gapMm = 25 {"hint":"Width of the shelf gap between the two uprights, in mm (the spot being checked)", "widget":"slider", "min":20, "max":300, "step":0.5}'
+    - '// @input float panelWidthCm = 50 {"hint":"Panel width (cm)", "widget":"slider", "min":20, "max":80, "step":1}'
+    - '// @input float panelHeightCm = 40 {"hint":"Panel height (cm)", "widget":"slider", "min":20, "max":60, "step":1}'
+    - '// @input float snapRadiusCm = 1.5 {"hint":"Snap a pinch onto a spot edge when it lands within this distance (cm). 0 = off", "widget":"slider", "min":0, "max":4, "step":0.1}'
+    - '// @input string namePrefix {"hint":"Prefix for the pinch-target names (keeps them unique when there is more than one wall panel)"}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Look"}'
+    - '// @input vec4 panelColor = "{1, 1, 1, 0.18}" {"hint":"Panel board colour (light, low opacity on the additive display)", "widget":"color"}'
+    - '// @input vec4 shelfColor = "{0.92, 0.93, 0.95, 0.55}" {"hint":"Shelf and uprights colour", "widget":"color"}'
+    - '// @input vec4 measureColor = "{0.45, 0.9, 1, 1}" {"hint":"Measure dots, line and spot-edge marks", "widget":"color"}'
+    - '// @input float dotDiameterCm = 1.5 {"hint":"Measure dot diameter (cm)", "widget":"slider", "min":0.5, "max":3, "step":0.1}'
+    - '// @input float maxPinned = 6 {"hint":"Most measurements kept pinned at once", "widget":"slider", "min":1, "max":10, "step":1}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Debug"}'
+    - '// @input bool debugCollider {"hint":"Draw the pinch-target collider"}'
+    - '// @ui {"widget":"group_end"}'

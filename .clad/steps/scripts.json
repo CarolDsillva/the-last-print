@@ -1,0 +1,102 @@
+{
+  "step": "scripts",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "verify-scripts reports 9 orphan-icon errors (straighten, print, check_circle, content_cut, arrow_back, upgrade, restart_alt, warning, info). They are all in the ui step's domain: only the *UI.ts files may requireAsset icons, and only compress/expand/play_arrow/stop_circle/swap_horiz are referenced. Not fixable here under file ownership. Reported for the ui step or a fix pass.",
+    "verify-scripts warns that LastPrintFitTestUI.ts (419 lines) and LastPrintStageStripUI.ts (408 lines) are over 400 lines. These are ui-owned files. LastPrintMain.ts now states a size reason in its header (LEAF getters and test hooks).",
+    "mesh.json: all meshes are runtime MeshBuilder components, not GLBs. The controllers duck-type the mesh scripts (ClipTwinMesh.setHookColor/setOpacity, PrintedClipMesh.fadeOutSupport/restoreSupport/resetSupports/setHookColor, MeasureLineMesh.setPoints/setVisible/thickness) with GLB-child fallbacks. Nothing imports meshes/*.",
+    "mesh.json: only Clip_v0 exists under TwinRoot. LastPrintTwinController enables Clip_v0/Clip_v1/Clip_v2 by version, so bootstrap must create Clip_v1 and Clip_v2 under TwinRoot, each with ClipTwinMesh (version is inferred from the name). See the wiring_manifest attach entries.",
+    "mesh.json pose: ClipTwin/PrintedClipProxy forward_axis is +Z (hook mouth -Z). The scripts set no clip rotation. Bootstrap/refit owns the twin yaw relative to the desk's near edge.",
+    "SupportsController drives PrintedClipMesh by removal order (1..6), not by support id. The two are equivalent for clipData.",
+    "Voice: LastPrintVoiceController fails soft when ASR is unavailable. LEAF can drive it with voice.simulate('next').",
+    "Added LastPrintStageRules.parseVoiceCommand and isFreshState (pure, node-tested). npm test: 38 pass (28 core + 10 stageRules)."
+  ],
+  "retries": 0,
+  "recompile_status": "ok",
+  "lifecycle_gate": "passed",
+  "aabb_applied": true,
+  "animation_gated": [],
+  "fanout": {"files_total": 11, "files_delegated": 6, "spawn_messages": 1, "inline_files": ["Assets/Scripts/LastPrintMain.ts", "Assets/Scripts/LastPrintSceneContracts.ts", "Assets/Scripts/LastPrintStageRules.ts", "Assets/Scripts/LastPrintPersistentKV.ts", "tests/core/stageRules.test.ts"]},
+  "scripts": [
+    {"path": "Assets/Scripts/LastPrintMain.ts", "role": "entry", "inputs": [
+      {"name": "resetOnLaunch", "type": "boolean"}, {"name": "enableVoice", "type": "boolean"}, {"name": "debugColliders", "type": "boolean"},
+      {"name": "stageStrip", "type": "LastPrintStageStripUI"}, {"name": "verdictUI", "type": "LastPrintVerdictUI"}, {"name": "fixCardUI", "type": "LastPrintFixCardUI"},
+      {"name": "markersUI", "type": "LastPrintSupportMarkersUI"}, {"name": "fitTestUI", "type": "LastPrintFitTestUI"},
+      {"name": "twin", "type": "LastPrintTwinController"}, {"name": "measure", "type": "LastPrintMeasureController"}, {"name": "firstLayer", "type": "LastPrintFirstLayerController"},
+      {"name": "supports", "type": "LastPrintSupportsController"}, {"name": "audio", "type": "LastPrintAudioController"}, {"name": "voice", "type": "LastPrintVoiceController"}]},
+    {"path": "Assets/Scripts/LastPrintSceneContracts.ts", "role": "constants", "inputs": []},
+    {"path": "Assets/Scripts/LastPrintStageRules.ts", "role": "pure-rules", "inputs": []},
+    {"path": "Assets/Scripts/LastPrintPersistentKV.ts", "role": "persistence-adapter", "inputs": []},
+    {"path": "Assets/Scripts/LastPrintTwinController.ts", "role": "controller", "inputs": [
+      {"name": "clipV0", "type": "SceneObject"}, {"name": "clipV1", "type": "SceneObject"}, {"name": "clipV2", "type": "SceneObject"},
+      {"name": "manipulation", "type": "InteractableManipulation"}, {"name": "twinOpacity", "type": "number"},
+      {"name": "hookTightColor", "type": "vec4"}, {"name": "hookFitsColor", "type": "vec4"}, {"name": "hookLooseColor", "type": "vec4"}, {"name": "hookNeutralColor", "type": "vec4"},
+      {"name": "allowGrabOutsidePreview", "type": "boolean"}]},
+    {"path": "Assets/Scripts/LastPrintMeasureController.ts", "role": "controller", "inputs": [
+      {"name": "edgeTarget", "type": "SceneObject"}, {"name": "pointA", "type": "SceneObject"}, {"name": "pointB", "type": "SceneObject"}, {"name": "line", "type": "SceneObject"},
+      {"name": "snapToEdgeLines", "type": "boolean"}, {"name": "edgeTopY", "type": "number"}, {"name": "edgeThicknessCm", "type": "number"}, {"name": "pointZ", "type": "number"},
+      {"name": "pointColor", "type": "vec4"}, {"name": "lineWidthCm", "type": "number"}]},
+    {"path": "Assets/Scripts/LastPrintFirstLayerController.ts", "role": "controller", "inputs": [
+      {"name": "plate", "type": "SceneObject"}, {"name": "redCorner", "type": "SceneObject"}, {"name": "cornerGlowColor", "type": "vec4"},
+      {"name": "glowPulseHz", "type": "number"}, {"name": "plateThicknessCm", "type": "number"}, {"name": "fixCardOffsetCm", "type": "vec3"}]},
+    {"path": "Assets/Scripts/LastPrintSupportsController.ts", "role": "controller", "inputs": [
+      {"name": "markersUI", "type": "LastPrintSupportMarkersUI"}, {"name": "fadeMs", "type": "number"}, {"name": "supportColor", "type": "vec4"}, {"name": "hookColor", "type": "vec4"}]},
+    {"path": "Assets/Scripts/LastPrintAudioController.ts", "role": "audio", "inputs": [
+      {"name": "buttonClick", "type": "AudioTrackAsset"}, {"name": "measureTick", "type": "AudioTrackAsset"}, {"name": "supportSnip", "type": "AudioTrackAsset"},
+      {"name": "fitOk", "type": "AudioTrackAsset"}, {"name": "fitWarn", "type": "AudioTrackAsset"}, {"name": "sfxVolume", "type": "number"}]},
+    {"path": "Assets/Scripts/LastPrintVoiceController.ts", "role": "voice", "inputs": [
+      {"name": "asrModule", "type": "AsrModule"}, {"name": "silenceMs", "type": "number"}]},
+    {"path": "tests/core/stageRules.test.ts", "role": "node-test", "inputs": []}
+  ],
+  "wiring_manifest": {
+    "attach": [
+      {"script": "Assets/Scripts/LastPrintMain.ts", "target": "LastPrintRoot", "create_root_if_missing": true, "note": "scene root; keep ABOVE TwinRoot/MeasureRoot/BuildPlateRoot in hierarchy order"},
+      {"script": "Assets/Scripts/LastPrintAudioController.ts", "target": "LastPrintRoot", "create_child": "AudioController"},
+      {"script": "Assets/Scripts/LastPrintVoiceController.ts", "target": "LastPrintRoot", "create_child": "VoiceController"},
+      {"script": "Assets/Scripts/LastPrintTwinController.ts", "target": "TwinRoot"},
+      {"script": "Assets/Scripts/LastPrintMeasureController.ts", "target": "MeasureRoot"},
+      {"script": "Assets/Scripts/LastPrintFirstLayerController.ts", "target": "BuildPlateRoot"},
+      {"script": "Assets/Scripts/LastPrintSupportsController.ts", "target": "TwinRoot/PrintedClipProxy"},
+      {"script": "Assets/Scripts/meshes/ClipTwinMesh.ts", "target": "TwinRoot", "create_child": "Clip_v1", "note": "mesh-owned; same local transform as Clip_v0 (scale 1.02); wire material"},
+      {"script": "Assets/Scripts/meshes/ClipTwinMesh.ts", "target": "TwinRoot", "create_child": "Clip_v2", "note": "mesh-owned; same local transform as Clip_v0 (scale 1.02); wire material"},
+      {"script": "Assets/Scripts/meshes/MeasureLineMesh.ts", "target": "MeasureRoot", "create_child": "MeasureLine", "note": "optional; identity world transform; wire material, pointA=MeasurePointA, pointB=MeasurePointB"},
+      {"component": "InteractionKit Interactable + InteractableManipulation", "target": "TwinRoot", "note": "needs a box collider ~5x3x2.5 cm centred at local (0,1.5,0); the controller sets it translate-only"},
+      {"component": "InteractionKit Interactable", "target": "DeskRoot/DeskEdgeMeasureTarget", "note": "box collider 120x2x0.4 cm; the controller creates the Interactable at runtime if missing"}
+    ],
+    "audio_components": [],
+    "audio_note": "LastPrintAudioController creates its own AudioComponents at runtime (LowLatency). Only the AudioTrackAsset @inputs need wiring.",
+    "wires": [
+      {"on": "LastPrintRoot/LastPrintMain", "input": "stageStrip", "to": "TwinRoot/StageStrip:LastPrintStageStripUI"},
+      {"on": "LastPrintRoot/LastPrintMain", "input": "verdictUI", "to": "<host of LastPrintVerdictUI>:LastPrintVerdictUI"},
+      {"on": "LastPrintRoot/LastPrintMain", "input": "fixCardUI", "to": "BuildPlateRoot/FixCard:LastPrintFixCardUI"},
+      {"on": "LastPrintRoot/LastPrintMain", "input": "markersUI", "to": "TwinRoot/MarkersRoot:LastPrintSupportMarkersUI"},
+      {"on": "LastPrintRoot/LastPrintMain", "input": "fitTestUI", "to": "<host of LastPrintFitTestUI>:LastPrintFitTestUI"},
+      {"on": "LastPrintRoot/LastPrintMain", "input": "twin", "to": "TwinRoot:LastPrintTwinController"},
+      {"on": "LastPrintRoot/LastPrintMain", "input": "measure", "to": "MeasureRoot:LastPrintMeasureController"},
+      {"on": "LastPrintRoot/LastPrintMain", "input": "firstLayer", "to": "BuildPlateRoot:LastPrintFirstLayerController"},
+      {"on": "LastPrintRoot/LastPrintMain", "input": "supports", "to": "TwinRoot/PrintedClipProxy:LastPrintSupportsController"},
+      {"on": "LastPrintRoot/LastPrintMain", "input": "audio", "to": "LastPrintRoot/AudioController:LastPrintAudioController"},
+      {"on": "LastPrintRoot/LastPrintMain", "input": "voice", "to": "LastPrintRoot/VoiceController:LastPrintVoiceController"},
+      {"on": "TwinRoot/LastPrintTwinController", "input": "clipV0", "to": "TwinRoot/Clip_v0"},
+      {"on": "TwinRoot/LastPrintTwinController", "input": "clipV1", "to": "TwinRoot/Clip_v1"},
+      {"on": "TwinRoot/LastPrintTwinController", "input": "clipV2", "to": "TwinRoot/Clip_v2"},
+      {"on": "TwinRoot/LastPrintTwinController", "input": "manipulation", "to": "TwinRoot:InteractableManipulation"},
+      {"on": "MeasureRoot/LastPrintMeasureController", "input": "edgeTarget", "to": "DeskRoot/DeskEdgeMeasureTarget"},
+      {"on": "MeasureRoot/LastPrintMeasureController", "input": "pointA", "to": "MeasureRoot/MeasurePointA"},
+      {"on": "MeasureRoot/LastPrintMeasureController", "input": "pointB", "to": "MeasureRoot/MeasurePointB"},
+      {"on": "MeasureRoot/LastPrintMeasureController", "input": "line", "to": "MeasureRoot/MeasureLine"},
+      {"on": "BuildPlateRoot/LastPrintFirstLayerController", "input": "plate", "to": "BuildPlateRoot/BuildPlateProxy"},
+      {"on": "BuildPlateRoot/LastPrintFirstLayerController", "input": "redCorner", "to": "BuildPlateRoot/FirstLayerRedCorner"},
+      {"on": "TwinRoot/PrintedClipProxy/LastPrintSupportsController", "input": "markersUI", "to": "TwinRoot/MarkersRoot:LastPrintSupportMarkersUI"},
+      {"on": "LastPrintRoot/AudioController/LastPrintAudioController", "input": "buttonClick", "to": "Assets/GeneratedSFX/ButtonClick.wav"},
+      {"on": "LastPrintRoot/AudioController/LastPrintAudioController", "input": "measureTick", "to": "Assets/GeneratedSFX/MeasureTick.wav"},
+      {"on": "LastPrintRoot/AudioController/LastPrintAudioController", "input": "supportSnip", "to": "Assets/GeneratedSFX/SupportSnip.wav"},
+      {"on": "LastPrintRoot/AudioController/LastPrintAudioController", "input": "fitOk", "to": "Assets/GeneratedSFX/FitOk.wav"},
+      {"on": "LastPrintRoot/AudioController/LastPrintAudioController", "input": "fitWarn", "to": "Assets/GeneratedSFX/FitWarn.wav"}
+    ],
+    "explicit_defaults": [],
+    "explicit_defaults_note": "Every @input default is a literal (booleans, numbers, new vec3/vec4), so no imported-constant defaults need writing. If the editor serializes vec4 colour defaults as zero, write: Twin hookTightColor (1,0.27,0.25,1), hookFitsColor (0.45,1,0.7,1), hookLooseColor (1,0.75,0.25,1), hookNeutralColor (1,1,1,1); Measure pointColor (0.45,0.95,1,1); FirstLayer cornerGlowColor (1,0.27,0.25,1), fixCardOffsetCm (-0.2,7.4,2.0); Supports supportColor (1,0.55,0.15,1), hookColor (1,0.27,0.25,1).",
+    "leaf_readable_state": "LastPrintMain: getStage(), getVersion(), getLearnedOffsetMm(), getLastGapMm(), getVerdictText(), getVerdictKind(), getHookState(), getCurrentSupportId(), getRemovedSupportIds(), getSupportsSummary(), getChosenTag(), getPinnedSuggestion(), getFixStatus(), getStripModel(), getDebugState() (JSON). Test hooks: handleAction(action), handleBack(), handleVoice(cmd), measureAt(a,b), pinchCurrentMarker(), pinchHookOpening(), chooseTag(t). It logs '[LastPrint] stage=<s> version=<v> offset=<n>' on every transition, plus '[LastPrint] verdict kind=.. text=\"..\"', '[LastPrint] tag=..', '[LastPrint] hook=..', '[LastPrint] supports current=.. removed=..'."
+  }
+}

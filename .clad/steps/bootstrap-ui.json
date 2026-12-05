@@ -1,0 +1,29 @@
+{
+  "step": "bootstrap-ui",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "ThemeManager uses legacy SpectaclesUIKit 2.0.0 path Packages/SpectaclesUIKit.lspkg/Scripts/Themes/ThemeManager.ts; _theme = \"SnapOS3\" (the System 3.0 value this package version exposes; read back confirmed). Moved to root index 0 via Editor API reparentSceneObject.",
+    "No @input wired (out of scope for bootstrap-ui): host inputs stripRoot/fitVerdictLabel/gapReadout/cardRoot/markersRoot/supportsSummary/hookOpeningTarget/fitTagsRoot/pinnedTag are left for bootstrap-scripts; every module also falls back to self or a name search.",
+    "Host choice for two-root modules: LastPrintVerdictUI on TwinRoot/FitVerdictLabel (GapReadout is a bare sibling root); LastPrintSupportMarkersUI on TwinRoot/MarkersRoot (SupportsSummary bare); LastPrintFitTestUI on TwinRoot/FitTagsRoot (HookOpeningTarget and PinnedTag bare).",
+    "ImageMaterial not created: grep for Component.Image / ImageMaterial.mat in Assets/Scripts returned zero hits; icon requireAssets target existing Assets/Icons/*.png.",
+    "MeshKitMat created via VirtualScene assets preset (asset-graphql not in this step's tools); roughness 0.9 / metallic 0 / baseColor (1,1,1,1) set via ExecuteEditorCode PassInfo and read back.",
+    "Local poses: TwinRoot children = world - (0,-16,-60); StageStrip local (0,0.5,9) rot x=-50; GapReadout local (4,0,1.6) under MeasureRoot (0,-17,-44.6); FixCard local (2,8,3) under BuildPlateRoot (-25,-16,-60).",
+    "Project saved via model.project.save(); Assets/Scene.scene rewritten."
+  ],
+  "retries": 0,
+  "applies_used": 1,
+  "created_roots": ["ThemeManager", "TwinRoot/StageStrip", "TwinRoot/FitVerdictLabel", "MeasureRoot/GapReadout", "BuildPlateRoot/FixCard", "TwinRoot/MarkersRoot", "TwinRoot/SupportsSummary", "TwinRoot/HookOpeningTarget", "TwinRoot/FitTagsRoot", "TwinRoot/PinnedTag"],
+  "apply_errors": [],
+  "ui_components_attached": [
+    {"object": "ThemeManager", "script": "ThemeManager", "object_id": "7a93bbcd-9ba3-4664-ab7a-348bfd46ffd6", "component_id": "017752ef-02cb-42e1-a745-0799920cd779"},
+    {"object": "TwinRoot/StageStrip", "script": "LastPrintStageStripUI", "object_id": "1baba788-201d-406f-b802-835f714b7e9d", "component_id": "6f1c29cf-5417-4fef-b6b5-5f4480d34b74"},
+    {"object": "TwinRoot/FitVerdictLabel", "script": "LastPrintVerdictUI", "object_id": "3349f431-e246-4dfd-a2f4-19cb21960d58", "component_id": "cad45c21-2fbd-4a11-95f7-fdd38fb8f8e3"},
+    {"object": "BuildPlateRoot/FixCard", "script": "LastPrintFixCardUI", "object_id": "5bc4a832-46f5-4ee1-984e-b94cadcc6469", "component_id": "9c24b391-e771-413f-a86c-b15f0cfc74cb"},
+    {"object": "TwinRoot/MarkersRoot", "script": "LastPrintSupportMarkersUI", "object_id": "a489987c-b385-4a21-9bb7-6a480d80e743", "component_id": "5eda0088-8732-4c7f-9eca-2caf25c0f8ed"},
+    {"object": "TwinRoot/FitTagsRoot", "script": "LastPrintFitTestUI", "object_id": "89a3c09f-e21c-4ab7-96e2-9a38f272a233", "component_id": "d59da09b-d381-42c1-85bc-677fb780bde1"}
+  ],
+  "bare_host_ids": {"MeasureRoot/GapReadout": "4ce4672a-0841-42eb-920e-00f424c0d374", "TwinRoot/SupportsSummary": "5e8263f7-4e2b-4461-a4fc-0a93c22f60f7", "TwinRoot/HookOpeningTarget": "5f27e0dd-84cf-470c-aac6-7402755322ae", "TwinRoot/PinnedTag": "a01e329b-2a44-4f34-8dba-ffbae899aff2"},
+  "created_assets": [{"name": "MeshKitMat", "path": "Assets/Materials/MeshKitMat.mat", "ref": "@asset:Materials/MeshKitMat.mat", "uuid": "e5dca08f-0672-4bac-abed-2816d43a7890", "preset": "SimplePBRMaterialPreset", "roughness": 0.9, "metallic": 0, "baseColor": [1,1,1,1]}],
+  "screenshot_paths": []
+}

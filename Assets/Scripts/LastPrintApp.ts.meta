@@ -1,0 +1,66 @@
+- !<AssetImportMetadata/fe78efd0-26f9-4919-ac90-63e4e01f1bcb>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 55e7dca3-0737-4790-8053-2ed4c7a2fa99
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 55e7dca3-0737-4790-8053-2ed4c7a2fa99
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 8d2558a4-f04d-48f9-88c9-3d444a03fc91
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/8d2558a4-f04d-48f9-88c9-3d444a03fc91>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 8d42446c-ced3-4279-b15f-9e6e7ef63324
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    fit: false
+    guideRoot: false
+    guideUI: false
+    home: false
+    pressSettleSecs: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - home: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      fit: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      guideRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      guideUI: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      pressSettleSecs: 0.600000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @ui {"widget":"label", "label":"<span style=\"color: #60A5FA;\">App – home screen and the two modes</span>"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"References"}'
+    - '// @input AssignableType_1 home {"hint":"Home screen"}'
+    - '// @input AssignableType_2 fit {"hint":"Preview & Fit root (LastPrintFitMain)"}'
+    - '// @input SceneObject guideRoot {"hint":"Support Removal Guide root (the LastPrint object)"}'
+    - '// @input AssignableType_3 guideUI {"hint":"The guide UI (its Home button)"}'
+    - '// @ui {"widget":"group_end"}'
+    - '// @ui {"widget":"separator"}'
+    - '// @ui {"widget":"group_start", "label":"Settings"}'
+    - '// @input float pressSettleSecs = 0.6 {"hint":"Ignore a second press this soon after the last one (s)", "widget":"slider", "min":0, "max":1.5, "step":0.05}'
+    - '// @ui {"widget":"group_end"}'

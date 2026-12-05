@@ -1,0 +1,276 @@
+{
+  "step": "mesh",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "All five meshes were built as runtime MeshBuilder TypeScript components under Assets/Scripts/meshes/ (backend code, as the frozen plan says: backend_hint meshbuilder). No GLB was generated. The proxy GLBs at Assets/GeneratedMeshes/<Name>.glb are left unchanged as placeholders and are NOT overwritten. Bootstrap must attach each component to the placed proxy instance (or a sibling) and wire @input material. Every component has hideProxyVisuals (default true), which disables every RenderMeshVisual on its SceneObject and descendants except its own, so attaching it to the proxy instance hides the placeholder. Alternatively, remove the proxy instance.",
+    "Material: the components now tint any material. Each part clones the wired @input material and sets mainPass.baseColor to its palette colour; alpha below 1 switches the clone to BlendMode.Normal with depthWrite off. Vertex colours are also written. Bootstrap needs to create ONE SimplePBRMaterialPreset material (e.g. Assets/Materials/MeshKitMat, roughness 0.9, metallic 0, baseColor white) through asset-graphql createAssetFromPreset and wire it to every *Mesh component's `material` input. The components supply the palette: translucent white twin (alpha 0.55), orange supports, red/green/white hook faces, warm/light grey desk and plate, cyan measure points and outline. This replaces the magenta proxy look. Avoid a vertex-colour-only material such as vertexBaseColorMaterial: there, baseColor and vertex colour multiply.",
+    "Pose convention: the clip geometry follows Assets/Scripts/core/clipData.ts, which was not modified. The hook mouth faces -Z, and the spine and cable loop face +Z (cable channel s3/s4 at z +0.6, first-layer corner at z +1.0). So ClipTwin/PrintedClipProxy have forward_axis +Z, not the canonical -Z. The desk is symmetric under 180 deg yaw. To mount at identity yaw, put the clip on the desk's +Z long edge: desk-local clip origin = (x, 73 - 0.5 = 72.5, 30 - 0.05 = 29.95). The bottom jaw goes under the 2.0 cm tabletop (y 73..75), the top jaw over it, and the hook mouth faces into the desk. v1 (20.0 mm) fits exactly; v0 (18.0 mm) is too tight.",
+    "ClipTwin height depends on the version: jaws are 0.5 cm and the gap is the hook opening, so total height is 2.8 / 3.0 / 3.03 cm for v0/v1/v2 (target 3.0 matches v1). PrintedClipProxy is v0 (2.8 cm).",
+    "Support columns: each SupportN is a 2 mm orange column on the base top (y 0.5) at clipData s1..s6 x/z. It reaches the overhang above it: the hook-jaw underside for s1, s2, s5, s6, and the cable-loop underside (about 0.49 cm tall) for s3, s4. The clipData pos.y values are marker heights and are not used as column extents.",
+    "BuildPlateProxy first-layer outline is the clip footprint rectangle (5 x 2.5 cm, the clip's real first layer), not a C silhouette. The separately colorable red LiftingCorner is at +X/+Z, matching clipData FIRST_LAYER {2.2,0,1.0}.",
+    "Extra helper added: MeasureLineMesh.ts (a thin cyan line between two MeasurePoint objects, rebuilt when they move). Optional; the scripts step may use it or ignore it.",
+    "Verification: the project TypeScript compile through ITypeScriptCompilationApi.refreshProjectCompilation succeeded with 0 errors. Winding was checked analytically by cross product. There was no runtime visual capture, because the components are not placed in the scene yet (the mesh step does not own scene writes), and no verify fan-out, because there are no GLBs to preview. Bootstrap/audit should capture after wiring.",
+    "No re-bind performed: no GLB paths were overwritten, and no skeleton step result existed when this step ran.",
+    "Wiring (from the skeleton placement): attach each component to the WRAPPER object, not the GLB prefab child. Targets: DeskRoot/DeskProxy gets DeskProxyMesh; BuildPlateRoot/BuildPlateProxy gets BuildPlateMesh; TwinRoot/PrintedClipProxy gets PrintedClipMesh; TwinRoot/Clip_v0 gets ClipTwinMesh (version inferred from the name Clip_vN, or set the `version` input); MeasureRoot/MeasurePointA and MeasureRoot/MeasurePointB each get MeasurePointMesh. With hideProxyVisuals=true, the component disables the proxy GLB visuals in the child prefab (descendant traversal). If a component is attached to a 100x-scaled prefab root instead, its parts counter-scale automatically (host local scale over 5). The Clip_v0 wrapper scale of 1.02 is left as is, so the twin renders 2% larger than true cm. Only Clip_v0 exists; Clip_v1 and Clip_v2 are plain wrappers with ClipTwinMesh and no GLB needed. Bootstrap or scripts can create them, or call setVersion() on Clip_v0.",
+    "Post-handback revision: meshKit.MeshPart now tints a cloned material, counter-scales under 100x hosts and has setExtraScale(). ClipTwinMesh infers the version from ancestor names. Recompiled: 0 errors."
+  ],
+  "retries": 0,
+  "meshes": [
+    {
+      "name": "DeskProxy",
+      "path": "Assets/Scripts/meshes/DeskProxyMesh.ts",
+      "component": "DeskProxyMesh",
+      "proxy_glb": "Assets/GeneratedMeshes/DeskProxy.glb",
+      "proxy_action": "hide via hideProxyVisuals or remove in bootstrap",
+      "status": "ok",
+      "backend": "code",
+      "backend_reason": "planned code-authored proxy (plan-assets backend_hint meshbuilder): exact stated dimensions; obvious proxy desk",
+      "aabb_cm": [
+        120,
+        75,
+        60
+      ],
+      "aabb_center_offset_cm": [
+        0,
+        37.5,
+        0
+      ],
+      "aabb_min_cm": [
+        -60,
+        0,
+        -30
+      ],
+      "forward_axis": "-Z",
+      "upright": true,
+      "completeness": "verified",
+      "grounded": true,
+      "normalized": false,
+      "size_warning": false,
+      "animation_available": false,
+      "api": [
+        "getTopY()=75",
+        "getEdgeThicknessCm()=2.0",
+        "getFrontEdgeZ()=30",
+        "setTopColor(name|RGBA)",
+        "resetTopColor()"
+      ],
+      "notes": "tabletop y 73..75 (2.0 cm edge), 4 legs 4x4 cm; symmetric under 180 yaw",
+      "attach_to": "DeskRoot/DeskProxy",
+      "material_input": "one shared SimplePBRMaterialPreset material; component tints per part"
+    },
+    {
+      "name": "BuildPlateProxy",
+      "path": "Assets/Scripts/meshes/BuildPlateMesh.ts",
+      "component": "BuildPlateMesh",
+      "proxy_glb": "Assets/GeneratedMeshes/BuildPlateProxy.glb",
+      "proxy_action": "hide via hideProxyVisuals or remove in bootstrap",
+      "status": "ok",
+      "backend": "code",
+      "backend_reason": "planned code-authored proxy (plan-assets backend_hint meshbuilder): separately colorable red corner segment",
+      "aabb_cm": [
+        22,
+        0.6,
+        22
+      ],
+      "aabb_center_offset_cm": [
+        0,
+        0.3,
+        0
+      ],
+      "aabb_min_cm": [
+        -11,
+        0,
+        -11
+      ],
+      "forward_axis": "n/a",
+      "upright": true,
+      "completeness": "verified",
+      "grounded": true,
+      "normalized": false,
+      "size_warning": false,
+      "animation_available": false,
+      "api": [
+        "getTopY()=0.6",
+        "getCornerLocal()=vec3(2.5,0.6,1.25)",
+        "setCornerColor(name|RGBA)",
+        "setOutlineVisible(bool)"
+      ],
+      "notes": "rest flat_on_surface; outline centred on the plate in twin-local frame - place PrintedClipProxy at plate-local (0,0.6,0) identity yaw to align",
+      "attach_to": "BuildPlateRoot/BuildPlateProxy",
+      "material_input": "one shared SimplePBRMaterialPreset material; component tints per part"
+    },
+    {
+      "name": "ClipTwin",
+      "path": "Assets/Scripts/meshes/ClipTwinMesh.ts",
+      "component": "ClipTwinMesh",
+      "proxy_glb": "Assets/GeneratedMeshes/ClipTwin.glb",
+      "proxy_action": "hide via hideProxyVisuals or remove in bootstrap",
+      "status": "ok",
+      "backend": "code",
+      "backend_reason": "planned code-authored (plan-assets backend_hint meshbuilder): parametric hook opening 18.0/20.0/20.3 mm per version + recolorable hook-face submesh",
+      "aabb_cm": [
+        5,
+        3,
+        2.5
+      ],
+      "aabb_by_version_cm": {
+        "v0": [
+          5,
+          2.8,
+          2.5
+        ],
+        "v1": [
+          5,
+          3,
+          2.5
+        ],
+        "v2": [
+          5,
+          3.03,
+          2.5
+        ]
+      },
+      "aabb_center_offset_cm": [
+        0,
+        1.5,
+        0
+      ],
+      "aabb_min_cm": [
+        -2.5,
+        0,
+        -1.25
+      ],
+      "forward_axis": "+Z",
+      "upright": true,
+      "completeness": "verified",
+      "grounded": true,
+      "normalized": false,
+      "size_warning": false,
+      "animation_available": false,
+      "api": [
+        "input version 'v0'|'v1'|'v2' (empty = infer from SceneObject name Clip_vN)",
+        "setVersion(v)",
+        "getVersion()",
+        "getOpeningMm()",
+        "getHeightCm()",
+        "getMountFaceZ()=0.05",
+        "setHookColor('red'|'green'|'white'|RGBA)",
+        "setHookJawColor(...)",
+        "resetColors()",
+        "setOpacity(a)"
+      ],
+      "children": [
+        "ClipBody",
+        "ClipHookJaw",
+        "HookFaces"
+      ],
+      "notes": "one instance per version named Clip_v0/Clip_v1/Clip_v2; hook mouth -Z, cable loop +Z; optional @input hookMaterial",
+      "attach_to": "TwinRoot/Clip_v0 (+ Clip_v1, Clip_v2 wrappers)",
+      "material_input": "one shared SimplePBRMaterialPreset material; component tints per part"
+    },
+    {
+      "name": "PrintedClipProxy",
+      "path": "Assets/Scripts/meshes/PrintedClipMesh.ts",
+      "component": "PrintedClipMesh",
+      "proxy_glb": "Assets/GeneratedMeshes/PrintedClipProxy.glb",
+      "proxy_action": "hide via hideProxyVisuals or remove in bootstrap",
+      "status": "ok",
+      "backend": "code",
+      "backend_reason": "planned code-authored (plan-assets backend_hint meshbuilder): six individually fade-able support child objects + separately colorable hook",
+      "aabb_cm": [
+        5,
+        2.8,
+        2.5
+      ],
+      "aabb_center_offset_cm": [
+        0,
+        1.4,
+        0
+      ],
+      "aabb_min_cm": [
+        -2.5,
+        0,
+        -1.25
+      ],
+      "forward_axis": "+Z",
+      "upright": true,
+      "completeness": "verified",
+      "grounded": true,
+      "normalized": false,
+      "size_warning": false,
+      "animation_available": false,
+      "api": [
+        "fadeOutSupport(1..6 | 's1'..'s6', seconds?)",
+        "restoreSupport(key, seconds?)",
+        "resetSupports()",
+        "isSupportVisible(key)",
+        "getSupportObject(key)",
+        "setHookColor(name|RGBA)",
+        "resetHookColor()",
+        "input fadeSeconds=0.35"
+      ],
+      "children": [
+        "PrintedBody",
+        "PrintedHook",
+        "Support1",
+        "Support2",
+        "Support3",
+        "Support4",
+        "Support5",
+        "Support6"
+      ],
+      "notes": "SupportN = clipData order N (s1..s6), positioned at (s.x, 0.5, s.z) twin-local; v0 geometry (18.0 mm opening)",
+      "attach_to": "TwinRoot/PrintedClipProxy",
+      "material_input": "one shared SimplePBRMaterialPreset material; component tints per part"
+    },
+    {
+      "name": "MeasurePoint",
+      "path": "Assets/Scripts/meshes/MeasurePointMesh.ts",
+      "component": "MeasurePointMesh",
+      "proxy_glb": "Assets/GeneratedMeshes/MeasurePoint.glb",
+      "proxy_action": "hide via hideProxyVisuals or remove in bootstrap",
+      "status": "ok",
+      "backend": "code",
+      "backend_reason": "planned code-authored (plan-assets backend_hint meshbuilder): simple cyan marker sphere",
+      "aabb_cm": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "aabb_center_offset_cm": [
+        0,
+        0,
+        0
+      ],
+      "aabb_min_cm": [
+        -0.75,
+        -0.75,
+        -0.75
+      ],
+      "forward_axis": "n/a",
+      "upright": true,
+      "completeness": "verified",
+      "grounded": false,
+      "normalized": false,
+      "size_warning": false,
+      "animation_available": false,
+      "api": [
+        "setColor(name|RGBA)"
+      ],
+      "notes": "centred on its origin (marks the pinched point); companion MeasureLineMesh.ts joins two points (inputs pointA/pointB, setPoints(a,b), setVisible(bool), getLengthCm())",
+      "attach_to": "MeasureRoot/MeasurePointA, MeasureRoot/MeasurePointB",
+      "material_input": "one shared SimplePBRMaterialPreset material; component tints per part"
+    }
+  ],
+  "shared_modules": [
+    "Assets/Scripts/meshes/meshKit.ts",
+    "Assets/Scripts/meshes/clipGeometry.ts",
+    "Assets/Scripts/meshes/MeasureLineMesh.ts"
+  ],
+  "rebind": {
+    "performed": false,
+    "reason": "no GLB overwritten (code backend); skeleton instances stay; bootstrap attaches the *Mesh component to each wrapper, which hides the proxy GLB visuals (hideProxyVisuals=true). Prefab refs by @id:<uuid> per skeleton note are unaffected.",
+    "rebound": []
+  }
+}

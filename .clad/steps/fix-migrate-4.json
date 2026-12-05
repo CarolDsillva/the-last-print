@@ -1,0 +1,70 @@
+{
+  "step": "fix-migrate-4",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "StageStrip placement: used TwinRoot-local (0,-5.4,16.4) rot x -20 (world center (0,-21.4,-43.6)) instead of the suggested (0,-6.5,16) rot -15, and compacted the strip to 22 x 5.4 cm. At the suggested pose the 7 cm strip's bottom sat ~18.7 deg below the -12 deg view centre and was clipped at the preview's bottom edge. Runtime bounds now: x -11..11, y -23.94..-18.86, z -44.80..-42.56. Top edge -18.86 < -18.5; no sight-line overlap with the twin or the desk edge.",
+    "Strip content z extends to -44.80 (desk box face is z -45), so it stays in front of the desk front face and under the slab (y -18..-16).",
+    "Chip shape changed from PrismGhost to Ghost (RoundedRectangle visual) so it can be tinted. The lit chip is a solid orange fill with white text plus a white underline; unlit chips are dim grey with light text.",
+    "Button fills are replaced after initialize() with solid per-state gradients (LastPrintUIStyle.tintButton): Primary = blue accent, Secondary/Back/tags = mid grey, markers = red. Content uses useThemeColors=false + white text override. The only remaining dark state is the brief UIKit 'triggered' text tint (private manual default 0.08 grey) while a button is pressed.",
+    "LastPrintMain.twin, LastPrintTwinController (re-created, new component id a5fc1b9e) and the TwinRoot IK components have new component IDs. setComponentAt overwrote the old TwinController slot, so the controller was re-added and every snapshotted input restored (clipV0/1/2, manipulation, colours at defaults).",
+    "Twin: meshKit now keeps alpha on the pass baseColor only (vertex colours opaque) so alpha is no longer applied twice. PALETTE.twinWhite changed to a cool white (0.9,0.97,1.0,1.0), and twinOpacity is 0.5 (scene + TS default). In the headless preview the twin is visible but low-contrast against the bright beige preview wall plus the translucent white DeskProxy.",
+    "The pre-existing scene values for StageStrip backingColor/backingBorderColor/noteColor/stripHeightCm overrode the new TS defaults, so they were written into the scene explicitly. FixCard/FitTest/Verdict colours are now in-code constants (B4), so scene values no longer apply.",
+    "Third installed package id 212485f0-0042-45e0-98a2-d216b9e9f653 = AiPreviewAgentInspect 4.0.0 (MCP preview-inspection helper, not a framework duplicate). Left installed.",
+    "UIKit asset is published in the Asset Library under the name 'SpectaclesUIKit' but serves UIKit.v4.0.1.lspkg; it installed as 'UIKit' 4.0.1.",
+    "worldSpaceRect (deprecated in 4.0 runtime) replaced by layoutRect in StageStrip/Verdict/SupportMarkers."
+  ],
+  "packages": {
+    "UIKit": "4.0.1",
+    "InteractionKit": "4.0.0 (present once, id be230f2e-d00c-4bf5-890e-aba4d64330f9)",
+    "Motion": "4.0.0",
+    "Icons": "4.0.0 (UIKit dependency, Packages/Icons.lspkg)",
+    "AiPreviewAgentInspect": "4.0.0 (id 212485f0-0042-45e0-98a2-d216b9e9f653, unchanged)",
+    "removed": ["SpectaclesUIKit 2.0.0", "SpectaclesInteractionKit 2.0.0"]
+  },
+  "files_changed": [
+    "Packages/SpectaclesUIKit.lspkg (+.meta) removed",
+    "Packages/SpectaclesInteractionKit.lspkg (+.meta) removed",
+    "Packages/UIKit.lspkg, InteractionKit.lspkg, Motion.lspkg, Icons.lspkg (+.meta) added by install",
+    "Assets/Scripts/LastPrintUIStyle.ts (new: additive palette, tintButton, lightContent)",
+    "Assets/Scripts/LastPrintStageStripUI.ts (4.0 imports, static per-icon requireAsset switch, info/content_cut icons, palette/tint, compact 5.4 cm layout, ElementContent note, header size reason, litUnderlineColor input removed)",
+    "Assets/Scripts/LastPrintFixCardUI.ts (4.0 imports, inputs trimmed to cardRoot + 3 sizes, colours/fonts in code, warning icon on the issue line via ElementContent, tinted buttons)",
+    "Assets/Scripts/LastPrintVerdictUI.ts (4.0 imports, 5 colour inputs demoted to constants, dim backing, layoutRect)",
+    "Assets/Scripts/LastPrintSupportMarkersUI.ts (4.0 imports, Primary round markers with red/grey tint, white numbers, dim backings for MarkerReason and SupportsSummary, header size reason, layoutRect)",
+    "Assets/Scripts/LastPrintFitTestUI.ts (4.0 imports, tagTextSize + 3 colour inputs demoted, tinted hook/tag buttons, white content, dim pinned backing, header)",
+    "Assets/Scripts/LastPrintMeasureController.ts (import prefix only)",
+    "Assets/Scripts/LastPrintSupportsController.ts (import prefix only)",
+    "Assets/Scripts/LastPrintVoiceController.ts (import prefix only)",
+    "Assets/Scripts/LastPrintTwinController.ts (import prefix; twinOpacity default 0.5)",
+    "Assets/Scripts/meshes/meshKit.ts (twinWhite cool white alpha 1; vertex alpha opaque, alpha only on baseColor)",
+    "Assets/Scene.scene (saved)",
+    "tempAssetGen/ deleted",
+    ".clad/steps/fix-migrate-4.json, .clad/steps/fix-migrate-4-preview.png"
+  ],
+  "scene_changes": [
+    "Deleted scene object SpectaclesInteractionKit (legacy prefab instance)",
+    "Instantiated UIKit/IK 4.0 Prefabs InteractionKit.prefab as root 'InteractionKit' (id c3e1dc2c-c74d-443d-8411-53184b67e430), root order ThemeManager, Camera Object, Lighting, InteractionKit, LastPrintRoot, ...",
+    "ThemeManager: removed legacy ScriptComponent, added 4.0 ThemeManager (id ef88ffd2-dccf-45ab-a5ba-d9e9270b3c92), _theme = System3",
+    "TwinRoot: re-added Interactable (0a5263c3-b0c6-4c8f-9c0a-d3c604ce50ac, defaults incl. targetingMode 3) and InteractableManipulation (55363fd9-c451-4884-bbb5-9c33c51e25ad, defaults), then LastPrintTwinController (a5fc1b9e-aa31-44c7-bbd2-ec8788ef9eb5) with clipV0/1/2, manipulation -> 55363fd9, twinOpacity 0.5",
+    "LastPrintRoot/LastPrintMain.twin rebound -> a5fc1b9e",
+    "DeskEdgeMeasureTarget: unchanged (no authored Interactable; LastPrintMeasureController creates one at runtime, logged)",
+    "TwinRoot/StageStrip local transform (0,0.5,9) rot(-50,0,0) -> (0,-5.4,16.4) rot(-20,0,0)",
+    "StageStrip LastPrintStageStripUI inputs: backingColor (0.22,0.25,0.3,0.8), backingBorderColor (0.78,0.82,0.88,0.75), noteColor (0.92,0.94,0.97,1), stripHeightCm 5.4"
+  ],
+  "runtime_bounds": {
+    "StageStrip": {"min": [-11, -23.94, -44.80], "max": [11, -18.86, -42.56], "world_center": [0, -21.4, -43.6]},
+    "Clip_v0": {"min": [-2.55, -16.0, -61.28], "max": [2.55, -12.94, -58.72]},
+    "occlusion_check": "eye (0,0,0) to Clip_v0 bottom crosses z -43..-45 at y ~ -11.7..-12.3; to desk edge (0,-17,-45) at y ~ -16.2..-17; strip top -18.86, so nothing sits in either sight line"
+  },
+  "signatures_not_preserved": [],
+  "project_saved": true,
+  "runtime_log_status": "clean: no lens-script errors; IK Version 4.0.0; '[LastPrint] stage=preview version=v0 offset=0' present. Remaining non-lens lines: ASR engine teardown (AsrTranscriberLancelot/grpc CANCELLED) and a UIKit-internal 'capitilizationOverride' deprecation warning from UIKit TextMeasurement.js (package code).",
+  "npm_test": "pass (38/38)",
+  "screenshot_path": "D:/Claude/thelastprint/lens_studio_project_thelastprint/.clad/steps/fix-migrate-4-preview.png",
+  "remaining_issues": [
+    "Twin contrast in the headless preview is still modest against the bright beige wall and translucent white DeskProxy. It should read better on the additive display; if not, consider a dimmer DeskProxy or a twin rim/outline.",
+    "The 'Print it' primary renders in its inactive grey at stage=preview (primary disabled by LastPrintMain until the fit check); expected, not a bug.",
+    "Interactions (button triggers, marker pinches, tag choice) were not exercised in this step; only startup/visual verification was done.",
+    "Scene.scene contains new component IDs for TwinRoot's Interactable/Manipulation/TwinController; any LEAF scenario that hard-codes old component UUIDs needs updating (name-based lookups are unaffected)."
+  ]
+}

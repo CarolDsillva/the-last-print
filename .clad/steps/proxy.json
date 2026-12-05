@@ -1,0 +1,18 @@
+{
+  "step": "proxy",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "python3 not on PATH (Windows); ran the canonical gen-proxy-glb.py via 'python' instead, no other change.",
+    "All five assets are backend_hint meshbuilder (code-authored); if the mesh step lands them as runtime MeshBuilder scripts rather than GLBs at these paths, these proxies will not be overwritten automatically and must be removed or hidden by the mesh/bootstrap step.",
+    "BuildPlateProxy written as a thin box (0.6 cm thick), not a zero-thickness plane, to match target_size_cm y=0.6."
+  ],
+  "retries": 0,
+  "proxies": [
+    {"name": "DeskProxy", "path": "Assets/GeneratedMeshes/DeskProxy.glb", "status": "ok", "primitive": "box", "target_size_cm": {"x": 120, "y": 75, "z": 60}, "aabb_cm": [120.0, 75.0, 60.0], "grounded": true, "replaced_by_step": "mesh"},
+    {"name": "BuildPlateProxy", "path": "Assets/GeneratedMeshes/BuildPlateProxy.glb", "status": "ok", "primitive": "box", "target_size_cm": {"x": 22, "y": 0.6, "z": 22}, "aabb_cm": [22.0, 0.6, 22.0], "grounded": true, "replaced_by_step": "mesh"},
+    {"name": "ClipTwin", "path": "Assets/GeneratedMeshes/ClipTwin.glb", "status": "ok", "primitive": "box", "target_size_cm": {"x": 5, "y": 3, "z": 2.5}, "aabb_cm": [5.0, 3.0, 2.5], "grounded": true, "replaced_by_step": "mesh"},
+    {"name": "PrintedClipProxy", "path": "Assets/GeneratedMeshes/PrintedClipProxy.glb", "status": "ok", "primitive": "box", "target_size_cm": {"x": 5, "y": 3, "z": 2.5}, "aabb_cm": [5.0, 3.0, 2.5], "grounded": true, "replaced_by_step": "mesh"},
+    {"name": "MeasurePoint", "path": "Assets/GeneratedMeshes/MeasurePoint.glb", "status": "ok", "primitive": "sphere", "target_size_cm": {"x": 1.5, "y": 1.5, "z": 1.5}, "aabb_cm": [1.5, 1.5, 1.5], "grounded": true, "replaced_by_step": "mesh"}
+  ]
+}
