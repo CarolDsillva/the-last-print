@@ -1225,6 +1225,13 @@
           "name": "LastPrintMain",
           "enabled": true,
           "properties": {
+            "guideZoom": {
+              "isScriptInput": true,
+              "value": true,
+              "type": "bool",
+              "uiInfo": "{\"hint\":\"Show the removal steps zoomed (3×) so the trees, tips and pliers read clearly; \\\"True size\\\" goes back\"}",
+              "defaultValue": "true"
+            },
             "measure": {
               "isScriptInput": true,
               "value": {
@@ -1249,15 +1256,6 @@
               },
               "type": "AssignableType_5",
               "uiInfo": "{\"hint\":\"Verdict labels by the measure lines\"}"
-            },
-            "stepCard": {
-              "isScriptInput": true,
-              "value": {
-                "UUID": "9f4e30ef-0a51-4284-9603-fe65dfcf940e",
-                "name": "LastPrintStepCardUI"
-              },
-              "type": "AssignableType_4",
-              "uiInfo": "{\"hint\":\"Removal guide card\"}"
             },
             "printCtl": {
               "isScriptInput": true,
@@ -1291,6 +1289,15 @@
               "uiInfo": "{\"hint\":\"Half size of the space kept clear around the print for the side UI (cm)\"}",
               "defaultValue": "{4.5,4.5}"
             },
+            "stepCard": {
+              "isScriptInput": true,
+              "value": {
+                "UUID": "9f4e30ef-0a51-4284-9603-fe65dfcf940e",
+                "name": "LastPrintStepCardUI"
+              },
+              "type": "AssignableType_4",
+              "uiInfo": "{\"hint\":\"Removal guide card\"}"
+            },
             "stepLeadInSecs": {
               "isScriptInput": true,
               "value": 0.6000000238418579,
@@ -1299,15 +1306,16 @@
               "defaultValue": "0.6"
             },
             "scriptAsset": "@asset:Scripts/LastPrintMain.ts",
-            "inputNames.0": "measure",
-            "inputNames.1": "measureUI",
-            "inputNames.2": "pressSettleSecs",
-            "inputNames.3": "printCtl",
-            "inputNames.4": "printUI",
-            "inputNames.5": "sfxVolume",
-            "inputNames.6": "stageHalfCm",
-            "inputNames.7": "stepCard",
-            "inputNames.8": "stepLeadInSecs",
+            "inputNames.0": "guideZoom",
+            "inputNames.1": "measure",
+            "inputNames.2": "measureUI",
+            "inputNames.3": "pressSettleSecs",
+            "inputNames.4": "printCtl",
+            "inputNames.5": "printUI",
+            "inputNames.6": "sfxVolume",
+            "inputNames.7": "stageHalfCm",
+            "inputNames.8": "stepCard",
+            "inputNames.9": "stepLeadInSecs",
             "name": "LastPrintMain",
             "enabled": true,
             "sceneObject": "@sceneObject:LastPrint",
@@ -1326,8 +1334,8 @@
       "parentId": "77f010ec-3fdf-40c5-847a-0ecccc893840",
       "transform": {
         "position": [
-          10,
-          4,
+          8.5,
+          -30,
           -80
         ],
         "rotation": [
@@ -1513,9 +1521,9 @@
       "parentId": "77f010ec-3fdf-40c5-847a-0ecccc893840",
       "transform": {
         "position": [
-          -2.5,
-          -9,
-          -60
+          -6.300000190734863,
+          -4,
+          -52
         ],
         "rotation": [
           0,
@@ -1536,13 +1544,6 @@
           "name": "LastPrintPrintUI",
           "enabled": true,
           "properties": {
-            "layerButtonCm": {
-              "isScriptInput": true,
-              "value": "{x: 8, y: 2.4}",
-              "type": "vec2",
-              "uiInfo": "{\"hint\":\"Layer button width x height (cm)\"}",
-              "defaultValue": "{8,2.4}"
-            },
             "assistantColor": {
               "isScriptInput": true,
               "value": "{x: 1, y: 1, z: 1, w: 1}",
@@ -1573,12 +1574,19 @@
               "uiInfo": "{\"hint\":\"Gap between the print and the controls (cm)\", \"widget\":\"slider\", \"min\":0.5, \"max\":8, \"step\":0.5}",
               "defaultValue": "1.5"
             },
+            "layerButtonHeightCm": {
+              "isScriptInput": true,
+              "value": 2.4000000953674316,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Layer button height (cm); widths fit each label\", \"widget\":\"slider\", \"min\":1.6, \"max\":4, \"step\":0.1}",
+              "defaultValue": "2.4"
+            },
             "scriptAsset": "@asset:Scripts/LastPrintPrintUI.ts",
             "inputNames.0": "assistantColor",
             "inputNames.1": "assistantWidthCm",
             "inputNames.2": "follow",
             "inputNames.3": "gapCm",
-            "inputNames.4": "layerButtonCm",
+            "inputNames.4": "layerButtonHeightCm",
             "name": "LastPrintPrintUI",
             "enabled": true,
             "sceneObject": "@sceneObject:PrintUI",
@@ -1597,9 +1605,9 @@
       "parentId": "77f010ec-3fdf-40c5-847a-0ecccc893840",
       "transform": {
         "position": [
-          -2.5,
-          -9,
-          -60
+          -6.300000190734863,
+          -4,
+          -52
         ],
         "rotation": [
           0,
@@ -1622,9 +1630,9 @@
       "parentId": "77f010ec-3fdf-40c5-847a-0ecccc893840",
       "transform": {
         "position": [
-          9.5,
-          -10,
-          -56
+          5.699999809265137,
+          -5,
+          -48
         ],
         "rotation": [
           0,
@@ -1660,21 +1668,21 @@
             },
             "dimOpacity": {
               "isScriptInput": true,
-              "value": 0.30000001192092896,
+              "value": 0.550000011920929,
               "type": "float",
               "uiInfo": "{\"hint\":\"Opacity of trees that are not in the current step\", \"widget\":\"slider\", \"min\":0.05, \"max\":1, \"step\":0.05}",
-              "defaultValue": "0.3"
+              "defaultValue": "0.55"
             },
             "glowColor": {
               "isScriptInput": true,
-              "value": "{x: 0.55, y: 0.95, z: 1, w: 1}",
+              "value": "{x: 0.3, y: 0.85, z: 1, w: 1}",
               "type": "vec4",
               "uiInfo": "{\"hint\":\"Glow of the trees in the current step, and the pliers\", \"widget\":\"color\"}",
               "defaultValue": "{0.55, 0.95, 1, 1}"
             },
             "outlineColor": {
               "isScriptInput": true,
-              "value": "{x: 0.92, y: 1, z: 1, w: 0.22}",
+              "value": "{x: 0.5, y: 0.82, z: 1, w: 0.3}",
               "type": "vec4",
               "uiInfo": "{\"hint\":\"Thin light outline around the print\", \"widget\":\"color\"}",
               "defaultValue": "{0.92, 1, 1, 0.22}"
@@ -1716,6 +1724,13 @@
               "uiInfo": "{\"hint\":\"Where the small print starts, relative to the snap zone (cm): to the side, a little closer\"}",
               "defaultValue": "{12,-1,4}"
             },
+            "stepPartOpacity": {
+              "isScriptInput": true,
+              "value": 0.44999998807907104,
+              "type": "float",
+              "uiInfo": "{\"hint\":\"Part opacity during a removal step, so the trees under it stand out (the outline gets stronger)\", \"widget\":\"slider\", \"min\":0.1, \"max\":1, \"step\":0.05}",
+              "defaultValue": "0.45"
+            },
             "tipColor": {
               "isScriptInput": true,
               "value": "{x: 1, y: 0.3, z: 0.85, w: 1}",
@@ -1725,7 +1740,7 @@
             },
             "trunkColor": {
               "isScriptInput": true,
-              "value": "{x: 0.82, y: 0.85, z: 0.88, w: 1}",
+              "value": "{x: 0.68, y: 0.71, z: 0.76, w: 1}",
               "type": "vec4",
               "uiInfo": "{\"hint\":\"Tree trunks and branches (light grey)\", \"widget\":\"color\"}",
               "defaultValue": "{0.82, 0.85, 0.88, 1}"
@@ -1741,8 +1756,9 @@
             "inputNames.7": "snapRadiusCm",
             "inputNames.8": "snapZone",
             "inputNames.9": "startOffsetCm",
-            "inputNames.10": "tipColor",
-            "inputNames.11": "trunkColor",
+            "inputNames.10": "stepPartOpacity",
+            "inputNames.11": "tipColor",
+            "inputNames.12": "trunkColor",
             "name": "LastPrintPartController",
             "enabled": true,
             "sceneObject": "@sceneObject:Print",
@@ -1761,9 +1777,9 @@
       "parentId": "77f010ec-3fdf-40c5-847a-0ecccc893840",
       "transform": {
         "position": [
-          -2.5,
-          -9,
-          -60
+          -6.300000190734863,
+          -4,
+          -52
         ],
         "rotation": [
           0,

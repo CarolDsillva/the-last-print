@@ -117,6 +117,11 @@ export class LastPrintStepCardUI extends BaseScriptComponent {
     this.card.getTransform().setLocalPosition(new vec3(this.halfX + this.gapCm + this.cardSizeCm.x / 2, 0, 0.5));
   }
 
+  /** Right edge of the card relative to the print (cm), for a print stage of half width halfX. */
+  rightEdgeCm(halfX: number): number {
+    return halfX + this.gapCm + this.cardSizeCm.x;
+  }
+
   // ---------- build ----------
 
   private build(): void {

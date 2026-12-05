@@ -47,6 +47,10 @@ export class LastPrintMain extends BaseScriptComponent {
   pressSettleSecs: number = 0.6;
 
   @input
+  @hint('Show the removal steps zoomed (3×) so the trees, tips and pliers read clearly; "True size" goes back')
+  guideZoom: boolean = true;
+
+  @input
   @hint('Half size of the space kept clear around the print for the side UI (cm)')
   stageHalfCm: vec2 = new vec2(4.5, 4.5);
   @ui.group_end
@@ -158,8 +162,14 @@ export class LastPrintMain extends BaseScriptComponent {
   private done(): void {
     const g = this.session.guide;
     if (!this.session.isPlaced() || !g.card().canDone) return;
+    const fromIntro = g.phase() === 'intro';
     g.done();
     this.audio?.play(g.isDone() ? 'ok' : 'snip');
+    // the part is only 29 mm: the steps show at 3× so the trees and pliers read (one time, then it is the user's call)
+    if (fromIntro && this.guideZoom && !this.session.isZoomed()) {
+      this.session.toggleZoom();
+      this.printCtl.setDisplayScale(this.session.displayScale());
+    }
     this.enterStep();
   }
 
@@ -219,7 +229,7 @@ export class LastPrintMain extends BaseScriptComponent {
     // so hugging it would pile the buttons, card and assistant line on top of each other
     const half = this.printCtl.halfExtentsCm();
     const lay = new vec3(Math.max(half.x, this.stageHalfCm.x), Math.max(half.y, this.stageHalfCm.y), half.z);
-    this.printUI.setLayout(lay);
+    this.printUI.setLayout(lay, this.stepCard.rightEdgeCm(lay.x));
     this.stepCard.setLayout(lay.x);
   }
 

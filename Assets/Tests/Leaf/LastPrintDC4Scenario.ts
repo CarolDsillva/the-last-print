@@ -2,7 +2,7 @@
 import { Scenario } from 'Leaf.lspkg/Scenarios/scenario/Scenario';
 import { expect } from 'Leaf.lspkg/Utils/common/Expect';
 import { sleep } from 'Leaf.lspkg/Utils/common/Utils';
-import { LastPrintLeafSteps, obj, partShown, textOf, waitForLens } from './LastPrintLeafSteps';
+import { LastPrintLeafSteps, obj, partShown, printScale, textOf, waitForLens } from './LastPrintLeafSteps';
 import { removalSteps, FINISH_TEXT, PRE_STEP_TEXT, HOW_TO_CAREFUL } from '../../Scripts/core/trees';
 
 @component
@@ -33,6 +33,10 @@ export class LastPrintDC4Scenario extends Scenario {
     // step 1, then Back to the intro, then forward again
     await steps.tap('DoneButton');
     expect(textOf('StepTitle')).toBe('Step 1 of 5');
+    // the steps show at 3x so the trees and pliers read; the layer switch stays beside the part
+    await sleep(400);
+    expect(printScale()).toBeCloseTo(3, 2);
+    expect(obj('LayerSwitch').enabled).toBe(true);
     await this.watchAnimation(plan[0].trees[0]);
     await steps.tap('BackButton');
     expect(textOf('StepTitle')).toBe('Before you start');

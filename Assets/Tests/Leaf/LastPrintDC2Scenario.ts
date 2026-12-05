@@ -22,9 +22,9 @@ export class LastPrintDC2Scenario extends Scenario {
       const pos = obj('Tree_' + s.id).getTransform().getLocalPosition();
       expect(pos.y).toBeCloseTo(0, 3);
     }
-    // light-grey trunks, magenta tips
+    // grey trunks (a mid-light grey so they read on a light room), magenta tips
     const trunk = colorOf('Tree_t1', 'Trunk');
-    expect(trunk.r).toBeGreaterThan(0.7);
+    expect(trunk.r).toBeGreaterThan(0.6);
     expect(Math.abs(trunk.r - trunk.b)).toBeLessThan(0.1);
     const tip = colorOf('Tree_t1', 'Tips');
     expect(tip.r).toBeGreaterThan(0.9);

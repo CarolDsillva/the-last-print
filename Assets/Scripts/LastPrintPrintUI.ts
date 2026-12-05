@@ -21,10 +21,10 @@ const LOG = '[LastPrint] printUI:';
 
 export type PrintUIMode = { placed: boolean; zoomed: boolean; layer: Layer; measurements: number };
 
-const LAYERS: { key: Layer; label: string; name: string }[] = [
-  { key: 'print', label: 'Print', name: 'LayerPrintButton' },
-  { key: 'supports', label: 'Supports', name: 'LayerSupportsButton' },
-  { key: 'contacts', label: 'Contact points', name: 'LayerContactsButton' },
+const LAYERS: { key: Layer; label: string; name: string; width: number }[] = [
+  { key: 'print', label: 'Print', name: 'LayerPrintButton', width: 5.2 },
+  { key: 'supports', label: 'Supports', name: 'LayerSupportsButton', width: 6.6 },
+  { key: 'contacts', label: 'Contact points', name: 'LayerContactsButton', width: 8.6 },
 ];
 
 @component
@@ -51,8 +51,9 @@ export class LastPrintPrintUI extends BaseScriptComponent {
   gapCm: number = 1.5;
 
   @input
-  @hint('Layer button width x height (cm)')
-  layerButtonCm: vec2 = new vec2(8, 2.4);
+  @hint('Layer button height (cm); widths fit each label')
+  @widget(new SliderWidget(1.6, 4, 0.1))
+  layerButtonHeightCm: number = 2.4;
 
   @input('vec4', '{1, 1, 1, 1}')
   @hint('Assistant line colour')
@@ -80,6 +81,9 @@ export class LastPrintPrintUI extends BaseScriptComponent {
   private layerButtons: Record<string, Button> = {};
   private shown: Record<string, number> = { layers: 0, tools: 0 };
   private half = new vec3(4.3, 2.8, 2);
+  private rightCm = 19;      // right edge of the whole composition (the step card), relative to the print
+  private layerRowW = 0;
+  private toolRowW = 0;
   private lastText = '';
   private lastLayer: Layer | null = null;
   private lastZoomed = false;
@@ -98,17 +102,18 @@ export class LastPrintPrintUI extends BaseScriptComponent {
     this.lastText = text;
   }
 
-  /** Half size of the print as shown (cm): the UI sits just outside it. */
-  setLayout(half: vec3): void {
+  /** Half size of the print stage as shown (cm), and the right edge of the composition (the step card). */
+  setLayout(half: vec3, rightCm?: number): void {
     this.half = half;
+    if (rightCm !== undefined) this.rightCm = rightCm;
     this.place();
   }
 
   setMode(m: PrintUIMode): void {
     // before the pull the hint stays over the centre ring (where the print should go); after, it rides with the print
     if (this.following !== m.placed) { this.following = m.placed; this.place(); }
-    // the side controls only exist once the print is at the centre; while zoomed they make room
-    this.fade('layers', m.placed && !m.zoomed, this.layerColumn);
+    // the controls only exist once the print is at the centre; the layer switch stays, zoomed or not
+    this.fade('layers', m.placed, this.layerColumn);
     this.fade('tools', m.placed, this.toolRow);
     this.clearRoot.enabled = m.placed && m.measurements > 0;
     if (m.layer !== this.lastLayer) {
@@ -131,16 +136,20 @@ export class LastPrintPrintUI extends BaseScriptComponent {
 
     this.layerColumn = createChildSceneObjectWithParentLayer('LayerSwitch', root);
     const col = this.layerColumn.createComponent(FlexLayout.getTypeName()) as FlexLayout;
-    col.direction = FlexDirection.Column;
-    col.width = this.layerButtonCm.x;
-    col.height = 3 * this.layerButtonCm.y + 2 * 0.7;
+    // a row under the print (Print · Supports · Contact points), left-aligned with it
+    col.direction = FlexDirection.Row;
+    const gap = 0.6;
+    this.layerRowW = LAYERS.reduce((a, l) => a + l.width, 0) + gap * (LAYERS.length - 1);
+    col.width = this.layerRowW;
+    col.height = this.layerButtonHeightCm;
     col.justifyContent = FlexJustify.Center;
     col.alignItems = FlexAlign.Center;
-    col.rowGap = 0.7;
+    col.columnGap = gap;
     for (const l of LAYERS) {
-      const row = this.item(this.layerColumn, l.name.replace('Button', 'Row'), this.layerButtonCm);
+      const size = new vec2(l.width, this.layerButtonHeightCm);
+      const row = this.item(this.layerColumn, l.name.replace('Button', 'Row'), size);
       this.layerButtons[l.key] = this.makeButton(createChildSceneObjectWithParentLayer(l.name, row), l.label,
-        TINT_CHIP_IDLE, this.layerButtonCm, () => this.layerEvent.invoke(l.key));
+        TINT_CHIP_IDLE, size, () => this.layerEvent.invoke(l.key));
     }
     col.refreshChildren();
 
@@ -148,7 +157,8 @@ export class LastPrintPrintUI extends BaseScriptComponent {
     const row = this.toolRow.createComponent(FlexLayout.getTypeName()) as FlexLayout;
     row.direction = FlexDirection.Row;
     const tool = new vec2(6.4, 2.4);
-    row.width = 3 * tool.x + 2 * 0.7;
+    this.toolRowW = 3 * tool.x + 2 * 0.7;
+    row.width = this.toolRowW;
     row.height = tool.y;
     row.justifyContent = FlexJustify.Center;
     row.alignItems = FlexAlign.Center;
@@ -218,10 +228,14 @@ export class LastPrintPrintUI extends BaseScriptComponent {
 
   private place(): void {
     const h = this.half;
-    // before the pull it sits above the centre ring (radius about 6.5 cm)
-    this.assistantRoot.getTransform().setLocalPosition(new vec3(0, this.following ? h.y + 2.4 : 8, 0.5));
-    this.layerColumn.getTransform().setLocalPosition(new vec3(-(h.x + this.gapCm + this.layerButtonCm.x / 2), 0, 0.5));
-    this.toolRow.getTransform().setLocalPosition(new vec3(0, -(h.y + this.gapCm + 1.2), 0.5));
+    // centred over the print + card; before the pull it floats above the centre ring (radius about 6.5 cm),
+    // after it rides just above the print. Both rows sit under the print, left-aligned with it, so the whole composition
+    // stays narrow enough for the display's field of view.
+    const midX = (this.rightCm - h.x) / 2;
+    this.assistantRoot.getTransform().setLocalPosition(this.following ? new vec3(midX, h.y + 2.4, 0.5) : new vec3(midX, 8, 0.5));
+    const layerY = -(h.y + this.gapCm + this.layerButtonHeightCm / 2);
+    this.layerColumn.getTransform().setLocalPosition(new vec3(-h.x + this.layerRowW / 2, layerY, 0.5));
+    this.toolRow.getTransform().setLocalPosition(new vec3(-h.x + this.toolRowW / 2, layerY - this.layerButtonHeightCm - 0.7, 0.5));
   }
 
   private track(): void {

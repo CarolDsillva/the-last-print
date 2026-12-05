@@ -33,7 +33,7 @@
     assistantWidthCm: false
     follow: false
     gapCm: false
-    layerButtonCm: false
+    layerButtonHeightCm: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -46,7 +46,7 @@
     - follow: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       assistantWidthCm: !<float> 34.000000
       gapCm: !<float> 2.000000
-      layerButtonCm: !<Vec2> {x: 8.000000, y: 2.400000}
+      layerButtonHeightCm: 2.400000
       assistantColor: !<Vec4> {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
   ScriptTypes:
     -
@@ -61,6 +61,6 @@
     - '// @ui {"widget":"group_start", "label":"Settings"}'
     - '// @input float assistantWidthCm = 24 {"hint":"Assistant line width (cm)", "widget":"slider", "min":16, "max":50, "step":1}'
     - '// @input float gapCm = 1.5 {"hint":"Gap between the print and the controls (cm)", "widget":"slider", "min":0.5, "max":8, "step":0.5}'
-    - '// @input vec2 layerButtonCm = {8,2.4} {"hint":"Layer button width x height (cm)"}'
+    - '// @input float layerButtonHeightCm = 2.4 {"hint":"Layer button height (cm); widths fit each label", "widget":"slider", "min":1.6, "max":4, "step":0.1}'
     - '// @input vec4 assistantColor = "{1, 1, 1, 1}" {"hint":"Assistant line colour", "widget":"color"}'
     - '// @ui {"widget":"group_end"}'

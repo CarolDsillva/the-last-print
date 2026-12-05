@@ -62,12 +62,12 @@ export class LastPrintPartController extends BaseScriptComponent {
   @input('vec4', '{0.92, 1, 1, 0.22}')
   @hint('Thin light outline around the print')
   @widget(new ColorWidget())
-  outlineColor: vec4 = new vec4(0.92, 1, 1, 0.22);
+  outlineColor: vec4 = new vec4(0.5, 0.82, 1, 0.3);
 
   @input('vec4', '{0.82, 0.85, 0.88, 1}')
   @hint('Tree trunks and branches (light grey)')
   @widget(new ColorWidget())
-  trunkColor: vec4 = new vec4(0.82, 0.85, 0.88, 1);
+  trunkColor: vec4 = new vec4(0.68, 0.71, 0.76, 1);
 
   @input('vec4', '{1, 0.3, 0.85, 1}')
   @hint('Contact tips (magenta)')
@@ -77,12 +77,17 @@ export class LastPrintPartController extends BaseScriptComponent {
   @input('vec4', '{0.55, 0.95, 1, 1}')
   @hint('Glow of the trees in the current step, and the pliers')
   @widget(new ColorWidget())
-  glowColor: vec4 = new vec4(0.55, 0.95, 1, 1);
+  glowColor: vec4 = new vec4(0.3, 0.85, 1, 1);
 
   @input
   @hint('Opacity of trees that are not in the current step')
   @widget(new SliderWidget(0.05, 1, 0.05))
-  dimOpacity: number = 0.3;
+  dimOpacity: number = 0.55;
+
+  @input
+  @hint('Part opacity during a removal step, so the trees under it stand out (the outline gets stronger)')
+  @widget(new SliderWidget(0.1, 1, 0.05))
+  stepPartOpacity: number = 0.45;
   @ui.group_end
 
   @ui.separator
@@ -109,6 +114,8 @@ export class LastPrintPartController extends BaseScriptComponent {
   private targetScale = 1;
   private placed = false;
   private partOpacity = 1;
+  private focus = 0;          // 0..1: a removal step is showing (part fades back, outline firms up)
+  private focusOn = false;
   private grabbing = false;
   private centreCm = vec3.zero();
   private halfCm = vec3.one();
@@ -223,8 +230,15 @@ export class LastPrintPartController extends BaseScriptComponent {
     print(`${LOG} layer ${layer}`);
   }
 
-  /** Guide state: which trees glow (current step) and which are off. */
-  setSupportsState(current: string[], removed: string[]): void { this.supports.setState(current, removed); }
+  /** Guide state: which trees glow (current step) and which are off. During a step the part fades back. */
+  setSupportsState(current: string[], removed: string[]): void {
+    this.supports.setState(current, removed);
+    const on = current.length > 0;
+    if (on === this.focusOn) return;
+    this.focusOn = on;
+    const f0 = this.focus;
+    this.tween.run('focus', EASE_MS, k => { this.focus = lerp(f0, on ? 1 : 0, k); });
+  }
   playRemoval(ids: string[]): void { this.supports.playRemoval(ids); }
   removalPlays(): number { return this.supports.playCount; }
   isTreeGone(id: string): boolean { return this.supports.isGone(id); }
@@ -274,8 +288,9 @@ export class LastPrintPartController extends BaseScriptComponent {
   private update(): void {
     this.tween.update();
     const pulse = 0.5 + 0.5 * Math.sin(getTime() * Math.PI * 2 * 0.6);
-    this.part.tint(rgba(this.printColor), this.printColor.a * this.partOpacity * (0.92 + 0.08 * pulse));
-    this.outline.tint(rgba(this.outlineColor), this.outlineColor.a * this.partOpacity);
+    const fade = lerp(1, this.stepPartOpacity, this.focus);
+    this.part.tint(rgba(this.printColor), this.printColor.a * this.partOpacity * fade * (0.92 + 0.08 * pulse));
+    this.outline.tint(rgba(this.outlineColor), Math.min(1, this.outlineColor.a * this.partOpacity * lerp(1, 2.5, this.focus)));
     this.supports.setLayerVisibility(this.layerVis.s, this.layerVis.c);
     this.supports.update();
     if (this.ring) {

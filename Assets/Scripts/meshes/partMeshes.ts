@@ -10,6 +10,10 @@ import type { Vec3 } from '../core/vec';
 
 const PART_MESH = partMesh();
 const arr = (p: Vec3): number[] => [p.x, p.y, p.z];
+// Drawn a little thicker than the data (1.5x trunks/branches, 1.6x tips) so a 0.7 mm trunk still reads
+// as a line through the glasses; positions, heights and contact points are exactly the data.
+const SHOW_THICK = 1.5;
+const SHOW_TIP = 1.6;
 
 /** The part itself. `inflateCm` > 0 pushes each face out a little (the thin light outline). */
 export function drawPart(inflateCm = 0): (g: Geo, c: RGBA) => void {
@@ -27,20 +31,20 @@ export function drawPart(inflateCm = 0): (g: Geo, c: RGBA) => void {
 export function drawTreeBody(t: TreeShape): (g: Geo, c: RGBA) => void {
   return (g, c) => {
     g.cylinder([t.foot.x, 0, t.foot.z], [t.foot.x, 0.04, t.foot.z], FOOTPRINT_RADIUS_CM, 16, c);
-    g.cylinder(arr(t.foot), arr(t.split), TRUNK_RADIUS_CM, 10, c);
+    g.cylinder(arr(t.foot), arr(t.split), TRUNK_RADIUS_CM * SHOW_THICK, 10, c);
     for (const tip of t.tips) {
       // stop just under the tip sphere so the magenta tip reads as the contact
       const d = { x: tip.x - t.split.x, y: tip.y - t.split.y, z: tip.z - t.split.z };
       const len = Math.hypot(d.x, d.y, d.z) || 1;
       const k = Math.max(0, (len - TIP_RADIUS_CM) / len);
-      g.cylinder(arr(t.split), [t.split.x + d.x * k, t.split.y + d.y * k, t.split.z + d.z * k], BRANCH_RADIUS_CM, 8, c);
+      g.cylinder(arr(t.split), [t.split.x + d.x * k, t.split.y + d.y * k, t.split.z + d.z * k], BRANCH_RADIUS_CM * SHOW_THICK, 8, c);
     }
   };
 }
 
 /** Magenta contact tips of one tree. */
 export function drawTreeTips(t: TreeShape): (g: Geo, c: RGBA) => void {
-  return (g, c) => { for (const p of t.tips) g.sphere(p.x, p.y, p.z, TIP_RADIUS_CM, 6, 10, c); };
+  return (g, c) => { for (const p of t.tips) g.sphere(p.x, p.y, p.z, TIP_RADIUS_CM * SHOW_TIP, 6, 10, c); };
 }
 
 /** Glowing dots (contact points layer, and the marks left after a tree comes off). */
