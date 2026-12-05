@@ -594,6 +594,7 @@
   Enabled: true
   ScriptAsset: !<reference> bbc1adcf-31f4-4c62-9239-229dfc593107
   ScriptInputsDefault:
+    cardSizeCm: true
     glassColor: true
     edgeColor: true
     carefulColor: true
@@ -602,7 +603,7 @@
   ScriptInputs:
     "":
       follow: !<reference.SceneObject> 64ce9fe2-e965-4027-a19e-1e0a5ae1f13b
-      cardSizeCm: !<Vec2> {x: 13.000000, y: 10.000000}
+      cardSizeCm: !<Vec2> {x: 13.000000, y: 11.000000}
       gapCm: 1.500000
       glassColor: !<Vec4> {x: 0.750000, y: 0.920000, z: 1.000000, w: 0.120000}
       edgeColor: !<Vec4> {x: 0.550000, y: 0.950000, z: 1.000000, w: 0.850000}

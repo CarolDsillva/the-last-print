@@ -61,7 +61,7 @@
     - '// @ui {"widget":"group_end"}'
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"Settings"}'
-    - '// @input vec2 cardSizeCm = {13,10} {"hint":"Card width x height (cm)"}'
+    - '// @input vec2 cardSizeCm = {13,11} {"hint":"Card width x height (cm)"}'
     - '// @input float gapCm = 1.5 {"hint":"Gap between the print and the card (cm)", "widget":"slider", "min":0.5, "max":8, "step":0.5}'
     - '// @input vec4 glassColor = "{0.75, 0.92, 1, 0.12}" {"hint":"Glass fill (light, low opacity: the display is additive)", "widget":"color"}'
     - '// @input vec4 edgeColor = "{0.55, 0.95, 1, 0.85}" {"hint":"Glass edge (cyan)", "widget":"color"}'

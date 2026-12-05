@@ -36,7 +36,7 @@ export class LastPrintStepCardUI extends BaseScriptComponent {
   @ui.group_start('Settings')
   @input
   @hint('Card width x height (cm)')
-  cardSizeCm: vec2 = new vec2(13, 10);
+  cardSizeCm: vec2 = new vec2(13, 11);
 
   @input
   @hint('Gap between the print and the card (cm)')
@@ -114,7 +114,7 @@ export class LastPrintStepCardUI extends BaseScriptComponent {
   /** Half width of the print as shown (cm): the card sits just to its right. */
   setLayout(halfX: number): void {
     this.halfX = halfX;
-    this.card.getTransform().setLocalPosition(new vec3(this.halfX + this.gapCm + this.cardSizeCm.x / 2, -0.5, 0.5));
+    this.card.getTransform().setLocalPosition(new vec3(this.halfX + this.gapCm + this.cardSizeCm.x / 2, 0, 0.5));
   }
 
   // ---------- build ----------
@@ -153,8 +153,8 @@ export class LastPrintStepCardUI extends BaseScriptComponent {
     this.progress.currentValue = 0;
 
     const bodyObj = createChildSceneObjectWithParentLayer('HowToLine', this.card);
-    bodyObj.getTransform().setLocalPosition(new vec3(0, -0.4, 0));
-    this.body = makeLabel(bodyObj, 'StepText', w - 1.4, 3.6, LIGHT_TEXT, 'left', 34);
+    bodyObj.getTransform().setLocalPosition(new vec3(0, -0.2, 0));
+    this.body = makeLabel(bodyObj, 'StepText', w - 1.4, 4.8, LIGHT_TEXT, 'left', 31);
     this.body.sizeToFit = false;
     this.body.horizontalOverflow = HorizontalOverflow.Wrap;
     this.body.verticalAlignment = VerticalAlignment.Top;

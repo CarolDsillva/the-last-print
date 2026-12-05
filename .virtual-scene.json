@@ -1793,10 +1793,10 @@
             },
             "cardSizeCm": {
               "isScriptInput": true,
-              "value": "{x: 13, y: 10}",
+              "value": "{x: 13, y: 11}",
               "type": "vec2",
               "uiInfo": "{\"hint\":\"Card width x height (cm)\"}",
-              "defaultValue": "{13,10}"
+              "defaultValue": "{13,11}"
             },
             "gapCm": {
               "isScriptInput": true,

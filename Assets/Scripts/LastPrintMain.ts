@@ -210,7 +210,7 @@ export class LastPrintMain extends BaseScriptComponent {
     // two-hand rotate changes the print's turn: the verdicts follow it
     const q = this.printCtl.getRotation();
     const d = Math.abs(q.x * this.lastRot.x + q.y * this.lastRot.y + q.z * this.lastRot.z + q.w * this.lastRot.w);
-    if (d < 0.9995) {
+    if (d < 0.9999999) {
       this.lastRot = q;
       this.session.setRotation(q);
       if (this.session.measurements().length) this.refreshLabels();
@@ -232,6 +232,8 @@ export class LastPrintMain extends BaseScriptComponent {
     this.printUI.setMode({ placed, zoomed: this.session.isZoomed(), layer: this.session.getLayer(), measurements: this.session.measurements().length });
     this.printUI.setAssistant(this.session.assistant());
     this.stepCard.show(placed);
+    // before the pull: only the small print and the hint (the wall-spot stand-in comes with the rest)
+    this.measure.getSceneObject().enabled = placed;
     this.stepCard.setCard(g.card());
     this.printCtl.setSupportsState(g.phase() === 'step' ? g.currentTrees() : [], g.removedTrees());
     this.refreshLabels();

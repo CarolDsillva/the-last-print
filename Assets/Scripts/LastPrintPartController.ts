@@ -215,7 +215,7 @@ export class LastPrintPartController extends BaseScriptComponent {
     const t0 = this.partOpacity;
     const s1 = layer === 'supports' ? 1 : 0;
     const c1 = layer === 'contacts' ? 1 : 0;
-    const t1 = layer === 'contacts' ? 0.45 : 1;
+    const t1 = layer === 'contacts' ? 0.7 : 1;
     this.tween.run('layer', EASE_MS, k => {
       this.layerVis = { s: lerp(s0, s1, k), c: lerp(c0, c1, k) };
       this.partOpacity = lerp(t0, t1, k);
