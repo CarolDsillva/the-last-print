@@ -41,6 +41,7 @@ export class LastPrintApp extends BaseScriptComponent {
     this.home.onOpenFit.add(() => this.go('fit'));
     this.home.onOpenGuide.add(() => this.go('guide'));
     this.fit.onHome.add(() => this.go('home'));
+    this.fit.onOpenGuide.add(() => this.go('guide'));
     this.guideUI.onHome.add(() => this.go('home'));
     this.apply();
     print(`${LOG} ready on home`);

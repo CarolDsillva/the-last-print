@@ -24,6 +24,8 @@ export function finishBody(text: string): string {
   return text.replace(/^All supports off\.\s*/, '');
 }
 
+export const PRACTICE_NOTE = "Practice part: the support test you're printing now.";
+
 @component
 export class LastPrintMain extends BaseScriptComponent {
   @ui.label('<span style="color: #60A5FA;">The Last Print – support-removal assistant</span>')
@@ -71,6 +73,7 @@ export class LastPrintMain extends BaseScriptComponent {
   private playAt = -1;
   private scan: LastPrintScanFx | null = null;
   private scanLocked = false;
+  private noteDone = false;
   private readonly allTrees: string[] = [].concat(...removalSteps().map(s => s.trees));
 
   onAwake(): void {
@@ -167,6 +170,7 @@ export class LastPrintMain extends BaseScriptComponent {
     }
     if (!g.card().canDone) return;
     const fromIntro = g.phase() === 'intro';
+    if (fromIntro) this.noteDone = true;
     g.done();
     this.audio?.play(g.isDone() ? 'ok' : 'snip');
     // the part is only 29 mm: the steps show at 3× so the trees and pliers read (one time, then it is the user's call)
@@ -237,6 +241,8 @@ export class LastPrintMain extends BaseScriptComponent {
     // the finish headline is the strip's title, once: no repeat in the assistant line or the label
     this.printUI.setAssistant(g.isDone() ? '' : this.session.assistant());
     this.stepCard.show(placed);
+    // first entry: say what the part is, under the strip, until the intro is done
+    this.stepCard.setNote(!this.noteDone && g.phase() === 'intro' ? PRACTICE_NOTE : '');
     const card = g.card();
     this.stepCard.setCard(card, card.phase === 'finished' ? finishBody(card.text) : undefined);
     this.printCtl.setSupportsState(g.phase() === 'step' ? g.currentTrees() : [], g.removedTrees());

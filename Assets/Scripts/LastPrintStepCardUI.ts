@@ -84,6 +84,7 @@ export class LastPrintStepCardUI extends BaseScriptComponent {
 
   private tween = new Tweener();
   private strip!: SceneObject;
+  private note!: Text;
   private glass!: RoundedRectangle;
   private title!: Text;
   private progress!: ProgressBar;
@@ -137,6 +138,11 @@ export class LastPrintStepCardUI extends BaseScriptComponent {
   }
 
   /** Fades the strip and label in or out (eased), never pops. */
+  /** A one-line note under the strip ('' hides it). */
+  setNote(text: string): void {
+    if (this.note && this.note.text !== text) this.note.text = text;
+  }
+
   show(on: boolean): void {
     const target = on ? 1 : 0;
     if (this.shown === target) return;
@@ -165,6 +171,9 @@ export class LastPrintStepCardUI extends BaseScriptComponent {
     this.strip = createChildSceneObjectWithParentLayer('Card', root);
     const w = this.stripSizeCm.x;
     const h = this.stripSizeCm.y;
+    const noteObj = createChildSceneObjectWithParentLayer('PracticeNoteLine', this.strip);
+    noteObj.getTransform().setLocalPosition(new vec3(0, -(h / 2 + 0.75), 0));
+    this.note = makeLabel(noteObj, 'PracticeNote', w, 1.0, new vec4(0.8, 0.95, 1, 0.9), 'center', 24);
     const glassObj = createChildSceneObjectWithParentLayer('Glass', this.strip);
     glassObj.getTransform().setLocalPosition(new vec3(0, 0, -0.1));
     this.glass = glassObj.createComponent(RoundedRectangle.getTypeName()) as RoundedRectangle;

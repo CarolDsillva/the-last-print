@@ -14,7 +14,7 @@ import { FlexLayout } from 'UIKit.lspkg/Scripts/Components/Layout2D/Flex/FlexLay
 import { FlexItem } from 'UIKit.lspkg/Scripts/Components/Layout2D/Flex/FlexItem';
 import { FlexDirection, FlexJustify, FlexAlign } from 'UIKit.lspkg/Scripts/Components/Layout2D/Flex/FlexTypes';
 import { createChildSceneObjectWithParentLayer } from 'UIKit.lspkg/Scripts/Utility/SceneUtilities';
-import { lightContent, tintButton, ButtonTint, TINT_PRIMARY, TINT_SECONDARY } from './LastPrintUIStyle';
+import { lightContent, tintButton, ButtonTint, TINT_PRIMARY, TINT_SECONDARY, TINT_VIEW } from './LastPrintUIStyle';
 import { makeLabel, LIGHT_TEXT, VERDICT_COLORS } from './LastPrintTextUI';
 import { Tweener, EASE_MS, lerp } from './LastPrintTween';
 
@@ -55,6 +55,10 @@ export class LastPrintFitUI extends BaseScriptComponent {
   @hint('Glass fill (light, low opacity)')
   @widget(new ColorWidget())
   glassColor: vec4 = new vec4(0.75, 0.92, 1, 0.12);
+
+  @input
+  @hint('The "Print it → Support guide" link under the column (cm)')
+  printItSizeCm: vec2 = new vec2(10.4, 2.3);
   @ui.group_end
 
   private readonly trueSizeEvent = new Event<void>();
@@ -63,6 +67,11 @@ export class LastPrintFitUI extends BaseScriptComponent {
   readonly onClear: PublicApi<void> = this.clearEvent.publicApi();
   private readonly homeEvent = new Event<void>();
   readonly onHome: PublicApi<void> = this.homeEvent.publicApi();
+  private readonly printItEvent = new Event<void>();
+  /** After a green fit: go and print it, i.e. on to the Support Removal Guide. */
+  readonly onPrintIt: PublicApi<void> = this.printItEvent.publicApi();
+  private printItRoot!: SceneObject;
+  private printItOn = false;
 
   private tween = new Tweener();
   private assistantText!: Text;
@@ -148,6 +157,34 @@ export class LastPrintFitUI extends BaseScriptComponent {
       'Home', TINT_SECONDARY, () => this.homeEvent.invoke());
     col.refreshChildren();
     this.clearButton.inactive = true;
+
+    // under the column: the link to the guide, only after a green verdict (setPrintIt)
+    this.printItRoot = createChildSceneObjectWithParentLayer('PrintItButton', this.column);
+    this.printItRoot.getTransform().setLocalPosition(new vec3(0, -(innerH / 2 + g + 0.4 + this.printItSizeCm.y / 2 + 0.5), 0));
+    const pb = this.printItRoot.createComponent(Button.getTypeName()) as Button;
+    pb.setVariant({ theme: 'System3', shape: 'Capsule', style: 'Primary' });
+    pb.size = new vec3(this.printItSizeCm.x, this.printItSizeCm.y, 1);
+    pb.initialize();
+    tintButton(pb, TINT_VIEW);
+    lightContent(addContentToElement(this.printItRoot, { text: 'Print it → Support guide', textSize: 30 }), LIGHT_TEXT);
+    pb.onTriggerUp.add(() => {
+      if (!this.printItOn) return;
+      print(`${LOG} tap PrintItButton`);
+      this.printItEvent.invoke();
+    });
+    this.printItRoot.enabled = false;
+  }
+
+  /** Shows the "Print it → Support guide" link (after a green verdict) or hides it. */
+  setPrintIt(on: boolean): void {
+    if (on === this.printItOn) return;
+    this.printItOn = on;
+    this.printItRoot.enabled = on;
+    if (on) {
+      const t = this.printItRoot.getTransform();
+      this.tween.run('printIt', EASE_MS, k => { const s = lerp(0.7, 1, k); t.setLocalScale(new vec3(s, s, s)); });
+    }
+    print(`${LOG} print-it link ${on ? 'shown' : 'hidden'}`);
   }
 
   /** Light glass: premultiplied fill (RoundedRectangle ignores fill alpha otherwise). */

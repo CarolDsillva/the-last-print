@@ -51,6 +51,9 @@ export class LastPrintFitMain extends BaseScriptComponent {
 
   private readonly homeEvent = new Event<void>();
   readonly onHome: PublicApi<void> = this.homeEvent.publicApi();
+  private readonly guideEvent = new Event<void>();
+  /** "Print it → Support guide" after a green fit (LastPrintApp opens the guide). */
+  readonly onOpenGuide: PublicApi<void> = this.guideEvent.publicApi();
 
   private session = new FitSession(SHELF_SIZE_MM);
   private audio: LastPrintAudio | null = null;
@@ -92,6 +95,7 @@ export class LastPrintFitMain extends BaseScriptComponent {
     this.fitUI.onTrueSize.add(() => { if (this.press('true size')) this.trueSize(); });
     this.fitUI.onClear.add(() => { if (this.press('clear')) this.clear(); });
     this.fitUI.onHome.add(() => { if (this.press('home')) { this.audio?.play('click'); this.homeEvent.invoke(); } });
+    this.fitUI.onPrintIt.add(() => { if (this.press('print it')) { this.audio?.play('click'); this.guideEvent.invoke(); } });
     this.refresh();
     print(`${LOG} ready`);
   }
@@ -176,7 +180,9 @@ export class LastPrintFitMain extends BaseScriptComponent {
     this.lastKey = b.text;
     this.fitUI.setMode({ badgeText: b.text, badgeColor: b.color, measurements: this.session.measurements().length });
     this.fitUI.setAssistant(this.session.assistant());
+    let green = false;
     for (const n of this.niches) {
+      for (const it of n.items) if (this.session.label(it).color === 'green') green = true;
       n.labels.setLabels(n.items.map(it => {
         const l = this.session.label(it);
         return { midpoint: it.midpoint, lengthText: l.lengthText, verdictText: l.verdictText, color: l.color };
@@ -189,5 +195,6 @@ export class LastPrintFitMain extends BaseScriptComponent {
         else n.ghost.hide();
       }
     }
+    this.fitUI.setPrintIt(green);
   }
 }

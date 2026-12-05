@@ -4,6 +4,7 @@ import { expect } from 'Leaf.lspkg/Utils/common/Expect';
 import { sleep } from 'Leaf.lspkg/Utils/common/Utils';
 import { LastPrintLeafSteps, obj, partShown, printScale, textOf, waitForLens } from './LastPrintLeafSteps';
 import { removalSteps, FINISH_TEXT, PRE_STEP_TEXT, HOW_TO_CAREFUL } from '../../Scripts/core/trees';
+import { PRACTICE_NOTE } from '../../Scripts/LastPrintMain';
 
 @component
 export class LastPrintDC4Scenario extends Scenario {
@@ -27,6 +28,7 @@ export class LastPrintDC4Scenario extends Scenario {
     await steps.pullToCentre();
     expect(textOf('StepTitle')).toBe('Before you start');
     expect(textOf('StepText')).toBe(PRE_STEP_TEXT);
+    expect(textOf('PracticeNote')).toBe(PRACTICE_NOTE); // v5 E: first entry says what the part is
 
     const plan = removalSteps();
     expect(plan.length).toBe(5);
@@ -34,6 +36,7 @@ export class LastPrintDC4Scenario extends Scenario {
     // step 1, then Back to the intro, then forward again
     await steps.tap('DoneButton');
     expect(textOf('StepTitle')).toBe('Step 1 of 5');
+    expect(textOf('PracticeNote')).toBe('');
     // the steps show at 3x so the trees and pliers read; the View toggle stays under the part
     await sleep(400);
     expect(printScale()).toBeCloseTo(3, 2);

@@ -33,6 +33,7 @@
     pressSettleSecs: false
     printCtl: false
     printUI: false
+    scanOnPlace: false
     sfxVolume: false
     stageHalfCm: false
     stepCard: false
@@ -54,6 +55,7 @@
       pressSettleSecs: 0.400000
       guideZoom: true
       stageHalfCm: !<Vec2> {x: 4.500000, y: 4.500000}
+      scanOnPlace: true
   ScriptTypes:
     -
       {}
@@ -72,4 +74,5 @@
     - '// @input float pressSettleSecs = 0.9 {"hint":"Ignore a second press this soon after the last one (s): a hand pulling back through a button that just appeared is not a press", "widget":"slider", "min":0, "max":1.5, "step":0.05}'
     - '// @input bool guideZoom = true {"hint":"Show the removal steps zoomed (3×) so the trees, tips and pliers read clearly; \"True size\" goes back"}'
     - '// @input vec2 stageHalfCm = {4.5,4.5} {"hint":"Half size of the space kept clear around the print for the side UI (cm)"}'
+    - '// @input bool scanOnPlace = true {"hint":"After the pull, a short simulated scan recognises the print and locks the supports overlay on (under 3 s; any press skips it)"}'
     - '// @ui {"widget":"group_end"}'
