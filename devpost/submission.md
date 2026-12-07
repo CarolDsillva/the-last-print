@@ -119,7 +119,7 @@ Each done criterion has a LEAF scenario that drives the real Lens in the Lens St
 ## What's real, what's simulated
 
 1. **The numbers are real.** The shelf's size comes from my STL. The fit verdict is the formula above, with 59 unit tests behind it. LEAF read the same text from the running Lens.
-2. **The recognition is simulated, and it says so.** In the preview, the print isn't seen by a camera. The scan is a stand-in, labelled "Simulated in preview" on screen and in the video. The "On Specs" overlay in the video is a concept composite, labelled as one.
+2. **The recognition is simulated in the preview.** The print isn't seen by a camera there: the scan is a stand-in, labelled "Simulated in preview" in the Lens. In the video, the Lens text and panels drawn over my real footage (step cards, how-to lines, the measuring line, "Fits") are concept composites of what SPECS would show. The words are the Lens's own, but they were added in editing, not captured on glasses.
 3. **The wall and the support layout are authored.** The two niches are a virtual wall with set widths (170 mm and 185 mm). The 11 trees are a data list I matched to my printed part, not read from a slicer. The hands in the video are mine, on my real print.
 
 ## Challenges
