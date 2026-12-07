@@ -6,6 +6,8 @@
 
 Built for [Learn AR with SPECS](https://learn-specs.devpost.com/) (Round 2). Designed with the `plan-lens` interview, which wrote [`devpost/design-brief.md`](devpost/design-brief.md), and built by Snap's CLAD agents in Lens Studio.
 
+**Demo video (2:48):** https://youtu.be/hY-bji8ANfI
+
 The full Devpost write-up is in [`devpost/submission.md`](devpost/submission.md). Gallery stills, diagrams and captions are in [`devpost/gallery/`](devpost/gallery/).
 
 ![The whole flow](devpost/gallery/the-last-print-flow.gif)

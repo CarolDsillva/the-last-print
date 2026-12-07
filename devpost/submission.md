@@ -2,6 +2,8 @@
 
 *A 3D-printing assistant for SPECS, built with CLAD in Lens Studio 5.25.*
 
+**Demo video:** https://youtu.be/hY-bji8ANfI
+
 ## Inspiration
 
 I print at home. A print can take hours, and two moments decide whether those hours were wasted. In both, my hands are busy and my eyes are on a real object.
