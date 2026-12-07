@@ -98,7 +98,7 @@ $$N = \left\lfloor \frac{100\, s \cdot \text{gap}}{\text{print}} \right\rfloor$$
 
 A gap under 2 mm or over 1000 mm gives "Measure again". The core can also suggest "turn it 90°" when a quarter turn would fit, but that option is off for the wall shelf, which only hangs one way.
 
-**Worked example.** The shelf is 174.25 mm wide, which rounds to 174.3. Niche A is 170.0 mm: 170.0 − 174.3 = −4.3, so "4.3 mm too wide". \( \lfloor 17000 / 174.3 \rfloor = 97 \), so "scale to 97%". Niche B is 185.0 mm: 185.0 − 174.3 = 10.7 mm spare, so it fits.
+**Worked example.** The shelf is 174.25 mm wide, which rounds to 174.3. Niche A is 170.0 mm: 170.0 − 174.3 = −4.3, so "4.3 mm too wide". 17000 / 174.3 = 97.5, rounded down to 97, so "scale to 97%". Niche B is 185.0 mm: 185.0 − 174.3 = 10.7 mm spare, so it fits.
 
 ### How the support order is decided
 
