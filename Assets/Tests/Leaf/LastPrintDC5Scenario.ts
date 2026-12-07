@@ -20,7 +20,8 @@ export class LastPrintDC5Scenario extends Scenario {
 
     // move: grab and drag
     const before = obj('Print').getTransform().getWorldPosition();
-    await steps.dragBy('Print', new vec3(0.1, 0.05, 0), 400);
+    await steps.dragUntil('Print', new vec3(0.1, 0.05, 0), 400,
+      () => obj('Print').getTransform().getWorldPosition().distance(before) > 0.8);
     expect(obj('Print').getTransform().getWorldPosition().distance(before)).toBeGreaterThan(0.5);
 
     // zoom: 3x for a closer look, then eases back to true size

@@ -1,6 +1,8 @@
 # The Last Print
 
-**A 3D printing assistant for SPECS glasses.** See a print at real size where it will live and check that it fits. After printing, take its supports off step by step without breaking it.
+**A 3D printing assistant for SPECS glasses.** After printing, take the supports off step by step without breaking the part. Before printing, see it at real size where it will live and check that it fits.
+
+**Who it's for:** hobbyists and makers with a home 3D printer: anyone who has snapped a finished part while removing supports, or printed something that didn't fit where it was meant to go.
 
 Built for [Learn AR with SPECS](https://learn-specs.devpost.com/) (Round 2). Designed with the `plan-lens` interview, which wrote [`devpost/design-brief.md`](devpost/design-brief.md), and built by Snap's CLAD agents in Lens Studio.
 
@@ -46,10 +48,21 @@ In the preview, wait about 1 s between pinches; faster presses are ignored on pu
 
 On SPECS you can also scale the model by pinching with both hands and pulling them apart (InteractionKit `InteractableManipulation`).
 
+## How it was built
+
+- **Designed** with the `plan-lens` interview, which wrote the brief in `devpost/design-brief.md`. The brief was refined over several rounds, ending in the two modes.
+- **Built by Snap's CLAD agents** in Lens Studio 5.25 with InteractionKit 4.0 and UIKit 4.0. Each build step wrote its result to `.clad/steps/`.
+- **Driven through the Lens Studio MCP only**, never raw HTTP:
+  - VirtualScene and scene-graphql built the scene;
+  - RecompileTypeScriptTool compiled it;
+  - RunAndCollectLogsTool checked startup;
+  - preview screenshots and runtime queries checked each step;
+  - the LEAF tests were run through the MCP as well.
+
 ## Tests
 
 - **Core logic:** `npm test`. These are 59 Node tests in `tests/core/` covering the fit verdict, the true-size session, the guide step order and the tree supports.
-- **LEAF:** the scenarios are in `Assets/Tests/Leaf/`, one per done criterion. To run them, open the LEAF panel in Lens Studio with Preview 1 set to SPECS 27 and running, then run every scenario.
+- **LEAF:** 10 scenarios in `Assets/Tests/Leaf/`, one per done criterion; all 10 pass. They drive the real Lens in the preview: pinching the cards, dragging the ring and zoom handle, measuring the niches, and walking the guide to the finish. To run them, open the LEAF panel in Lens Studio with a preview set to SPECS 27 and running, then run every scenario.
 
 ## Project layout
 

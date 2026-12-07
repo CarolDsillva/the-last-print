@@ -59,7 +59,7 @@
     - '// @ui {"widget":"group_end"}'
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"Settings"}'
-    - '// @input float assistantWidthCm = 18 {"hint":"Assistant line width (cm)", "widget":"slider", "min":16, "max":50, "step":1}'
+    - '// @input float assistantWidthCm = 20 {"hint":"Assistant line width (cm)", "widget":"slider", "min":16, "max":50, "step":1}'
     - '// @input float rowDropCm = 9.5 {"hint":"How far below the print the View row sits (cm, below the guide strip)", "widget":"slider", "min":2, "max":20, "step":0.5}'
     - '// @input vec2 viewButtonCm = {10,2.8} {"hint":"View toggle width x height (cm)"}'
     - '// @input vec4 assistantColor = "{1, 1, 1, 1}" {"hint":"Assistant line colour", "widget":"color"}'

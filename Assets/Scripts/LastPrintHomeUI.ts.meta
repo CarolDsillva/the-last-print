@@ -30,13 +30,16 @@
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
     cardGapCm: false
-    cardSizeCm: false
     fadeMs: false
+    fitAccent: false
     glassColor: false
+    guideAccent: false
     modelColor: false
     shelfMesh: false
     softTextColor: false
     spinDegPerSec: false
+    tileAngleDeg: false
+    tileSizeCm: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -47,13 +50,16 @@
     []
   DefaultScriptInputs:
     - shelfMesh: !<reference.RenderMesh> 00000000-0000-0000-0000-000000000000
-      cardSizeCm: !<Vec2> {x: 14.000000, y: 8.500000}
+      tileSizeCm: !<Vec2> {x: 14.000000, y: 12.000000}
       cardGapCm: !<float> 3.000000
       spinDegPerSec: !<float> 22.000000
       fadeMs: !<float> 300.000000
       glassColor: !<Vec4> {x: 0.750000, y: 0.920000, z: 1.000000, w: 1.000000}
       modelColor: !<Vec4> {x: 0.700000, y: 0.930000, z: 1.000000, w: 0.600000}
       softTextColor: !<Vec4> {x: 0.880000, y: 0.960000, z: 1.000000, w: 1.000000}
+      fitAccent: !<Vec4> {x: 0.450000, y: 0.900000, z: 1.000000, w: 1.000000}
+      guideAccent: !<Vec4> {x: 1.000000, y: 0.500000, z: 0.880000, w: 1.000000}
+      tileAngleDeg: !<float> 10.000000
   ScriptTypes:
     -
       {}
@@ -65,11 +71,14 @@
     - '// @ui {"widget":"group_end"}'
     - '// @ui {"widget":"separator"}'
     - '// @ui {"widget":"group_start", "label":"Settings"}'
-    - '// @input vec2 cardSizeCm = {14,7} {"hint":"Card width x height (cm)"}'
+    - '// @input vec2 tileSizeCm = {14,12} {"hint":"Tile width x height (cm)"}'
     - '// @input float cardGapCm = 3 {"hint":"Gap between the two cards (cm)", "widget":"slider", "min":1, "max":10, "step":0.5}'
     - '// @input float spinDegPerSec = 22 {"hint":"Model turn speed (degrees per second)", "widget":"slider", "min":0, "max":90, "step":1}'
     - '// @input float fadeMs = 300 {"hint":"Fade-in duration (ms)", "widget":"slider", "min":100, "max":1000, "step":50}'
     - '// @input vec4 glassColor = "{0.75, 0.92, 1, 1}" {"hint":"Glass tint of the cards (premultiplied by the opacities below)", "widget":"color"}'
     - '// @input vec4 modelColor = "{0.7, 0.93, 1, 0.6}" {"hint":"Hologram colour of the models", "widget":"color"}'
     - '// @input vec4 softTextColor = "{0.88, 0.96, 1, 1}" {"hint":"Subtitle and card line colour", "widget":"color"}'
+    - '// @input vec4 fitAccent = "{0.45, 0.9, 1, 1}" {"hint":"Accent of the Preview & Fit tile", "widget":"color"}'
+    - '// @input vec4 guideAccent = "{1, 0.5, 0.88, 1}" {"hint":"Accent of the Support Removal Guide tile", "widget":"color"}'
+    - '// @input float tileAngleDeg = 10 {"hint":"How far each tile turns toward the user (degrees)", "widget":"slider", "min":0, "max":25, "step":1}'
     - '// @ui {"widget":"group_end"}'
