@@ -87,3 +87,8 @@ The hard part of AR is not the code: it's deciding where information lives and w
 - Import the real support layout from the slicer (Bambu Studio, Cura, PrusaSlicer).
 - Measure real wall spots with world-mesh depth.
 - Load any STL from your own library.
+
+## Credits
+
+- Perfume shelf: "Shelf for organization" by **Nikiprint** on MakerWorld (https://makerworld.com/en/models/1566405), shown with credit.
+- Support Test part: a support test model from MakerWorld; designer to be confirmed.

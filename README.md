@@ -89,3 +89,8 @@ On SPECS you can also scale the model by pinching with both hands and pulling th
 - Import support layouts from slicers (Bambu Studio, Cura, PrusaSlicer).
 - Measure real spots using world-mesh depth.
 - Load any model from your own STL library.
+
+## Credits
+
+- **Perfume shelf** (Preview & Fit): "Shelf for organization" by **Nikiprint** on MakerWorld, https://makerworld.com/en/models/1566405. Standard Digital File License: the model files are not redistributed for reuse; they are shown here for a non-commercial demo with credit.
+- **Support Test part** (Support Removal Guide): a support test model from MakerWorld; designer to be confirmed.
