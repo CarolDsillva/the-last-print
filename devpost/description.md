@@ -91,4 +91,4 @@ The hard part of AR is not the code: it's deciding where information lives and w
 ## Credits
 
 - Perfume shelf: "Shelf for organization" by **Nikiprint** on MakerWorld (https://makerworld.com/en/models/1566405), shown with credit.
-- Support Test part: "The Last Support Test You Will Need" by **michael_roilides** on MakerWorld (CC BY-NC), used with credit.
+- Support Test part: "The Last Support Test You Will Need" by **michael_roilides** on MakerWorld (https://makerworld.com/en/models/3709563, CC BY-NC), used with credit.
