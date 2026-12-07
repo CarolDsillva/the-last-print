@@ -19,3 +19,10 @@ All Lens images are from the Lens Studio preview (SPECS 27 simulation). The dark
 | `diagram-fit-measurement.png` | The fit check measures the print along the same line you pinched, from its rotation and scale, then colours the answer green, amber or red. |
 | `diagram-support-order.png` | The removal order works from the free edge toward the fragile corner, so the supports touching it come off last. |
 | `the-last-print-flow.gif` | The whole flow in one loop: home, Preview & Fit, the two verdicts, the simulated scan and the five-step guide. |
+| `explainer-1-the-problem.png` | Two moments waste the most time: hours on the printer, one wrong pull that snaps the part, and hands too full to use a phone. |
+| `explainer-2-why-glasses.png` | Why glasses: the step lights up on the part you're looking at, the model sits in the real spot at true size, and both hands stay on the pliers and the print. |
+| `explainer-3-fit-check.png` | Preview & Fit in three moves: pinch both sides of the spot, then the Lens says how much too wide (scale to 97%) or how much spare (10.7 mm). |
+| `explainer-4-removal-guide.png` | The Support Removal Guide frame by frame: bring the print, the supports lock on, one step at a time, careful once, a sanding map, all supports off. |
+| `explainer-5-how-it-was-built.png` | How it was built: a plan-lens interview wrote the brief, CLAD agents built the Lens through the Lens Studio MCP, a pure TypeScript core holds the maths, and 59 tests plus 10 LEAF scenarios check it. |
+
+Explainer images 1 to 5 are stills from the demo video. Where Lens text appears over real footage, it is a concept composite added in editing.

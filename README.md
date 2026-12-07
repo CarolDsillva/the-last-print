@@ -8,6 +8,17 @@ Built for [Learn AR with SPECS](https://learn-specs.devpost.com/) (Round 2). Des
 
 **Demo video (2:48):** https://youtu.be/hY-bji8ANfI
 
+![npm test](https://img.shields.io/badge/npm%20test-59%2F59%20passing-6DF0A8) ![LEAF](https://img.shields.io/badge/LEAF%20done%20criteria-10%2F10%20pass-6DF0A8) ![Lens Studio](https://img.shields.io/badge/Lens%20Studio-5.25-5B4BFF) ![Built with CLAD](https://img.shields.io/badge/built%20with-CLAD-FF7BE0)
+
+### For judges
+
+| Criterion | Where to look |
+|---|---|
+| **Design** | [Why glasses](#why-glasses), the [two modes](#the-two-modes), and [design choices from the hardware](devpost/submission.md#design-choices-from-the-hardware) |
+| **Technical implementation** | [How the fit check works](#how-the-fit-check-works), [Tests](#tests) (59 unit tests, 10 LEAF scenarios with measured results) |
+| **Innovation** | A support-removal guide on the part itself, in a safe order, with one careful step |
+| **Presentation** | The [video](https://youtu.be/hY-bji8ANfI), the [gallery](devpost/gallery/) and [what's simulated](#whats-simulated--whats-next) |
+
 The full Devpost write-up is in [`devpost/submission.md`](devpost/submission.md). Gallery stills, diagrams and captions are in [`devpost/gallery/`](devpost/gallery/).
 
 ![The whole flow](devpost/gallery/the-last-print-flow.gif)
@@ -20,7 +31,23 @@ The full Devpost write-up is in [`devpost/submission.md`](devpost/submission.md)
 |---|---|---|
 | ![Scan](devpost/gallery/07-scan-simulated.png) | ![Step 1](devpost/gallery/09-step-1-pliers.png) | ![Step 5](devpost/gallery/11-step-5-careful.png) |
 
+![The problem](devpost/gallery/explainer-1-the-problem.png)
+
+## Why glasses
+
+| Glasses can… | How The Last Print uses it |
+|---|---|
+| **share your view** | The step to do next lights up on the trees you are looking at, on the part itself, not on a panel off to the side. |
+| **draw in the world at true size** | Your model stands in the real spot at 1:1, and the verdict sits on the line you pinched: how much too wide, or how much spare. |
+| **leave your hands free** | Support removal needs pliers in one hand and the print in the other. A phone needs a third hand; the glasses need none. |
+
+![Why glasses](devpost/gallery/explainer-2-why-glasses.png)
+
 ## The two modes
+
+![Preview & Fit](devpost/gallery/explainer-3-fit-check.png)
+
+![Support Removal Guide](devpost/gallery/explainer-4-removal-guide.png)
 
 **Preview & Fit**
 - My perfume-shelf model appears at true size (17.43 × 5.95 × 6.38 cm), standing upright in its real use position.
@@ -72,6 +99,8 @@ In the preview, wait about 1 s between pinches; faster presses are ignored on pu
 On SPECS you can also scale the model by pinching with both hands and pulling them apart (InteractionKit `InteractableManipulation`).
 
 ## How it was built
+
+![How it was built](devpost/gallery/explainer-5-how-it-was-built.png)
 
 - **Designed** with the `plan-lens` interview, which wrote the brief in `devpost/design-brief.md`. The brief was refined over several rounds, ending in the two modes.
 - **Built by Snap's CLAD agents** in Lens Studio 5.25 with InteractionKit 4.0 and UIKit 4.0. Each build step wrote its result to `.clad/steps/`.

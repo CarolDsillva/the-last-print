@@ -6,6 +6,8 @@
 
 ## Inspiration
 
+![The problem](gallery/explainer-1-the-problem.png)
+
 I print at home. A print can take hours, and two moments decide whether those hours were wasted. In both, my hands are busy and my eyes are on a real object.
 
 - **Before printing.** On my laptop, a model has no real size. I made a perfume shelf for a niche in my wall, and the only way to know it fit was to print it.
@@ -13,11 +15,23 @@ I print at home. A print can take hours, and two moments decide whether those ho
 
 A phone is bad at both jobs. You can't hold a phone while holding pliers and a print. You can't see a model at true size in its spot on a screen. Glasses can do both.
 
+### Why glasses
+
+| Glasses can… | How The Last Print uses it |
+|---|---|
+| **share your view** | The step to do next lights up on the trees you are looking at, on the part itself, not on a panel off to the side. |
+| **draw in the world at true size** | Your model stands in the real spot at 1:1, and the verdict sits on the line you pinched: how much too wide, or how much spare. |
+| **leave your hands free** | Support removal needs pliers in one hand and the print in the other. A phone needs a third hand; the glasses need none. |
+
+![Why glasses](gallery/explainer-2-why-glasses.png)
+
 ## What it does
 
 The Lens opens on a home screen with two cards: **Preview & Fit** (before you print) and **Support Removal Guide** (after you print). Both modes have a Home button back to this screen.
 
 ### Preview & Fit
+
+![Preview & Fit](gallery/explainer-3-fit-check.png)
 
 1. Pinch **Preview & Fit**. My shelf model, converted from my own STL, appears as a glowing hologram at true size: 17.43 × 5.95 × 6.38 cm. It stands upright, the way it will hang.
 2. Grab it to move it. Drag the ring to turn it to any angle (free rotation, not 90° steps) and tilt it. Drag the handle to zoom from 30 % to 300 %.
@@ -28,6 +42,8 @@ The Lens opens on a home screen with two cards: **Preview & Fit** (before you pr
 5. The verdict only appears at true size. A zoomed model never gets a "fits".
 
 ### Support Removal Guide
+
+![Support Removal Guide](gallery/explainer-4-removal-guide.png)
 
 1. Pinch **Support Removal Guide** and bring the print to the ring. On SPECS, the camera would recognise the print. In the preview this step is a short scan, clearly labelled **"Simulated in preview"**, ending in "Print recognised".
 2. The 11 PLA tree supports lock onto the part: round footprints, light grey trunks, magenta contact tips.
@@ -42,6 +58,8 @@ The Lens opens on a home screen with two cards: **Preview & Fit** (before you pr
 7. **View** cycles between the supports, the contact points only, and the bare print.
 
 ## How I built it
+
+![How it was built](gallery/explainer-5-how-it-was-built.png)
 
 **1. Design brief first (`plan-lens`).** The `plan-lens` interview turned my idea into `devpost/design-brief.md`. Every done criterion in it is something I can check in the preview. I revised the brief as the design changed, so the builders always worked from the current plan.
 
