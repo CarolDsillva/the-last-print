@@ -2,6 +2,7 @@
 // Owns: colours (light text on dim translucent backings, no dark fills) and the button/content tint calls.
 // Must not: touch Lens objects at import time or hold any state.
 import {Button} from "UIKit.lspkg/Scripts/Components/Button/Button"
+import {fontFor, applyFont} from "./LastPrintFont"
 import {ElementContent} from "UIKit.lspkg/Scripts/Components/Content/ElementContent"
 import {GradientParameters} from "UIKit.lspkg/Scripts/Visuals/RoundedRectangle/RoundedRectangleTypes"
 
@@ -92,6 +93,9 @@ export function lightContent(content: ElementContent, color: vec4 = UI_TEXT): El
   content.useThemeColors = false
   content.useTextColorOverride = true
   content.textColorOverride = color
+  // Inter semibold on every button label (UIKit reads _font when it builds the text; set the live one too)
+  ;(content as unknown as {_font: Font})._font = fontFor(600)
+  if (content.textComponent) applyFont(content.textComponent, 600)
   return content
 }
 
