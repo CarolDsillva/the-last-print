@@ -93,4 +93,4 @@ On SPECS you can also scale the model by pinching with both hands and pulling th
 ## Credits
 
 - **Perfume shelf** (Preview & Fit): "Shelf for organization" by **Nikiprint** on MakerWorld, https://makerworld.com/en/models/1566405. Standard Digital File License: the model files are not redistributed for reuse; they are shown here for a non-commercial demo with credit.
-- **Support Test part** (Support Removal Guide): "The Last Support Test You Will Need" by **michael_roilides** on MakerWorld, licensed under Creative Commons Attribution-NonCommercial (CC BY-NC). Used non-commercially, with credit.
+- **Support Test part** (Support Removal Guide): "The Last Support Test You Will Need" by **michael_roilides** on MakerWorld, https://makerworld.com/en/models/3709563, licensed under Creative Commons Attribution-NonCommercial (CC BY-NC). Used non-commercially, with credit.
