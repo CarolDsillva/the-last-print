@@ -111,7 +111,34 @@ That gives five steps:
 
 The core sorts the steps by number. Only the last step is marked careful, so the warning appears exactly once, on the step that can break the part.
 
-## Done criteria and LEAF results
+### Design choices from the hardware
+
+- **The view is about 32° wide by 37° tall.** That's a narrow window. Every panel stays small and sits close to the thing it's about: the step card follows the print, the verdict sits on the measuring line. Anything placed off to the side is simply not drawn. I learned this the hard way when the first "4" of "4.3 mm too wide" got clipped in a preview recording because the camera was aimed at the wall's centre instead of the niche.
+- **The display is additive: black is transparent.** A dark panel doesn't darken anything, it just disappears. So the Lens has no dark panels. Everything is light: glowing cyan, magenta tips, white text, and red, amber or green for the verdict.
+- **Panels stay in view.** The step card and the print's controls follow the print's position and turn to face you. Your hands never have to hunt for a button behind the part.
+- **Big targets.** The preview's simulated pinch only lands reliably on large, separate targets, and real fingers are no more precise. The rotation ring and zoom handle replace two-hand gestures, which a mouse can't do.
+
+### What's real, what's simulated
+
+1. **The numbers are real.** The shelf's size comes from my STL. The fit verdict is the formula above, with 59 unit tests behind it. LEAF read the same text from the running Lens.
+2. **The recognition is simulated in the preview.** The print isn't seen by a camera there: the scan is a stand-in, labelled "Simulated in preview" in the Lens. In the video, the Lens text and panels drawn over my real footage (step cards, how-to lines, the measuring line, "Fits") are concept composites of what SPECS would show. The words are the Lens's own, but they were added in editing, not captured on glasses.
+3. **The wall and the support layout are authored.** The two niches are a virtual wall with set widths (170 mm and 185 mm). The 11 trees are a data list I matched to my printed part, not read from a slicer. The hands in the video are mine, on my real print.
+
+## Challenges I ran into
+
+- **My first build was too hard to use.** It had four stages, a stage strip, a first-layer check and fit-test tags. In the preview it was hard to tell where I was or what to do next. I cut it down to two jobs, before printing and after printing, with one home screen and one next step at a time.
+- **Simulated pinch.** A thin desk-edge target (2 × 0.4 cm in section) never registered, while buttons and a 5 × 3 × 2.5 cm grab target did. I redesigned the controls around a few large targets.
+- **Drag tests that depended on speed.** The simulated hand moves a fixed amount per frame, so a drag test passed or failed depending on how fast the editor was running. The tests now repeat a drag until it registers, so they check the behaviour, not the frame rate.
+
+## Accomplishments that I'm proud of
+
+- **It works end to end in the preview, and it's tested.** All 10 done criteria from my design brief have a LEAF scenario that drives the real Lens, and all 10 pass. The fit maths and the support order are covered by 59 Node unit tests, 59 passing.
+- **The numbers are real.** My own shelf model, from my own STL, at 17.43 × 5.95 × 6.38 cm. The verdicts ("4.3 mm too wide · scale to 97%", "fits, 10.7 mm spare") are computed, not scripted, and change when you turn the print.
+- **The guide is built from a part I actually printed.** The 11 tree supports match my printed support test, and the order puts the one careful step exactly where my print breaks.
+- **I cut it down.** My first build had four stages and a stage strip. The final Lens does two jobs, with one next step at a time.
+- **It's honest.** The simulated scan says "Simulated in preview" in the Lens, and the video says which overlays were added in editing.
+
+### Done criteria and LEAF results
 
 Each done criterion has a LEAF scenario that drives the real Lens in the Lens Studio preview. I ran all 10 one after another on 7 Dec 2026, and **all 10 passed**. (LEAF scenarios share the preview, so they have to run one at a time.)
 
@@ -128,25 +155,6 @@ Each done criterion has a LEAF scenario that drives the real Lens in the Lens St
 | The guide walks every step | `dc4-removal-guide` | 5 steps with exact titles and how-tos, finish text, sanding map, Back and restart |
 | Move, rotate and zoom | `dc5-move-rotate-zoom-fit` | Move, zoom to 3× and back |
 
-## Design choices from the hardware
-
-- **The view is about 32° wide by 37° tall.** That's a narrow window. Every panel stays small and sits close to the thing it's about: the step card follows the print, the verdict sits on the measuring line. Anything placed off to the side is simply not drawn. I learned this the hard way when the first "4" of "4.3 mm too wide" got clipped in a preview recording because the camera was aimed at the wall's centre instead of the niche.
-- **The display is additive: black is transparent.** A dark panel doesn't darken anything, it just disappears. So the Lens has no dark panels. Everything is light: glowing cyan, magenta tips, white text, and red, amber or green for the verdict.
-- **Panels stay in view.** The step card and the print's controls follow the print's position and turn to face you. Your hands never have to hunt for a button behind the part.
-- **Big targets.** The preview's simulated pinch only lands reliably on large, separate targets, and real fingers are no more precise. The rotation ring and zoom handle replace two-hand gestures, which a mouse can't do.
-
-## What's real, what's simulated
-
-1. **The numbers are real.** The shelf's size comes from my STL. The fit verdict is the formula above, with 59 unit tests behind it. LEAF read the same text from the running Lens.
-2. **The recognition is simulated in the preview.** The print isn't seen by a camera there: the scan is a stand-in, labelled "Simulated in preview" in the Lens. In the video, the Lens text and panels drawn over my real footage (step cards, how-to lines, the measuring line, "Fits") are concept composites of what SPECS would show. The words are the Lens's own, but they were added in editing, not captured on glasses.
-3. **The wall and the support layout are authored.** The two niches are a virtual wall with set widths (170 mm and 185 mm). The 11 trees are a data list I matched to my printed part, not read from a slicer. The hands in the video are mine, on my real print.
-
-## Challenges
-
-- **My first build was too hard to use.** It had four stages, a stage strip, a first-layer check and fit-test tags. In the preview it was hard to tell where I was or what to do next. I cut it down to two jobs, before printing and after printing, with one home screen and one next step at a time.
-- **Simulated pinch.** A thin desk-edge target (2 × 0.4 cm in section) never registered, while buttons and a 5 × 3 × 2.5 cm grab target did. I redesigned the controls around a few large targets.
-- **Drag tests that depended on speed.** The simulated hand moves a fixed amount per frame, so a drag test passed or failed depending on how fast the editor was running. The tests now repeat a drag until it registers, so they check the behaviour, not the frame rate.
-
 ## What I learned
 
 - In AR, the hard decision is where information lives, not the code. Putting the step on the trees it's about, instead of on a floating panel, made the biggest difference.
@@ -155,7 +163,7 @@ Each done criterion has a LEAF scenario that drives the real Lens in the Lens St
 - Being honest helps the design. A verdict that only appears at true size, and a scan that says it's simulated, are both easier to trust.
 - Keeping the decisions in pure TypeScript let me test the maths in milliseconds and keep the Lens scripts thin.
 
-## What's next
+## What's next for The Last Print
 
 - Recognise the printed part with the SPECS camera and anchor the guide to it.
 - Import the real support layout from the slicer (Bambu Studio, Cura, PrusaSlicer).
