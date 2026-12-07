@@ -38,6 +38,15 @@ export class LastPrintLeafSteps extends DefaultLeafInteractor {
     await sleep(SETTLE_MS);
   }
 
+  /**
+   * Repeats a direct drag (up to `tries` times) until `done()` holds. The simulated hand moves by
+   * perUpdate each frame, so one drag covers less ground when the editor runs slowly (several
+   * previews open); repeating keeps the check about the behaviour, not the frame rate.
+   */
+  async dragUntil(name: string, perUpdate: vec3, durationMs: number, done: () => boolean, tries = 5): Promise<void> {
+    for (let i = 0; i < tries && !done(); i++) await this.dragBy(name, perUpdate, durationMs);
+  }
+
   /** From the home screen into the Support Removal Guide (the v3 scenarios start here). */
   async enterGuide(): Promise<void> {
     await this.tap('GuideCard');
