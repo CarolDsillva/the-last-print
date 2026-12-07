@@ -2,6 +2,8 @@
 // Owns: creating one light, depth-tested Text label on a child SceneObject.
 // Must not: hold state or touch scene objects other than the one it creates.
 
+import { applyFont, weightFor } from './LastPrintFont';
+
 export const LIGHT_TEXT = new vec4(1, 1, 1, 1);
 export const VERDICT_COLORS: Record<string, vec4> = {
   green: new vec4(0.45, 1.0, 0.62, 1),
@@ -27,6 +29,7 @@ export function makeLabel(parent: SceneObject, name: string, widthCm: number, he
   t.setLocalScale(vec3.one());
   const text = so.createComponent('Component.Text') as Text;
   text.text = '';
+  applyFont(text, weightFor(name, fontSize));
   text.size = fontSize;
   text.layoutRect = Rect.create(-widthCm / 2, widthCm / 2, -heightCm / 2, heightCm / 2);
   text.sizeToFit = true;
